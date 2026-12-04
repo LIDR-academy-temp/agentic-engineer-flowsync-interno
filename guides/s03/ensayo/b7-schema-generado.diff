@@ -1,0 +1,22 @@
+diff --git a/backend/database/schema.ts b/backend/database/schema.ts
+index e1c856e..a84d542 100644
+--- a/backend/database/schema.ts
++++ b/backend/database/schema.ts
+@@ -33,12 +33,16 @@ export class AuthAccessTokenSchema extends BaseModel {
+ }
+ 
+ export class TaskSchema extends BaseModel {
+-  static $columns = ['assigneeId', 'createdAt', 'dueDate', 'id', 'status', 'title', 'updatedAt'] as const
++  static $columns = ['assigneeId', 'createdAt', 'deletedAt', 'dueAt', 'dueDate', 'id', 'status', 'title', 'updatedAt'] as const
+   $columns = TaskSchema.$columns
+   @column()
+   declare assigneeId: number
+   @column.dateTime({ autoCreate: true })
+   declare createdAt: DateTime
++  @column.dateTime()
++  declare deletedAt: DateTime | null
++  @column.dateTime()
++  declare dueAt: DateTime | null
+   @column()
+   declare dueDate: string | null
+   @column({ isPrimary: true })

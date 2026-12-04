@@ -1,0 +1,50 @@
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+       350564 |         0 |         0 |        2
+(1 row)
+
+Pendientes al empezar: 350564
+11:13:27 lote de 5000 filas, hasta id 7116 (total 5000)
+11:13:29 lote de 5000 filas, hasta id 14290 (total 10000)
+11:13:30 lote de 5000 filas, hasta id 21472 (total 15000)
+11:13:31 lote de 5000 filas, hasta id 28603 (total 20000)
+11:13:32 lote de 5000 filas, hasta id 35737 (total 25000)
+11:13:34 lote de 5000 filas, hasta id 42920 (total 30000)
+11:13:35 lote de 5000 filas, hasta id 50019 (total 35000)
+11:13:36 lote de 5000 filas, hasta id 57130 (total 40000)
+11:13:38 lote de 5000 filas, hasta id 64276 (total 45000)
+11:13:39 lote de 5000 filas, hasta id 71324 (total 50000)
+11:13:40 lote de 5000 filas, hasta id 78468 (total 55000)
+11:13:42 lote de 5000 filas, hasta id 85509 (total 60000)
+--- Ctrl+C a los 15 s
+
+Interrumpido. Pendientes: 290564
+--- código 130, 15 s
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+       290564 |         0 |         0 |    60002
+(1 row)
+
+--- reanudación
+Pendientes al empezar: 290564
+11:13:43 lote de 5000 filas, hasta id 92682 (total 5000)
+11:13:44 lote de 5000 filas, hasta id 99941 (total 10000)
+11:13:45 lote de 5000 filas, hasta id 107114 (total 15000)
+11:13:46 lote de 5000 filas, hasta id 114293 (total 20000)
+11:13:48 lote de 5000 filas, hasta id 121489 (total 25000)
+11:13:49 lote de 5000 filas, hasta id 128605 (total 30000)
+11:13:50 lote de 5000 filas, hasta id 135657 (total 35000)
+11:13:52 lote de 5000 filas, hasta id 142716 (total 40000)
+11:13:53 lote de 5000 filas, hasta id 149783 (total 45000)
+11:13:54 lote de 5000 filas, hasta id 156912 (total 50000)
+11:13:56 lote de 5000 filas, hasta id 164006 (total 55000)
+11:13:57 lote de 5000 filas, hasta id 171219 (total 60000)
+--- Ctrl+C a los 15 s
+
+Interrumpido. Pendientes: 230564
+--- código 130, 15 s
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+       230564 |         0 |         0 |   120002
+(1 row)
+

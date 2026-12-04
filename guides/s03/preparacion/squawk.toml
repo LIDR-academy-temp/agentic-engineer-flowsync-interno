@@ -1,0 +1,4 @@
+# Configuración de Squawk para FlowSync. Las migraciones de Lucid van en
+# transacción salvo que declaren lo contrario.
+pg_version = "18.0"
+assume_in_transaction = true

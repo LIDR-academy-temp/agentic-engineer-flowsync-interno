@@ -1,0 +1,28 @@
+$ node ace migration:run --dry-run
+------------- database/migrations/1796378865068_alter_tasks_table -------------
+
+
+      CREATE INDEX CONCURRENTLY tasks_open_assignee_due_date_idx
+      ON tasks (assignee_id, due_date) INCLUDE (id)
+      WHERE deleted_at IS NULL AND status <> 'done'
+    
+
+------------- END -------------
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table users
+❯ Scanned table tasks
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (49 ms)
+$ node ace migration:run
+❯ migrating database/migrations/1796378865068_alter_tasks_table
+❯ migrated database/migrations/1796378865068_alter_tasks_table
+
+Migrated in 197 ms
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table users
+❯ Scanned table tasks
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (17 ms)
+(0.5 s)

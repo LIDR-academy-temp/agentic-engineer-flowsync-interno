@@ -1,0 +1,10 @@
+diff --git a/.squawk.toml b/.squawk.toml
+new file mode 100644
+index 0000000..1788626
+--- /dev/null
++++ b/.squawk.toml
+@@ -0,0 +1,4 @@
++# Configuración de Squawk para FlowSync. Las migraciones de Lucid van en
++# transacción salvo que declaren lo contrario.
++pg_version = "18.0"
++assume_in_transaction = true

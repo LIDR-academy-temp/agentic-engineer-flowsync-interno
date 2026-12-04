@@ -1,0 +1,7 @@
+ pid  | application_name |        state        | wait_event_type | pg_blocking_pids 
+------+------------------+---------------------+-----------------+------------------
+ 2282 | psql-mentor      | idle in transaction | Client          | {}
+ 2305 | backfill-due-at  | active              | Lock            | {2282}
+ 2485 | backfill-due-at  | active              | Lock            | {2305}
+(3 rows)
+

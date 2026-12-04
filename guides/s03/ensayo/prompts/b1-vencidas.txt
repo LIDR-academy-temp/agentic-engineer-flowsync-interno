@@ -1,0 +1,1 @@
+Con el servidor MCP postgres-lectura, dime cuántas tareas están vencidas ahora mismo. Una tarea está vencida si tiene fecha límite anterior a hoy y no está hecha. Enséñame la consulta que ejecutas. No modifiques ningún archivo.

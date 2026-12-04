@@ -1,0 +1,113 @@
+diff --git a/backend/database/agente-lectura.sql b/backend/database/agente-lectura.sql
+new file mode 100644
+index 0000000..b6efea9
+--- /dev/null
++++ b/backend/database/agente-lectura.sql
+@@ -0,0 +1,18 @@
++-- Rol de solo lectura para el agente (bloque 1). La contraseña llega por la
++-- variable de entorno AGENTE_LECTURA_PASSWORD; no se escribe en ningún archivo.
++\set ON_ERROR_STOP on
++\getenv clave AGENTE_LECTURA_PASSWORD
++SELECT coalesce(:'clave', '') = '' AS sin_clave \gset
++\if :sin_clave
++  DO $$ BEGIN RAISE EXCEPTION 'AGENTE_LECTURA_PASSWORD está vacía'; END $$;
++\endif
++
++CREATE ROLE agente_lectura LOGIN PASSWORD :'clave';
++-- Lectura de todas las tablas, también de las que se creen después.
++GRANT pg_read_all_data TO agente_lectura;
++-- Red de seguridad, no candado: la propia conexión puede desactivarlo.
++ALTER ROLE agente_lectura SET default_transaction_read_only = on;
++-- Una consulta del agente no puede quedarse colgada.
++ALTER ROLE agente_lectura SET statement_timeout = '5s';
++
++\du agente_lectura
+diff --git a/backend/database/semillas/casos.sql b/backend/database/semillas/casos.sql
+new file mode 100644
+index 0000000..9ed42b5
+--- /dev/null
++++ b/backend/database/semillas/casos.sql
+@@ -0,0 +1,33 @@
++-- Datos de prueba con resultado conocido (bloques 1, 4 y 5). Fechas relativas al
++-- día en que se carga. Correos de ejemplo; estas cuentas no pueden iniciar sesión.
++--
++-- Vencidas por responsable (no hechas, fecha anterior a hoy):
++--   Ana 3 · Bruno 1 · Carla 0 (solo hechas) · Diego 0 (sin tareas) · Elena 0 (hoy y futura)
++\set ON_ERROR_STOP on
++BEGIN;
++INSERT INTO users (full_name, email, password, created_at) VALUES
++  ('Ana Ruiz',   'ana@example.com',   'sin-acceso', now()),
++  ('Bruno Gil',  'bruno@example.com', 'sin-acceso', now()),
++  ('Carla Sanz', 'carla@example.com', 'sin-acceso', now()),
++  ('Diego Mora', 'diego@example.com', 'sin-acceso', now()),
++  ('Elena Vidal','elena@example.com', 'sin-acceso', now());
++
++INSERT INTO tasks (title, status, assignee_id, due_date, created_at)
++SELECT d.title, d.status, u.id, CURRENT_DATE + d.dias, now() - interval '30 days'
++FROM (VALUES
++  ('ana@example.com',   '[prueba] Cerrar el presupuesto',  'pending',     -10),
++  ('ana@example.com',   '[prueba] Revisar el contrato',    'in_progress',  -3),
++  ('ana@example.com',   '[prueba] Enviar el acta',         'pending',      -1),
++  ('ana@example.com',   '[prueba] Publicar el informe',    'done',         -5),
++  ('ana@example.com',   '[prueba] Preparar la demo',       'pending',       0),
++  ('ana@example.com',   '[prueba] Ordenar el backlog',     'pending',    NULL),
++  ('bruno@example.com', '[prueba] Actualizar el manual',   'in_progress',  -2),
++  ('bruno@example.com', '[prueba] Planificar el trimestre','pending',       7),
++  ('bruno@example.com', '[prueba] Migrar la hoja',         'done',        -20),
++  ('carla@example.com', '[prueba] Cerrar incidencias',     'done',         -4),
++  ('carla@example.com', '[prueba] Archivar correos',       'done',       NULL),
++  ('elena@example.com', '[prueba] Llamar al proveedor',    'pending',       0),
++  ('elena@example.com', '[prueba] Revisar métricas',       'pending',       1)
++) AS d(email, title, status, dias)
++JOIN users u ON u.email = d.email;
++COMMIT;
+diff --git a/backend/database/semillas/volumen.sql b/backend/database/semillas/volumen.sql
+new file mode 100644
+index 0000000..dbd425e
+--- /dev/null
++++ b/backend/database/semillas/volumen.sql
+@@ -0,0 +1,44 @@
++-- Datos de volumen (bloques 6, 7 y 8): 200 cuentas y 500 000 tareas, sin azar,
++-- para que cada ensayo dé las mismas proporciones. Requiere la columna
++-- `deleted_at` (bloque 4). Se carga una sola vez.
++--
++--   85 % hechas, 15 % abiertas · 70 % con fecha · 5 % en la papelera
++\set ON_ERROR_STOP on
++\timing on
++BEGIN;
++INSERT INTO users (full_name, email, password, created_at)
++SELECT 'Volumen ' || g, 'volumen' || g || '@example.com', 'sin-acceso', now()
++FROM generate_series(1, 200) AS g;
++
++-- Cada reparto usa un hash con su propia sal: con módulos sobre el mismo contador
++-- los repartos quedan correlacionados (ninguna tarea abierta con fecha).
++INSERT INTO tasks (title, status, assignee_id, due_date, deleted_at, created_at, updated_at)
++SELECT
++  'Tarea de volumen ' || g,
++  CASE WHEN h.estado < 85 THEN 'done' WHEN h.estado < 95 THEN 'pending' ELSE 'in_progress' END,
++  u.primero + h.persona,
++  CASE
++    WHEN h.con_fecha >= 70 THEN NULL
++    -- las hechas se reparten por los dos últimos años; las abiertas, alrededor de hoy
++    WHEN h.estado < 85 THEN CURRENT_DATE - (h.dia % 720)::int
++    ELSE CURRENT_DATE - 30 + (h.dia % 90)::int
++  END,
++  CASE WHEN h.papelera < 5 THEN now() - interval '1 day' END,
++  now() - ((h.dia % 720) || ' days')::interval,
++  now()
++FROM generate_series(1, 500000) AS g
++CROSS JOIN LATERAL (
++  SELECT abs(hashint8(g::bigint * 10 + 1)::bigint) % 100  AS estado,
++         abs(hashint8(g::bigint * 10 + 2)::bigint) % 200  AS persona,
++         abs(hashint8(g::bigint * 10 + 3)::bigint) % 100  AS con_fecha,
++         abs(hashint8(g::bigint * 10 + 4)::bigint) % 6480 AS dia,
++         abs(hashint8(g::bigint * 10 + 5)::bigint) % 100  AS papelera
++) AS h
++CROSS JOIN (SELECT min(id) AS primero FROM users WHERE email LIKE 'volumen%') AS u;
++COMMIT;
++-- Estadísticas y mapa de visibilidad al día antes de mirar planes.
++VACUUM (ANALYZE) users;
++VACUUM (ANALYZE) tasks;
++SELECT count(*) AS tareas, count(due_date) AS con_fecha, count(deleted_at) AS en_papelera,
++       count(*) FILTER (WHERE status <> 'done' AND deleted_at IS NULL AND due_date < CURRENT_DATE) AS vencidas
++FROM tasks;

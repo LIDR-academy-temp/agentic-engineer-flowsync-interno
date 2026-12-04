@@ -1,0 +1,108 @@
+$ node ace migration:run --dry-run
+------------- database/migrations/1796375410634_alter_tasks_table -------------
+
+ALTER TABLE "tasks" ADD COLUMN "deleted_at" timestamptz NULL
+
+------------- END -------------
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table users
+❯ Scanned table tasks
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (60 ms)
+(0 s)
+$ node ace migration:status
+┌─────────────────────────────────────────────────────────────────┬─────────────┬─────────┬───────────┐
+│  Name                                                           │  Status     │  Batch  │  Message  │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1761885935168_create_users_table           │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1768620764696_create_access_tokens_table   │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1786642030284_create_tasks_table           │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1786644500000_add_due_date_to_tasks_table  │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1796375410634_alter_tasks_table            │  pending    │  NA     │           │
+└─────────────────────────────────────────────────────────────────┴─────────────┴─────────┴───────────┘
+(0 s)
+$ node ace migration:run
+❯ migrating database/migrations/1796375410634_alter_tasks_table
+❯ migrated database/migrations/1796375410634_alter_tasks_table
+
+Migrated in 78 ms
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table tasks
+❯ Scanned table users
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (38 ms)
+(1 s)
+$ node ace migration:status
+┌─────────────────────────────────────────────────────────────────┬─────────────┬─────────┬───────────┐
+│  Name                                                           │  Status     │  Batch  │  Message  │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1761885935168_create_users_table           │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1768620764696_create_access_tokens_table   │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1786642030284_create_tasks_table           │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1786644500000_add_due_date_to_tasks_table  │  completed  │  1      │           │
+├─────────────────────────────────────────────────────────────────┼─────────────┼─────────┼───────────┤
+│  database/migrations/1796375410634_alter_tasks_table            │  completed  │  2      │           │
+└─────────────────────────────────────────────────────────────────┴─────────────┴─────────┴───────────┘
+(0 s)
+$ select * from adonis_schema
+                             name                              | batch |        migration_time         
+---------------------------------------------------------------+-------+-------------------------------
+ database/migrations/1761885935168_create_users_table          |     1 | 2026-12-04 08:59:05.6603+00
+ database/migrations/1768620764696_create_access_tokens_table  |     1 | 2026-12-04 08:59:05.690879+00
+ database/migrations/1786642030284_create_tasks_table          |     1 | 2026-12-04 08:59:05.705956+00
+ database/migrations/1786644500000_add_due_date_to_tasks_table |     1 | 2026-12-04 08:59:05.711786+00
+ database/migrations/1796375410634_alter_tasks_table           |     2 | 2026-12-04 09:17:43.339287+00
+(5 rows)
+
+$ filas existentes
+ tareas | con_deleted_at 
+--------+----------------
+     13 |              0
+(1 row)
+
+$ node ace migration:rollback --dry-run
+------------- database/migrations/1796375410634_alter_tasks_table -------------
+
+ALTER TABLE "tasks" DROP COLUMN "deleted_at"
+
+------------- END -------------
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table tasks
+❯ Scanned table users
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (70 ms)
+(0 s)
+$ node ace migration:rollback
+❯ reverting database/migrations/1796375410634_alter_tasks_table
+❯ reverted database/migrations/1796375410634_alter_tasks_table
+
+Reverted in 106 ms
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table tasks
+❯ Scanned table users
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (38 ms)
+(1 s)
+$ node ace migration:run
+❯ migrating database/migrations/1796375410634_alter_tasks_table
+❯ migrated database/migrations/1796375410634_alter_tasks_table
+
+Migrated in 92 ms
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table users
+❯ Scanned table tasks
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (44 ms)
+(1 s)

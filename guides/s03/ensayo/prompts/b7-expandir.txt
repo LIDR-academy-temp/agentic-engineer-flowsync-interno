@@ -1,0 +1,6 @@
+Haz solo las dos primeras fases del expand/contract de la fecha límite.
+
+1. Expandir: una migración de Lucid nueva (node ace make:migration) que añada tasks.due_at, timestamptz y nulable, con su down. Que no espere un bloqueo indefinidamente: fija lock_timeout en la propia migración.
+2. Escribir en las dos: el cambio mínimo en backend/app/controllers/task_due_dates_controller.ts para que cada escritura de due_date escriba también due_at, como el instante en que termina ese día en Europe/Madrid; sin fecha, las dos a null. No cambies lo que lee ni lo que devuelve la API.
+
+No apliques la migración, no hagas commits, no escribas el backfill y no toques otras migraciones. Enséñame el SQL con node ace migration:run --dry-run --no-schema-generate.

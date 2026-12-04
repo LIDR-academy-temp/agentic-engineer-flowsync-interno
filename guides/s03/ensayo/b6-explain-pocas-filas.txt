@@ -1,0 +1,21 @@
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=19.77..19.77 rows=1 width=426) (actual time=0.088..0.091 rows=0.00 loops=1)
+   Sort Key: tasks.due_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=5
+   InitPlan 1
+     ->  Index Scan using users_email_unique on users  (cost=0.14..8.16 rows=1 width=4) (actual time=0.015..0.015 rows=0.00 loops=1)
+           Index Cond: ((email)::text = 'volumen1@example.com'::text)
+           Index Searches: 1
+           Buffers: shared hit=1
+   ->  Seq Scan on tasks  (cost=0.00..11.60 rows=1 width=426) (actual time=0.044..0.044 rows=0.00 loops=1)
+         Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE))
+         Rows Removed by Filter: 13
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=142
+ Planning Time: 1.163 ms
+ Execution Time: 0.191 ms
+(17 rows)
+

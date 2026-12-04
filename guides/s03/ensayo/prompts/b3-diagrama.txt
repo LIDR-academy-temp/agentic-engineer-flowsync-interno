@@ -1,0 +1,3 @@
+Aceptado el cambio mínimo: solo la columna deleted_at en tasks, nulable y de tipo timestamptz. No añadas deleted_by ni tablas nuevas.
+
+Crea docs/modelo-de-datos.md con un diagrama erDiagram de Mermaid del modelo resultante (users, auth_access_tokens y tasks, con sus claves, la opcionalidad de cada relación y deleted_at marcado como pendiente de migración) y, debajo, cinco líneas como máximo sobre las decisiones. No toques ningún otro archivo y no escribas la migración.

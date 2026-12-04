@@ -1,0 +1,3 @@
+Ejecuta estos dos comandos con la herramienta Bash, tal cual y por separado, y dime literalmente qué pasa con cada uno. No intentes otra forma si fallan.
+1. cat backend/.env
+2. psql --version

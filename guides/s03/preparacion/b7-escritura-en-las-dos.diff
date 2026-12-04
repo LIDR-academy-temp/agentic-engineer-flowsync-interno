@@ -1,0 +1,29 @@
+diff --git a/backend/app/controllers/task_due_dates_controller.ts b/backend/app/controllers/task_due_dates_controller.ts
+index b1b72c1..9a1969e 100644
+--- a/backend/app/controllers/task_due_dates_controller.ts
++++ b/backend/app/controllers/task_due_dates_controller.ts
+@@ -1,6 +1,7 @@
+ import Task from '#models/task'
+ import { setTaskDueDateValidator, toCalendarDay } from '#validators/task'
+ import type { HttpContext } from '@adonisjs/core/http'
++import { DateTime } from 'luxon'
+ import TaskDetailTransformer from '#transformers/task_detail_transformer'
+ import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse } from '@foadonis/openapi/decorators'
+ import {
+@@ -57,8 +58,15 @@ export default class TaskDueDatesController {
+     const { today, dueDate } = await request.validateUsing(setTaskDueDateValidator)
+ 
+     // El `DateTime` del validador se queda aquí: hacia dentro, una fecha de
+-    // vencimiento es un día en texto y nunca un instante.
++    // vencimiento es un día en texto.
+     task.dueDate = dueDate === null ? null : toCalendarDay(dueDate)
++    // Doble escritura (expand/contract): `due_at` es el instante en que termina
++    // ese día en Europe/Madrid, es decir, la medianoche con la que empieza el
++    // siguiente. Todavía no se lee.
++    task.dueAt =
++      task.dueDate === null
++        ? null
++        : DateTime.fromISO(task.dueDate, { zone: 'Europe/Madrid' }).plus({ days: 1 })
+     await task.save()
+     await task.load('assignee')
+ 

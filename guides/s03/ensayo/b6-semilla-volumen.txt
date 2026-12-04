@@ -1,0 +1,19 @@
+Timing is on.
+BEGIN
+Time: 0.161 ms
+INSERT 0 200
+Time: 1.996 ms
+INSERT 0 500000
+Time: 2322.542 ms (00:02.323)
+COMMIT
+Time: 0.372 ms
+VACUUM
+Time: 1.719 ms
+VACUUM
+Time: 124.506 ms
+ tareas | con_fecha | en_papelera | vencidas 
+--------+-----------+-------------+----------
+ 500013 |    350564 |       24796 |    16828
+(1 row)
+
+Time: 38.785 ms

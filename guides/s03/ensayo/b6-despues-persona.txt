@@ -1,0 +1,25 @@
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=788.97..789.54 rows=228 width=31) (actual time=0.342..0.344 rows=95.00 loops=1)
+   Sort Key: tasks.due_date
+   Sort Method: quicksort  Memory: 29kB
+   Buffers: shared hit=105
+   InitPlan 1
+     ->  Seq Scan on users  (cost=0.00..7.56 rows=1 width=4) (actual time=0.009..0.017 rows=1.00 loops=1)
+           Filter: ((email)::text = 'volumen1@example.com'::text)
+           Rows Removed by Filter: 204
+           Buffers: shared hit=5
+   ->  Bitmap Heap Scan on tasks  (cost=6.76..772.48 rows=228 width=31) (actual time=0.042..0.322 rows=95.00 loops=1)
+         Recheck Cond: ((assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE) AND (deleted_at IS NULL) AND ((status)::text <> 'done'::text))
+         Heap Blocks: exact=94
+         Buffers: shared hit=102
+         ->  Bitmap Index Scan on tasks_open_assignee_due_date_idx  (cost=0.00..6.70 rows=228 width=0) (actual time=0.028..0.028 rows=95.00 loops=1)
+               Index Cond: ((assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE))
+               Index Searches: 1
+               Buffers: shared hit=8
+ Planning:
+   Buffers: shared hit=168
+ Planning Time: 0.238 ms
+ Execution Time: 0.364 ms
+(21 rows)
+

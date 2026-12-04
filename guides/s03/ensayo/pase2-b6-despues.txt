@@ -1,0 +1,7 @@
+               ->  Index Only Scan using tasks_open_assignee_due_date_idx on tasks  (cost=0.42..1391.10 rows=45016 width=12) (actual time=0.028..1.698 rows=16828.00 loops=1)
+                     ->  Seq Scan on users u  (cost=0.00..5.05 rows=205 width=15) (actual time=0.011..0.027 rows=205.00 loops=1)
+ Execution Time: 4.268 ms
+     ->  Seq Scan on users  (cost=0.00..5.56 rows=1 width=4) (actual time=0.006..0.014 rows=1.00 loops=1)
+   ->  Bitmap Heap Scan on tasks  (cost=6.73..763.09 rows=225 width=31) (actual time=0.038..0.483 rows=95.00 loops=1)
+         ->  Bitmap Index Scan on tasks_open_assignee_due_date_idx  (cost=0.00..6.67 rows=225 width=0) (actual time=0.026..0.027 rows=95.00 loops=1)
+ Execution Time: 0.536 ms

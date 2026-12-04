@@ -1,0 +1,5 @@
+Quiero implementar la historia de docs/backlog/E2-gestion-tareas/us-borrar-tarea.md (E2-10), con la decisión de docs/adr/0003-borrado-logico-de-tareas.md. El primer ticket, T1 · Borrar tarea, necesita el modelo de datos.
+
+Compara la historia con el esquema actual (míralo con el servidor MCP postgres-lectura) y propón los cambios del modelo. No escribas ninguna migración ni modifiques archivos.
+
+Entrega: entidades y relaciones afectadas con su cardinalidad, y si cada lado es opcional; columnas nuevas con tipo, nulabilidad y restricciones; qué datos serían derivados y no se guardan; datos sensibles; qué consultas existentes tendrán que cambiar; y las preguntas que la historia deja abiertas.

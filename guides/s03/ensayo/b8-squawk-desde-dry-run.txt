@@ -1,0 +1,9 @@
+$ (cd backend && node ace migration:rollback --dry-run --no-schema-generate) | b8-dry-run-a-sql.sh
+-- database/migrations/1796379139893_alter_tasks_table
+SET LOCAL lock_timeout = '2s';
+ALTER TABLE "tasks" DROP COLUMN "due_at";
+
+$ ... | squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc
+stdin:2:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+stdin:2:20: warning: ban-drop-column dropping a column may break existing clients
+(código 1)

@@ -1,0 +1,13 @@
+diff --git a/backend/app/models/task.ts b/backend/app/models/task.ts
+index 37279f9..123951b 100644
+--- a/backend/app/models/task.ts
++++ b/backend/app/models/task.ts
+@@ -50,7 +50,7 @@ export default class Task extends TaskSchema {
+    * ninguna otra capa, y en particular el frontend nunca compara fechas.
+    */
+   isOverdueOn(referenceDay: string): boolean {
+-    if (this.dueDate === null) return false
++    if (this.status === 'done' || this.dueDate === null) return false
+ 
+     return this.dueDate < referenceDay
+   }

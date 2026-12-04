@@ -1,0 +1,11 @@
+Audita el esquema de la base de datos de FlowSync usando el servidor MCP postgres-lectura. No cambies nada: ni la base ni ningún archivo.
+
+Revisa: claves primarias y foráneas; índices de las claves foráneas; índices duplicados o sin uso; columnas que admiten NULL y no deberían; restricciones CHECK que faltan; tipos (fechas con o sin zona horaria, longitudes); nombres; y datos sensibles.
+
+Reglas:
+- Cada hallazgo va respaldado por una consulta al catálogo (pg_constraint, pg_index, pg_attribute o information_schema) y su resultado. Un hallazgo sin consulta no cuenta.
+- Ignora las tablas adonis_schema y adonis_schema_versions.
+- Esta base es local y con datos de prueba: dilo cuando un hallazgo dependa de estadísticas de uso.
+- Para cada hallazgo propón una clasificación: corregir, documentar o descartar, con el motivo en una línea.
+
+Entrega una tabla con los hallazgos y debajo las consultas de evidencia.

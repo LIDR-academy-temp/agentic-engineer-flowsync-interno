@@ -1,0 +1,40 @@
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-en-un-paso.sql
+b8-en-un-paso.sql:1:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow `access exclusive` lock operations
+b8-en-un-paso.sql:1:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+b8-en-un-paso.sql:1:44: warning: changing-column-type changing a column type rewrites the table under an `access exclusive` lock
+b8-en-un-paso.sql:3:20: warning: constraint-missing-not-valid by default new constraints require a table scan and block writes to the table while that scan occurs
+b8-en-un-paso.sql:4:0: warning: require-concurrent-index-creation during normal index creation, table updates are blocked, but reads are still allowed
+(código 1)
+
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-en-fases.sql
+b8-en-fases.sql:7:20: warning: constraint-missing-not-valid using `not valid` and `validate constraint` in the same transaction will block all reads while the constraint is validated
+(código 1)
+
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-contraer.sql
+b8-contraer.sql:3:20: warning: ban-drop-column dropping a column may break existing clients
+(código 1)
+
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-indice-concurrente.sql
+b8-indice-concurrente.sql:1:0: warning: prefer-robust-stmts missing `if not exists`, the migration can't be rerun if it fails part way through
+b8-indice-concurrente.sql:1:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow `share update exclusive` lock operations
+b8-indice-concurrente.sql:1:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+(código 1)
+
+$ squawk --no-assume-in-transaction --pg-version=18.0 --reporter=gcc b8-indice-concurrente.sql
+b8-indice-concurrente.sql:1:0: warning: prefer-robust-stmts missing `if not exists`, the migration can't be rerun if it fails part way through
+b8-indice-concurrente.sql:1:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow `share update exclusive` lock operations
+b8-indice-concurrente.sql:1:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+(código 1)
+
+$ squawk --config squawk.toml --reporter=gcc b8-en-un-paso.sql | tail -2
+b8-en-un-paso.sql:3:20: warning: constraint-missing-not-valid by default new constraints require a table scan and block writes to the table while that scan occurs
+b8-en-un-paso.sql:4:0: warning: require-concurrent-index-creation during normal index creation, table updates are blocked, but reads are still allowed
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-indice-concurrente-robusto.sql
+b8-indice-concurrente-robusto.sql:2:13: warning: ban-concurrent-index-creation-in-transaction while regular index creation can happen inside a transaction, this is not allowed when the `concurrently` option is used
+(código 1)
+
+$ squawk --no-assume-in-transaction --pg-version=18.0 --reporter=gcc b8-indice-concurrente-robusto.sql
+(código 0)
+
+$ squawk --assume-in-transaction --pg-version=18.0 --reporter=gcc b8-en-fases-separado.sql
+(código 0)

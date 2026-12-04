@@ -1,0 +1,23 @@
+== como agente_lectura, sin pg_read_all_stats
+ pid | aplicacion | state | wait_event_type | wait_event | bloqueado_por | transaccion_abierta | consulta 
+-----+------------+-------+-----------------+------------+---------------+---------------------+----------
+(0 rows)
+
+ pid  | usename  | state | wait_event_type | bloqueado_por |         consulta         
+------+----------+-------+-----------------+---------------+--------------------------
+ 2282 | flowsync |       |                 | {}            | <insufficient privilege>
+ 2305 | flowsync |       |                 | {2282}        | <insufficient privilege>
+ 1854 | flowsync |       |                 | {}            | <insufficient privilege>
+(3 rows)
+
+GRANT ROLE
+== con pg_read_all_stats
+ pid  |   aplicacion    |        state        | wait_event_type |  wait_event   | bloqueado_por | transaccion_abierta |                                consulta                                
+------+-----------------+---------------------+-----------------+---------------+---------------+---------------------+------------------------------------------------------------------------
+ 2282 | psql-mentor     | idle in transaction | Client          | ClientRead    | {}            | 00:00:06            | UPDATE tasks SET title = title WHERE id = (SELECT min(id) FROM tasks W
+ 2305 | backfill-due-at | active              | Lock            | transactionid | {2282}        | 00:00:04            |  WITH lote AS ( SELECT id FROM tasks WHERE id > 0 AND due_date IS NOT 
+(2 rows)
+
+== el agente no puede terminar la sesión
+ERROR:  permission denied to terminate process
+DETAIL:  Only roles with the SUPERUSER attribute may terminate processes of roles with the SUPERUSER attribute.

@@ -1,0 +1,18 @@
+$ node ace make:migration add_deleted_at_to_tasks_table
+DONE:    create database/migrations/1796375853673_alter_tasks_table.ts
+  -> database/migrations/1796375853673_alter_tasks_table.ts
+  protected tableName = 'tasks'
+    this.schema.alterTable(this.tableName, (table) => {
+    this.schema.alterTable(this.tableName, (table) => {
+$ node ace make:migration add_deleted_at_to_tasks --alter
+DONE:    create database/migrations/1796375854007_alter_tasks_table.ts
+  -> database/migrations/1796375854007_alter_tasks_table.ts
+  protected tableName = 'tasks'
+    this.schema.alterTable(this.tableName, (table) => {
+    this.schema.alterTable(this.tableName, (table) => {
+$ node ace make:migration add_deleted_at_to_tasks --alter=tasks
+DONE:    create database/migrations/1796375854343_alter_tasks_table.ts
+  -> database/migrations/1796375854343_alter_tasks_table.ts
+  protected tableName = 'tasks'
+    this.schema.alterTable(this.tableName, (table) => {
+    this.schema.alterTable(this.tableName, (table) => {

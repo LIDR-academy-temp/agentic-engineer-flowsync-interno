@@ -1,0 +1,92 @@
+=== b5-papelera.sql
+UPDATE tasks SET deleted_at = now() WHERE title = '[prueba] Cerrar el presupuesto';
+UPDATE 1
+=== b5-consulta-con-errores.sql
+SELECT u.full_name AS responsable, COUNT(*) AS vencidas
+FROM users u
+LEFT JOIN tasks t ON t.assignee_id = u.id
+WHERE t.due_date <= now() AND t.status <> 'done'
+GROUP BY u.full_name
+ORDER BY vencidas DESC, responsable;
+ responsable | vencidas 
+ Ana Ruiz    |        4
+ Bruno Gil   |        1
+ Elena Vidal |        1
+(3 rows)
+
+=== b5-depuracion-por-partes.sql
+SELECT count(*) AS responsables FROM users;
+ responsables 
+            5
+(1 row)
+
+SELECT u.full_name, t.title, t.status, t.due_date, t.deleted_at IS NOT NULL AS en_papelera,
+       t.due_date <= now() AS entra_con_now, t.due_date < CURRENT_DATE AS entra_con_hoy
+FROM users u
+LEFT JOIN tasks t ON t.assignee_id = u.id
+ORDER BY u.full_name, t.due_date;
+  full_name  |              title               |   status    |  due_date  | en_papelera | entra_con_now | entra_con_hoy 
+ Ana Ruiz    | [prueba] Cerrar el presupuesto   | pending     | 2026-11-24 | t           | t             | t
+ Ana Ruiz    | [prueba] Publicar el informe     | done        | 2026-11-29 | f           | t             | t
+ Ana Ruiz    | [prueba] Revisar el contrato     | in_progress | 2026-12-01 | f           | t             | t
+ Ana Ruiz    | [prueba] Enviar el acta          | pending     | 2026-12-03 | f           | t             | t
+ Ana Ruiz    | [prueba] Preparar la demo        | pending     | 2026-12-04 | f           | t             | f
+ Ana Ruiz    | [prueba] Ordenar el backlog      | pending     |            | f           |               | 
+ Bruno Gil   | [prueba] Migrar la hoja          | done        | 2026-11-14 | f           | t             | t
+ Bruno Gil   | [prueba] Actualizar el manual    | in_progress | 2026-12-02 | f           | t             | t
+ Bruno Gil   | [prueba] Planificar el trimestre | pending     | 2026-12-11 | f           | f             | f
+ Carla Sanz  | [prueba] Cerrar incidencias      | done        | 2026-11-30 | f           | t             | t
+ Carla Sanz  | [prueba] Archivar correos        | done        |            | f           |               | 
+ Diego Mora  |                                  |             |            | f           |               | 
+ Elena Vidal | [prueba] Llamar al proveedor     | pending     | 2026-12-04 | f           | t             | f
+ Elena Vidal | [prueba] Revisar métricas        | pending     | 2026-12-05 | f           | f             | f
+(14 rows)
+
+SELECT u.full_name, COUNT(*) AS con_asterisco, COUNT(t.id) AS con_columna
+FROM users u
+LEFT JOIN tasks t ON t.assignee_id = u.id AND t.due_date < CURRENT_DATE
+     AND t.status <> 'done' AND t.deleted_at IS NULL
+GROUP BY u.id, u.full_name
+ORDER BY u.full_name;
+  full_name  | con_asterisco | con_columna 
+ Ana Ruiz    |             2 |           2
+ Bruno Gil   |             1 |           1
+ Carla Sanz  |             1 |           0
+ Diego Mora  |             1 |           0
+ Elena Vidal |             1 |           0
+(5 rows)
+
+=== b5-consulta-validada.sql
+WITH vencidas AS (
+  SELECT id, assignee_id, due_date
+  FROM tasks
+  WHERE deleted_at IS NULL
+    AND status <> 'done'
+    AND due_date < CURRENT_DATE
+)
+SELECT u.id, u.full_name AS responsable,
+       COUNT(v.id) AS vencidas,
+       MIN(v.due_date) AS la_mas_antigua
+FROM users u
+LEFT JOIN vencidas v ON v.assignee_id = u.id
+GROUP BY u.id, u.full_name
+ORDER BY vencidas DESC, u.id;
+ id | responsable | vencidas | la_mas_antigua 
+  1 | Ana Ruiz    |        2 | 2026-12-01
+  2 | Bruno Gil   |        1 | 2026-12-02
+  3 | Carla Sanz  |        0 | 
+  4 | Diego Mora  |        0 | 
+  5 | Elena Vidal |        0 | 
+(5 rows)
+
+=== b5-ventana.sql
+SELECT DISTINCT ON (t.assignee_id) u.full_name AS responsable, t.title, t.due_date
+FROM tasks t
+JOIN users u ON u.id = t.assignee_id
+WHERE t.deleted_at IS NULL AND t.status <> 'done' AND t.due_date < CURRENT_DATE
+ORDER BY t.assignee_id, t.due_date, t.id;
+ responsable |             title             |  due_date  
+ Ana Ruiz    | [prueba] Revisar el contrato  | 2026-12-01
+ Bruno Gil   | [prueba] Actualizar el manual | 2026-12-02
+(2 rows)
+

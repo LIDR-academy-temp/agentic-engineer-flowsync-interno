@@ -1,0 +1,8 @@
+ERROR:  could not create unique index "tasks_demo_invalido"
+DETAIL:  Key (assignee_id)=(1) is duplicated.
+       indice        | indisvalid 
+---------------------+------------
+ tasks_demo_invalido | f
+(1 row)
+
+DROP INDEX

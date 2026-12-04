@@ -1,0 +1,40 @@
+== consulta con errores
+ responsable | vencidas 
+-------------+----------
+ Ana Ruiz    |        4
+ Bruno Gil   |        1
+ Elena Vidal |        1
+(3 rows)
+
+== validada
+ id | responsable | vencidas | la_mas_antigua 
+----+-------------+----------+----------------
+  1 | Ana Ruiz    |        2 | 2026-12-01
+  2 | Bruno Gil   |        1 | 2026-12-02
+  3 | Carla Sanz  |        0 | 
+  4 | Diego Mora  |        0 | 
+  5 | Elena Vidal |        0 | 
+(5 rows)
+
+== pocas filas CON el índice creado
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=9.43..9.43 rows=1 width=36) (actual time=0.028..0.028 rows=0.00 loops=1)
+   Sort Key: tasks.due_date
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=5
+   InitPlan 1
+     ->  Index Scan using users_email_unique on users  (cost=0.14..8.16 rows=1 width=4) (actual time=0.008..0.008 rows=0.00 loops=1)
+           Index Cond: ((email)::text = 'volumen1@example.com'::text)
+           Index Searches: 1
+           Buffers: shared hit=1
+   ->  Seq Scan on tasks  (cost=0.00..1.26 rows=1 width=36) (actual time=0.017..0.017 rows=0.00 loops=1)
+         Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE))
+         Rows Removed by Filter: 13
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=169 read=1
+ Planning Time: 0.290 ms
+ Execution Time: 0.044 ms
+(17 rows)
+

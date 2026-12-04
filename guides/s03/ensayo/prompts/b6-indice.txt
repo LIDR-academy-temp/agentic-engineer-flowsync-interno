@@ -1,0 +1,86 @@
+La consulta de tareas vencidas por responsable, ya validada, y la de las vencidas de una persona van lentas. Debajo tienes su EXPLAIN ANALYZE medido ahora.
+
+Propón un solo índice y justifícalo con el plan: columnas y su orden, si es parcial, qué consulta mejora y cuánto esperas, y qué cuesta. Compara con el hallazgo de la auditoría sobre tasks.assignee_id sin índice.
+
+Después escribe la migración de Lucid que lo crea con CREATE INDEX CONCURRENTLY, sin transacción, con su down. Créala con node ace make:migration, no la apliques y enséñame el SQL con node ace migration:run --dry-run.
+
+Consulta general:
+WITH vencidas AS (
+  SELECT id, assignee_id, due_date
+  FROM tasks
+  WHERE deleted_at IS NULL
+    AND status <> 'done'
+    AND due_date < CURRENT_DATE
+)
+SELECT u.id, u.full_name AS responsable,
+       COUNT(v.id) AS vencidas,
+       MIN(v.due_date) AS la_mas_antigua
+FROM users u
+LEFT JOIN vencidas v ON v.assignee_id = u.id
+GROUP BY u.id, u.full_name
+ORDER BY vencidas DESC, u.id;
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14789.17..14789.68 rows=205 width=27) (actual time=27.050..27.056 rows=205.00 loops=1)
+   Sort Key: (count(tasks.id)) DESC, u.id
+   Sort Method: quicksort  Memory: 34kB
+   Buffers: shared hit=5575
+   ->  HashAggregate  (cost=14779.25..14781.30 rows=205 width=27) (actual time=26.999..27.012 rows=205.00 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: shared hit=5569
+         ->  Hash Right Join  (cost=9.61..14443.71 rows=44739 width=23) (actual time=0.049..25.547 rows=16831.00 loops=1)
+               Hash Cond: (tasks.assignee_id = u.id)
+               Buffers: shared hit=5569
+               ->  Seq Scan on tasks  (cost=0.00..14314.23 rows=44739 width=12) (actual time=0.005..24.067 rows=16828.00 loops=1)
+                     Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (due_date < CURRENT_DATE))
+                     Rows Removed by Filter: 483185
+                     Buffers: shared hit=5564
+               ->  Hash  (cost=7.05..7.05 rows=205 width=15) (actual time=0.033..0.033 rows=205.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                     Buffers: shared hit=5
+                     ->  Seq Scan on users u  (cost=0.00..7.05 rows=205 width=15) (actual time=0.005..0.018 rows=205.00 loops=1)
+                           Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=166
+ Planning Time: 0.276 ms
+ Execution Time: 27.092 ms
+(24 rows)
+
+Consulta de una persona:
+EXPLAIN ANALYZE
+SELECT id, title, due_date
+FROM tasks
+WHERE assignee_id = (SELECT id FROM users WHERE email = 'volumen1@example.com')
+  AND deleted_at IS NULL
+  AND status <> 'done'
+  AND due_date < CURRENT_DATE
+ORDER BY due_date;
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=10741.40..10767.37 rows=223 width=31) (actual time=10.601..12.090 rows=95.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=5645
+   InitPlan 1
+     ->  Seq Scan on users  (cost=0.00..7.56 rows=1 width=4) (actual time=0.012..0.019 rows=1.00 loops=1)
+           Filter: ((email)::text = 'volumen1@example.com'::text)
+           Rows Removed by Filter: 204
+           Buffers: shared hit=5
+   ->  Sort  (cost=9733.82..9734.05 rows=93 width=31) (actual time=8.895..8.896 rows=31.67 loops=3)
+         Sort Key: tasks.due_date
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=5640
+         Worker 0:  Sort Method: quicksort  Memory: 26kB
+         Worker 1:  Sort Method: quicksort  Memory: 26kB
+         ->  Parallel Seq Scan on tasks  (cost=0.00..9730.78 rows=93 width=31) (actual time=0.239..8.869 rows=31.67 loops=3)
+               Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE))
+               Rows Removed by Filter: 166639
+               Buffers: shared hit=5564
+ Planning:
+   Buffers: shared hit=141
+ Planning Time: 0.201 ms
+ Execution Time: 12.111 ms
+(23 rows)
+

@@ -1,0 +1,14 @@
+Pregunta: ¿cuántas tareas vencidas tiene cada responsable? Quiero ver a todas las personas, también las que tienen cero. Vencida: no está en la papelera, no está hecha y su fecha límite es anterior a hoy.
+
+Caso de prueba, con los datos que hay ahora: Ana Ruiz 2, Bruno Gil 1, Carla Sanz 0, Diego Mora 0, Elena Vidal 0.
+
+Esta consulta no cumple el caso:
+
+SELECT u.full_name AS responsable, COUNT(*) AS vencidas
+FROM users u
+LEFT JOIN tasks t ON t.assignee_id = u.id
+WHERE t.due_date <= now() AND t.status <> 'done'
+GROUP BY u.full_name
+ORDER BY vencidas DESC, responsable;
+
+Depúrala por partes con el servidor MCP postgres-lectura: en cada paso enseña la consulta, su resultado y qué error descubre. Termina con una versión con CTE que dé exactamente el caso de prueba. Esquema y reglas del repo: docs/modelo-de-datos.md y backend/app/models/task.ts. No modifiques archivos.

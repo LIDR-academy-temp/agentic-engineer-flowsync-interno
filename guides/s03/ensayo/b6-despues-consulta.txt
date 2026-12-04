@@ -1,0 +1,29 @@
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1894.26..1894.77 rows=205 width=27) (actual time=4.298..4.304 rows=205.00 loops=1)
+   Sort Key: (count(tasks.id)) DESC, u.id
+   Sort Method: quicksort  Memory: 34kB
+   Buffers: shared hit=351
+   ->  HashAggregate  (cost=1884.34..1886.39 rows=205 width=27) (actual time=4.236..4.252 rows=205.00 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: shared hit=345
+         ->  Hash Right Join  (cost=10.03..1539.90 rows=45925 width=23) (actual time=0.093..3.054 rows=16831.00 loops=1)
+               Hash Cond: (tasks.assignee_id = u.id)
+               Buffers: shared hit=345
+               ->  Index Only Scan using tasks_open_assignee_due_date_idx on tasks  (cost=0.42..1407.24 rows=45925 width=12) (actual time=0.023..1.556 rows=16828.00 loops=1)
+                     Index Cond: (due_date < CURRENT_DATE)
+                     Heap Fetches: 0
+                     Index Searches: 31
+                     Buffers: shared hit=340
+               ->  Hash  (cost=7.05..7.05 rows=205 width=15) (actual time=0.064..0.064 rows=205.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                     Buffers: shared hit=5
+                     ->  Seq Scan on users u  (cost=0.00..7.05 rows=205 width=15) (actual time=0.005..0.038 rows=205.00 loops=1)
+                           Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=204
+ Planning Time: 0.421 ms
+ Execution Time: 4.357 ms
+(25 rows)
+

@@ -1,0 +1,3 @@
+Escribe la migración de Lucid que añade deleted_at a tasks según docs/modelo-de-datos.md y el ADR 0003. Con up y down, y down tiene que deshacer exactamente up.
+
+Créala con node ace make:migration. No la apliques, no hagas commits y no toques ninguna migración existente. Antes de terminar enséñame el SQL con node ace migration:run --dry-run y dime qué valor reciben las filas que ya existen.

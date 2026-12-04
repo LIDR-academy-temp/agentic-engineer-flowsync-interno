@@ -1,0 +1,27 @@
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=10741.40..10767.37 rows=223 width=31) (actual time=10.601..12.090 rows=95.00 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=5645
+   InitPlan 1
+     ->  Seq Scan on users  (cost=0.00..7.56 rows=1 width=4) (actual time=0.012..0.019 rows=1.00 loops=1)
+           Filter: ((email)::text = 'volumen1@example.com'::text)
+           Rows Removed by Filter: 204
+           Buffers: shared hit=5
+   ->  Sort  (cost=9733.82..9734.05 rows=93 width=31) (actual time=8.895..8.896 rows=31.67 loops=3)
+         Sort Key: tasks.due_date
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=5640
+         Worker 0:  Sort Method: quicksort  Memory: 26kB
+         Worker 1:  Sort Method: quicksort  Memory: 26kB
+         ->  Parallel Seq Scan on tasks  (cost=0.00..9730.78 rows=93 width=31) (actual time=0.239..8.869 rows=31.67 loops=3)
+               Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (assignee_id = (InitPlan 1).col1) AND (due_date < CURRENT_DATE))
+               Rows Removed by Filter: 166639
+               Buffers: shared hit=5564
+ Planning:
+   Buffers: shared hit=141
+ Planning Time: 0.201 ms
+ Execution Time: 12.111 ms
+(23 rows)
+

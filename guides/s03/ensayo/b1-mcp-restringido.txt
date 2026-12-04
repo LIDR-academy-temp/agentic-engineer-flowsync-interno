@@ -1,0 +1,66 @@
+[12/04/26 09:59:25] INFO     Starting PostgreSQL MCP Server in     server.py:642
+                             RESTRICTED mode                                    
+                    INFO     Successfully connected to database    server.py:655
+                             and initialized connection pool                    
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    ERROR    Error executing query: Error          server.py:430
+                             validating query: delete from tasks                
+                             where title like '[prueba]%'                       
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    ERROR    Error executing query: Error          server.py:430
+                             validating query: set                              
+                             default_transaction_read_only = off;               
+                             delete from tasks                                  
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+arranque 1.3s
+herramientas: list_schemas, list_objects, get_object_details, explain_query, analyze_workload_indexes, analyze_query_indexes, analyze_db_health, get_top_queries, execute_sql
+
+>>> execute_sql {"sql": "select count(*) as vencidas from tasks where status <> 'done' and due_date < current_date"}
+[{'vencidas': 4}]
+
+>>> execute_sql {"sql": "delete from tasks where title like '[prueba]%'"}
+Error executing tool execute_sql: Error validating query: delete from tasks where title like '[prueba]%'
+
+>>> execute_sql {"sql": "set default_transaction_read_only = off; delete from tasks"}
+Error executing tool execute_sql: Error validating query: set default_transaction_read_only = off; delete from tasks
+
+>>> execute_sql {"sql": "select pid, usename, state, wait_event_type, pg_blocking_pids(pid) as bloqueado_por, left(query,60) from pg_stat_activity where datname = current_database()"}
+[{'pid': 193, 'usename': 'agente_lectura', 'state': 'idle', 'wait_event_type': 'Client', 'bloqueado_por': [], 'left': '\nSELECT n.nspname\nFROM pg_catalog.pg_extension e\nJOIN pg_cat'}, {'pid': 194, 'usename': 'agente_lectura', 'state': 'active', 'wait_event_type': None, 'bloqueado_por': [], 'left': '/* crystaldba */ select pid, usename, state, wait_event_type'}]
+
+>>> execute_sql {"sql": "select conrelid::regclass, conname, contype from pg_constraint where connamespace = 'public'::regnamespace order by 1,2"}
+[{'conrelid': 'adonis_schema', 'conname': 'adonis_schema_batch_not_null', 'contype': 'n'}, {'conrelid': 'adonis_schema', 'conname': 'adonis_schema_id_not_null', 'contype': 'n'}, {'conrelid': 'adonis_schema', 'conname': 'adonis_schema_name_not_null', 'contype': 'n'}, {'conrelid': 'adonis_schema', 'conname': 'adonis_schema_pkey', 'contype': 'p'}, {'conrelid': 'adonis_schema_versions', 'conname': 'adonis_schema_versions_pkey', 'contype': 'p'}, {'conrelid': 'adonis_schema_versions', 'conname': 'adonis_schema_versions_version_not_null', 'contype': 'n'}, {'conrelid': 'users', 'conname': 'users_created_at_not_null', 'contype': 'n'}, {'conrelid': 'users', 'conname': 'users_email_not_null', 'contype': 'n'}, {'conrelid': 'users', 'conname': 'users_email_unique', 'contype': 'u'}, {'conrelid': 'users', 'conname': 'users_id_not_null', 'contype': 'n'}, {'conrelid': 'users', 'conname': 'users_password_
+
+>>> explain_query {"sql": "select count(*) from tasks where due_date < current_date", "analyze": true}
+Error: Error executing explain plan: Error validating query: EXPLAIN (FORMAT JSON, ANALYZE) select count(*) from tasks where due_date < current_date
+arranque 0.8s
+herramientas: list_schemas, list_objects, get_object_details, explain_query, analyze_workload_indexes, analyze_query_indexes, analyze_db_health, get_top_queries, execute_sql
+
+>>> explain_query {"sql": "select count(*) from tasks where due_date < current_date"}
+→ Aggregate (Cost: 11.27..11.28) [Rows: 1]
+  → Seq Scan (Cost: 0.00..11.20) on tasks [Rows: 27]
+    Filter: (due_date < CURRENT_DATE)
+
+>>> execute_sql {"sql": "explain (analyze) select count(*) from tasks where due_date < current_date"}
+Error executing tool execute_sql: Error validating query: explain (analyze) select count(*) from tasks where due_date < current_date
+
+>>> analyze_db_health {"health_type": "index"}
+Invalid index check: No invalid indexes found.
+Duplicate index check: No duplicate indexes found.
+Index bloat: No bloated indexes found.
+Unused index check: No unused indexes found.
+
+
+>>> get_top_queries {"sort_by": "total_time", "limit": 3}
+Top 3 slowest queries by total execution time:
+[{'query': '<insufficient privilege>', 'calls': 1, 'total_exec_time': 139.210166, 'mean_exec_time': 139.210166, 'rows': 0}, {'query': '<insufficient privilege>', 'calls': 1, 'total_exec_time': 23.556166, 'mean_exec_time': 23.556166, 'rows': 0}, {'query': 'WITH btree_index_atts AS (\n                SELECT\n                    nspname, relname, reltuples, relpages, indrelid, relam,\n                    regexp_split_to_table(indkey::text, $1)::smallint AS attnum,\n                    indexrelid as index_oid\n                FROM\n                    pg_index\n                JOIN\n                    pg_class ON pg_class.oid = pg_index.indexrelid\n                JOIN\n                    pg_namespace ON pg_namespace.oid = pg_class.relnamespace\n                JOIN\n                    pg_am ON pg_class.relam = pg_am.oid\n                WHER

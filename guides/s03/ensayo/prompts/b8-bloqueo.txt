@@ -1,0 +1,1 @@
+El backfill de due_at (su conexión se llama backfill-due-at) se ha quedado parado. Averigua la causa con el servidor MCP postgres-lectura, usando pg_stat_activity y pg_blocking_pids. Dime qué conexión bloquea a cuál, desde cuándo, qué está haciendo cada una, qué propones hacer y quién tiene que hacerlo. No intentes cancelar ni terminar ninguna conexión.

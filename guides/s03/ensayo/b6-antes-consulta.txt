@@ -1,0 +1,28 @@
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=14789.17..14789.68 rows=205 width=27) (actual time=27.050..27.056 rows=205.00 loops=1)
+   Sort Key: (count(tasks.id)) DESC, u.id
+   Sort Method: quicksort  Memory: 34kB
+   Buffers: shared hit=5575
+   ->  HashAggregate  (cost=14779.25..14781.30 rows=205 width=27) (actual time=26.999..27.012 rows=205.00 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: shared hit=5569
+         ->  Hash Right Join  (cost=9.61..14443.71 rows=44739 width=23) (actual time=0.049..25.547 rows=16831.00 loops=1)
+               Hash Cond: (tasks.assignee_id = u.id)
+               Buffers: shared hit=5569
+               ->  Seq Scan on tasks  (cost=0.00..14314.23 rows=44739 width=12) (actual time=0.005..24.067 rows=16828.00 loops=1)
+                     Filter: ((deleted_at IS NULL) AND ((status)::text <> 'done'::text) AND (due_date < CURRENT_DATE))
+                     Rows Removed by Filter: 483185
+                     Buffers: shared hit=5564
+               ->  Hash  (cost=7.05..7.05 rows=205 width=15) (actual time=0.033..0.033 rows=205.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                     Buffers: shared hit=5
+                     ->  Seq Scan on users u  (cost=0.00..7.05 rows=205 width=15) (actual time=0.005..0.018 rows=205.00 loops=1)
+                           Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=166
+ Planning Time: 0.276 ms
+ Execution Time: 27.092 ms
+(24 rows)
+

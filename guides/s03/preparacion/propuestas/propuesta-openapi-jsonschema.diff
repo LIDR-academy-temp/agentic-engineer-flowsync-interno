@@ -1,0 +1,14 @@
+diff --git a/backend/package.json b/backend/package.json
+index 2543c03..f6eb51b 100644
+--- a/backend/package.json
++++ b/backend/package.json
+@@ -80,5 +80,8 @@
+       "./app/middleware/*.ts"
+     ]
+   },
+-  "prettier": "@adonisjs/prettier-config"
++  "prettier": "@adonisjs/prettier-config",
++  "overrides": {
++    "jsonschema": "1.4.1"
++  }
+ }

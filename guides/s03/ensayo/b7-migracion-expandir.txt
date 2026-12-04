@@ -1,0 +1,27 @@
+$ node ace migration:run --dry-run --no-schema-generate
+------------- database/migrations/1796379139893_alter_tasks_table -------------
+
+SET LOCAL lock_timeout = '2s'
+
+ALTER TABLE "tasks" ADD COLUMN "due_at" timestamptz NULL
+
+------------- END -------------
+$ node ace migration:run
+❯ migrating database/migrations/1796379139893_alter_tasks_table
+❯ migrated database/migrations/1796379139893_alter_tasks_table
+
+Migrated in 104 ms
+❯ Scanned "pg" database and found 3 tables
+❯ Scanned table auth_access_tokens
+❯ Scanned table tasks
+❯ Scanned table users
+❯ Creating schema classes for scanned tables
+[ success ] Schema classes generated (67 ms)
+$ node ace migration:rollback --dry-run --no-schema-generate
+------------- database/migrations/1796379139893_alter_tasks_table -------------
+
+SET LOCAL lock_timeout = '2s'
+
+ALTER TABLE "tasks" DROP COLUMN "due_at"
+
+------------- END -------------

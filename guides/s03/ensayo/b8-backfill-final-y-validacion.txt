@@ -1,0 +1,20 @@
+Pendientes al empezar: 210564
+11:15:14 lote de 10000 filas, hasta id 213859 (total 10000)
+11:15:14 lote de 10000 filas, hasta id 228294 (total 20000)
+Terminado. Filas actualizadas: 175564. Pendientes: 0
+backfill del resto (LOTE=10000 PAUSA=0.2): 10 s
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+            0 |         0 |         0 |   350566
+(1 row)
+
+Timing is on.
+ALTER TABLE
+Time: 1.302 ms
+ALTER TABLE
+Time: 24.280 ms
+          conname          | convalidated |                 pg_get_constraintdef                 
+---------------------------+--------------+------------------------------------------------------
+ tasks_due_at_con_due_date | t            | CHECK (((due_date IS NULL) OR (due_at IS NOT NULL)))
+(1 row)
+

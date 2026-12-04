@@ -1,0 +1,5 @@
+Producto pide que la fecha límite deje de ser un día (tasks.due_date, date) y pase a ser un instante (due_at, timestamptz), sin parar la aplicación. Decisión provisional sobre las fechas antiguas: vencen al terminar el día en Europe/Madrid.
+
+Escribe el plan de expand/contract para este repo. No modifiques nada.
+
+Para cada fase (expandir, escribir en las dos, backfill por lotes, validar, leer de la nueva, contraer): qué cambia (migración, SQL o archivo del repo con su ruta), qué bloqueo toma, cómo se comprueba, cómo se deshace y qué condición permite pasar a la siguiente. Señala qué contradice la spec o el código actual. El backfill tiene que poder interrumpirse y reanudarse. La tabla tiene unas 500 000 filas: compruébalo con el servidor MCP.

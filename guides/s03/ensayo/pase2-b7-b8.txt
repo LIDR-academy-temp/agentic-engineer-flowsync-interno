@@ -1,0 +1,31 @@
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+       230564 |         0 |         0 |   120000
+(1 row)
+
+
+Tests  24 passed (24)
+Pendientes al empezar: 230564
+ pid | aplicacion | state | wait_event_type | wait_event | bloqueado_por | transaccion_abierta | consulta 
+-----+------------+-------+-----------------+------------+---------------+---------------------+----------
+(0 rows)
+
+ pid |   aplicacion    |        state        | wait_event_type |  wait_event   | bloqueado_por | transaccion_abierta |                                consulta                                
+-----+-----------------+---------------------+-----------------+---------------+---------------+---------------------+------------------------------------------------------------------------
+ 213 | psql-mentor     | idle in transaction | Client          | ClientRead    | {}            | 00:00:06            | UPDATE tasks SET title = title WHERE id = (SELECT min(id) FROM tasks W
+ 236 | backfill-due-at | active              | Lock            | transactionid | {213}         | 00:00:03            |  WITH lote AS ( SELECT id FROM tasks WHERE id > 0 AND due_date IS NOT 
+(2 rows)
+
+Terminado. Filas actualizadas: 230564. Pendientes: 0
+desde el ROLLBACK hasta terminar con LOTE=5000 PAUSA=1: 61 s
+ sin_rellenar | sobrantes | distintas | rellenas 
+--------------+-----------+-----------+----------
+            0 |         0 |         0 |   350564
+(1 row)
+
+Timing is on.
+ALTER TABLE
+Time: 1.272 ms
+ALTER TABLE
+Time: 24.984 ms
+PostgreSQL 18.7 (Debian 18.7-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
