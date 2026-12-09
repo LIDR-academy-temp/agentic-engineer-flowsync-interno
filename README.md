@@ -50,10 +50,10 @@ Se trabaja sobre **tu propio fork**, porque sobre el repositorio del curso no ti
 ```bash
 git remote add upstream https://github.com/lidr-academy-temp/flowsync-ai4devs.git
 git fetch upstream
-git checkout -b s13/start upstream/s13/start
+git checkout -b s7/start upstream/s7/start
 ```
 
-> 🚨 **La rama de partida se trae de `upstream`, no de tu fork.** El formulario de Fork de GitHub trae marcada la casilla de copiar **solo la rama por defecto**, así que tu fork se lleva `main` y nada más. Un `git checkout s13/start` a secas moriría con un `did not match any file(s) known to git` que **no menciona al fork por ningún lado**. Y aunque desmarcaras la casilla, un fork es **una foto del momento**: no recibe las ramas que se publiquen después.
+> 🚨 **La rama de partida se trae de `upstream`, no de tu fork.** El formulario de Fork de GitHub trae marcada la casilla de copiar **solo la rama por defecto**, así que tu fork se lleva `main` y nada más. Un `git checkout s7/start` a secas moriría con un `did not match any file(s) known to git` que **no menciona al fork por ningún lado**. Y aunque desmarcaras la casilla, un fork es **una foto del momento**: no recibe las ramas que se publiquen después.
 
 ### 3. Instálalo y levántalo
 
@@ -96,7 +96,7 @@ Apunta también, ahora, qué variables tiene `backend/.env`. Vas a necesitar com
 
 ### 5. Crea tu rama
 
-Trabaja en **tu propia rama**, no en `s13/start`. Créala **antes del primer prompt** con este nombre: `git checkout -b pipeline-<tus-iniciales>`. (El propio proyecto le prohíbe al agente commitear en una rama de partida, así que en cuanto tenga algo que guardar creará una rama nueva y commiteará ahí, **en cada prompt**. Es el proyecto haciendo lo que se le mandó. `git branch` y `git log --oneline` te enseñan dónde está todo, y `git status` saldrá limpio aunque acaben de escribirse cinco archivos.) Si el agente commitea en una rama suya, tráete esos commits a la tuya con `git merge <esa-rama>` antes de empujar.
+Trabaja en **tu propia rama**, no en `s7/start`. Créala **antes del primer prompt** con este nombre: `git checkout -b pipeline-<tus-iniciales>`. (El propio proyecto le prohíbe al agente commitear en una rama de partida, así que en cuanto tenga algo que guardar creará una rama nueva y commiteará ahí, **en cada prompt**. Es el proyecto haciendo lo que se le mandó. `git branch` y `git log --oneline` te enseñan dónde está todo, y `git status` saldrá limpio aunque acaben de escribirse cinco archivos.) Si el agente commitea en una rama suya, tráete esos commits a la tuya con `git merge <esa-rama>` antes de empujar.
 
 ---
 
@@ -172,7 +172,7 @@ En un `HALLAZGOS.md` en la raíz del repositorio:
 
 ## 📤 Cómo se entrega
 
-1. Trabaja en la rama **`pipeline-<tus-iniciales>`** que creaste al preparar el entorno, no en `s13/start`.
+1. Trabaja en la rama **`pipeline-<tus-iniciales>`** que creaste al preparar el entorno, no en `s7/start`.
 2. **Guarda tus prompts en `prompts.md`, en la raíz.** Ese nombre y esa ubicación no son negociables: es lo que lee la herramienta que revisa las entregas. El repositorio ya lo trae con su plantilla puesta. **Cada prompt va en su propio bloque de código**, con el modelo y la herramienta que usaste.
 3. Empuja tu rama a tu fork (`git push -u origin pipeline-<tus-iniciales>`) y abre el **pull request desde tu fork hacia el repositorio del curso** (`github.com/lidr-academy-temp/flowsync-ai4devs`; comprueba que el repositorio base que te propone GitHub es ese y no tu fork), con `HALLAZGOS.md` y `prompts.md` dentro. **Puede que tu pipeline no llegue a correr sobre ese pull request**: en un repositorio público, las Actions de quien colabora por primera vez suelen esperar a que alguien las apruebe, y los dos trabajos de infraestructura se saltan de todos modos, porque un fork no recibe los secretos. Si corre, mira qué pasa; si no, apúntalo. En los dos casos, **apúntalo en la tercera línea si cambia tu respuesta**.
 
@@ -205,7 +205,7 @@ Y si el reloj aprieta de verdad, la prioridad es la **parte A**: la imagen y su 
 
 ---
 
-## 🎯 Qué te llevas del Módulo 13
+## 🎯 Qué te llevas del Módulo s7
 
 **El modelo mental**: que el valor de declarar la infraestructura en un archivo no es automatizarla, es que aparece un diff y, antes de aplicar nada, un plan que enumera lo que se crearía, lo que se modificaría y lo que se destruiría, y que ese plan es la única revisión que en código de aplicación no existe. Que lo que se despliega no es tu código sino una imagen que lleva la máquina dentro, y que construirla desde cero te obliga a escribir lo que dabas por hecho. Que un pipeline en verde no significa que el cambio esté bien, sino que ninguna de las comprobaciones que hay ha fallado, y que cada trabajo responde a una pregunta y no responde a las demás. Que el mejor secreto es el que no existe, que una credencial se clasifica por si su conocimiento da acceso, y que la mitad del pipeline que necesita llaves no corre para un cambio que viene de fuera. Y que una funcionalidad que existe no es una funcionalidad que tú tengas: el plan y la visibilidad del repositorio son parte de la arquitectura.
 
