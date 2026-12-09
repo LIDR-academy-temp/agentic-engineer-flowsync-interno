@@ -50,10 +50,10 @@ Se trabaja sobre **tu propio fork**, porque sobre el repositorio del curso no ti
 ```bash
 git remote add upstream https://github.com/LIDR-academy/flowsync-ai4devs.git
 git fetch upstream
-git checkout -b s12/start upstream/s12/start
+git checkout -b s5/start upstream/s5/start
 ```
 
-> 🚨 **La rama de partida se trae de `upstream`, no de tu fork.** El formulario de Fork de GitHub trae marcada la casilla de copiar **solo la rama por defecto**, así que tu fork se lleva `main` y nada más. Un `git checkout s12/start` a secas moriría con un `did not match any file(s) known to git` que **no menciona al fork por ningún lado**. Y aunque desmarcaras la casilla, un fork es **una foto del momento**: no recibe las ramas que se publiquen después.
+> 🚨 **La rama de partida se trae de `upstream`, no de tu fork.** El formulario de Fork de GitHub trae marcada la casilla de copiar **solo la rama por defecto**, así que tu fork se lleva `main` y nada más. Un `git checkout s5/start` a secas moriría con un `did not match any file(s) known to git` que **no menciona al fork por ningún lado**. Y aunque desmarcaras la casilla, un fork es **una foto del momento**: no recibe las ramas que se publiquen después.
 
 ### 3. Instálalo y levántalo
 
@@ -109,7 +109,7 @@ Apunta esos dos números, el de piezas con nombre y el de valores con nombre. Y 
 
 ### 5. Crea tu rama
 
-Trabaja en **tu propia rama**, no en `s12/start`. Créala **antes del primer prompt** con este nombre:
+Trabaja en **tu propia rama**, no en `s5/start`. Créala **antes del primer prompt** con este nombre:
 
 ```bash
 git checkout -b interfaz-<tus-iniciales>
@@ -184,7 +184,7 @@ En un `HALLAZGOS.md` en la raíz del repositorio:
 
 ## 📤 Cómo se entrega
 
-1. Trabaja en la rama `interfaz-<tus-iniciales>` que creaste al dejar el entorno listo, y no en `s12/start`.
+1. Trabaja en la rama `interfaz-<tus-iniciales>` que creaste al dejar el entorno listo, y no en `s5/start`.
 2. **Guarda tus prompts en `prompts.md`, en la raíz.** Ese nombre y esa ubicación no son negociables: es lo que lee la herramienta que revisa las entregas. El repositorio ya lo trae con su plantilla puesta. **Cada prompt va en su propio bloque de código**, con el modelo y la herramienta que usaste. Aquí importa más que nunca: el prompt con el que pediste la pieza **es** el experimento.
 3. Empuja tu rama a tu fork (`git push -u origin interfaz-<tus-iniciales>`) y abre el **pull request desde tu fork hacia el repositorio del curso** (`github.com/LIDR-academy/flowsync-ai4devs`; comprueba que el repositorio base que te propone GitHub es ese y no tu fork), con `HALLAZGOS.md` y `prompts.md` dentro.
 
@@ -216,7 +216,7 @@ Y si el reloj aprieta de verdad, la prioridad es la **parte A**: el guardarraíl
 
 ---
 
-## 🎯 Qué te llevas del Módulo 12
+## 🎯 Qué te llevas del Módulo 5
 
 **El modelo mental**: que un agente al que se le pide una pantalla no elige mal, se queda sin vocabulario, y que un catálogo con nombres convierte su trabajo de generar en elegir, que es donde un modelo es fiable. Que un valor de color escrito a pelo es un dato y un valor con nombre es una decisión, y que lo que de verdad arregla partir esos nombres en capas no es el rediseño, es poder responder a *si toco esto, qué se rompe*. Que una historia de un componente es una especificación que se ejecuta, así que no puede envejecer en silencio, y que el inventario de lo que se ha mirado y el de lo que existe pasan a ser el mismo documento. Que cómo se ve algo es una afirmación comprobable que ninguna prueba funcional comprueba, y que ahí lo que se automatiza no es el veredicto sino detectar y presentar, porque una diferencia de píxeles es un cambio y no un error. Y que probar interfaces tiene dos alturas que no se sustituyen: si el fallo se puede provocar fijando las entradas de una sola pieza es asunto de la pieza, y si solo aparece cuando dos piezas se pasan algo entre ellas es asunto del recorrido.
 
