@@ -2,11 +2,11 @@
 
 Proyecto de práctica del curso: gestión de tareas en equipo. API en **AdonisJS 7 + SQLite** (`backend/`) y frontend en **React 19 + Vite** (`frontend/`).
 
-Este es el sistema sobre el que trabajas en el Módulo 8. Léelo entero antes de empezar: además de cómo levantarlo, aquí está **el ejercicio y cómo se entrega**.
+Este es el sistema sobre el que trabajas en el Módulo 6. Léelo entero antes de empezar: además de cómo levantarlo, aquí está **el ejercicio y cómo se entrega**.
 
-> 🧪 **Estás en `s8/start-setup`, y esta rama es una excepción a propósito.** Es `s8/start` más una sola cosa: **la suite de evals del directo, ya montada en [`eval-harness/`](eval-harness/)**. Existe para que el mentor la use en clase sin copiar nada, y para que tú, después, tengas **exactamente su mismo entorno** y puedas repetir cada comando tal cual.
+> 🧪 **Esta rama trae, además del proyecto, la suite de evals del directo ya montada en [`eval-harness/`](eval-harness/).** Existe para que el mentor la use en clase sin copiar nada, y para que tú, después, tengas **exactamente su mismo entorno** y puedas repetir cada comando tal cual.
 >
-> - **El ejercicio se hace en `s8/start`, no aquí.** Esta rama trae justo la suite que el ejercicio te pide no usar: medir a mano primero es lo que hace que el directo te sirva.
+> - **El ejercicio se hace en tu propia rama, creada desde `s6/start`, y sin usar la suite.** Aquí está justo la suite que el ejercicio te pide no usar: medir a mano primero es lo que hace que el directo te sirva.
 > - **Los comandos de la sesión se lanzan desde `eval-harness/`**, que es la raíz de la suite. Desde la raíz del proyecto también arrancan, pero si alguna vez tienes la suite copiada en dos sitios, los mide todos y cada caso sale repetido.
 > - **Los informes que genera cada eval caen en `evals/results/`**, dentro de la carpeta desde la que lo lanzas. Las dos rutas posibles están en `.gitignore`: no te ensucian el árbol.
 
@@ -89,12 +89,12 @@ Cinco pasos, y el orden importa:
 4. **Deja el proyecto exactamente como estaba**, o el intento siguiente no mide lo mismo. Son tres comandos y van juntos:
 
    ```bash
-   git checkout -f s8/start            # vuelve a la rama de partida, descartando cambios
-   git reset --hard upstream/s8/start  # deshace lo que el agente haya commiteado
+   git checkout -f s6/start            # vuelve a la rama de partida, descartando cambios
+   git reset --hard upstream/s6/start  # deshace lo que el agente haya commiteado
    git clean -fd                       # borra los archivos nuevos que dejó
    ```
 
-   Comprueba que funcionó: `git status -sb` tiene que responder **solo** la línea que empieza por `## s8/start`. Si aparece cualquier otra, todavía queda algo dentro.
+   Comprueba que funcionó: `git status -sb` tiene que responder **solo** la línea que empieza por `## s6/start`. Si aparece cualquier otra, todavía queda algo dentro.
 
 5. **Repite hasta cinco veces** y anota las dos casillas de cada intento.
 
@@ -131,7 +131,7 @@ git clone git@github.com:<tu-usuario>/flowsync-ai4devs.git
 cd flowsync-ai4devs
 git remote add upstream git@github.com:LIDR-academy/flowsync-ai4devs.git
 git fetch upstream
-git checkout -b s8/start upstream/s8/start
+git checkout -b s6/start upstream/s6/start
 make setup
 ```
 
