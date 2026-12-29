@@ -3,9 +3,8 @@ import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 /**
- * Registro de cuenta. Cubre los requisitos «Registro de una cuenta nueva»,
- * «Validación de los datos de registro» y «Un email, una sola cuenta» de
- * `openspec/specs/auth/spec.md`.
+ * Registro de cuenta: alta, validación de los datos y un solo registro por
+ * email.
  *
  * El aislamiento es una transacción global y no un truncate a propósito: la
  * suite functional pega contra el mismo fichero SQLite que el servidor de
@@ -31,7 +30,7 @@ test.group('Auth | registro', (group) => {
     assert.equal(user.initials, 'AL')
     assert.isString(token)
 
-    // El scenario dice «utilizable en la misma respuesta»: se comprueba usándolo.
+    // El token tiene que servir ya en la misma respuesta: se comprueba usándolo.
     const profile = await client
       .get('/api/v1/account/profile')
       .header('Authorization', `Bearer ${token}`)

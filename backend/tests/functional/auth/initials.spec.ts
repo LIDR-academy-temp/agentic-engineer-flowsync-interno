@@ -3,9 +3,8 @@ import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 /**
- * Iniciales de la cuenta. Cubre los tres scenarios del requisito «Iniciales de
- * la cuenta» de `openspec/specs/auth/spec.md`: dos palabras, una sola palabra,
- * y la cuenta sin nombre, que las deriva del email.
+ * Iniciales de la cuenta. Tres casos: un nombre de dos palabras, uno de una
+ * sola, y la cuenta sin nombre, que las deriva del email.
  */
 test.group('Auth | iniciales', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())

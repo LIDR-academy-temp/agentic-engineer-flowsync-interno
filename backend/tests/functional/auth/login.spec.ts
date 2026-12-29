@@ -3,9 +3,8 @@ import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 /**
- * Inicio de sesión. Cubre el requisito «Inicio de sesión con email y
- * contraseña» de `openspec/specs/auth/spec.md`, incluido el scenario que exige
- * que un email desconocido y una contraseña equivocada respondan igual.
+ * Inicio de sesión con email y contraseña, incluido que un email desconocido y
+ * una contraseña equivocada respondan igual.
  */
 test.group('Auth | login', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
@@ -65,7 +64,7 @@ test.group('Auth | login', (group) => {
       .post('/api/v1/auth/login')
       .json({ email: 'ada@example.com', password: 'no-es-la-suya' })
 
-    // El scenario pide que sean INDISTINGUIBLES: si un día divergen, este test
+    // Tienen que ser INDISTINGUIBLES: si un día divergen, este test
     // cae, y con él la fuga que permitiría enumerar qué emails tienen cuenta.
     desconocido.assertStatus(400)
     equivocada.assertStatus(400)

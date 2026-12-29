@@ -3,9 +3,7 @@ import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 /**
- * Perfil, cierre de sesión y protección de las rutas de cuenta. Cubre los
- * requisitos «Consulta del perfil de la sesión activa», «Cierre de sesión» y
- * «Protección de los recursos de cuenta» de `openspec/specs/auth/spec.md`.
+ * Perfil, cierre de sesión y protección de las rutas de cuenta.
  */
 test.group('Auth | sesión', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())

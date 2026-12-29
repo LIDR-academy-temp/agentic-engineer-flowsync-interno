@@ -3,14 +3,12 @@ import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 
 /**
- * Lo que cada tarea muestra de su responsable. Cubre los tres scenarios del
- * requisito «Lo que cada tarea muestra de su responsable» de
- * `openspec/specs/tasks/spec.md`: que el responsable se pueda identificar, que
+ * Lo que cada tarea muestra de su responsable: que se pueda identificar, que
  * la tarea no filtre datos de la cuenta, y que una cuenta sin nombre siga
  * teniendo iniciales.
  *
- * El requisito habla de «una tarea, suelta o dentro de la lista», así que cada
- * scenario se comprueba en los dos sitios donde una tarea llega al cliente:
+ * La regla vale para una tarea suelta y dentro de la lista, así que cada caso
+ * se comprueba en los dos sitios donde una tarea llega al cliente:
  * `GET /api/v1/tasks` y `GET /api/v1/tasks/:id`. Son dos transformers
  * distintos, y comprobar solo uno dejaría el otro sin red.
  */
@@ -84,11 +82,10 @@ test.group('Tasks | responsable', (group) => {
     const { enLaLista, suelta } = await responsableEnAmbos(client, token, id)
 
     for (const assignee of [enLaLista, suelta]) {
-      // El scenario dice «ni el email ni ningún otro dato de acceso», y el
-      // requisito lo cierra: junto a la tarea no va NINGÚN otro dato de la
-      // cuenta. Por eso se comprueba el juego de claves exacto y no solo la
-      // ausencia del email: en cuanto un cliente recibe un dato de más, ya no
-      // se le puede quitar sin romperlo.
+      // Junto a la tarea no va ningún otro dato de la cuenta. Por eso se
+      // comprueba el juego de claves exacto y no solo la ausencia del email: en
+      // cuanto un cliente recibe un dato de más, ya no se le puede quitar sin
+      // romperlo.
       assert.deepEqual(Object.keys(assignee).sort(), ['fullName', 'id', 'initials'])
       assert.notInclude(JSON.stringify(assignee), 'ada@example.com')
     }

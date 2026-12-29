@@ -4,12 +4,9 @@ La lista de trabajo compartida del equipo: una sola lista con todas las tareas d
 apuntar algo cuesta escribir un título y donde el responsable y el estado de cada tarea se leen sin
 abrir nada.
 
-> **Dónde está la verdad.** Las reglas de esta capability viven en
-> **[`openspec/specs/tasks/spec.md`](../../../openspec/specs/tasks/spec.md)** — 32 requisitos, 124
-> scenarios— y este README **no las repite**: enlaza a cada una y dice dónde está implementada. Lo que
-> sí describe de primera mano es lo que se lee del código: qué rutas existen, qué acepta cada una y
-> cómo se arranca y se prueba todo en local. Si algo de aquí y la spec no concuerdan, manda la spec
-> (ver [ADR 0001](../../adr/0001-openspec-como-fuente-de-verdad.md)).
+> **Dónde está cada cosa.** Los criterios de aceptación viven en las historias del
+> [backlog](../../backlog/README.md). Este README describe lo que se lee del código: qué rutas
+> existen, qué acepta cada una, dónde se cumple cada regla y cómo se arranca y se prueba en local.
 
 ## Endpoints
 
@@ -70,39 +67,38 @@ Las formas que se repiten viven en
 transformers: así el documento **no puede** enseñar el vencimiento en la lista.
 
 Ese fichero es documentación, no validación: describe lo que los controladores ya hacen. Si cambia un
-transformer o un validador, se actualiza en el mismo commit. El documento se construye en cada
-petición y no hay fichero que generar; lo que se commitea es el diff de `.adonisjs/`.
+transformer o un validador, se actualiza en el mismo commit, se regenera la copia versionada en
+[`docs/api/openapi.json`](../../api/openapi.json) con `npm run openapi:generate` y se sube también el
+diff de `.adonisjs/`.
 
 ## Reglas de negocio: dónde vive cada una
 
-Esta tabla no enuncia las reglas; dice **dónde se cumplen** y **qué requisito las manda**. Para saber
-qué exige cada una, se abre el enlace de la derecha.
+Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 
-| Área | Implementada en | Requisito que manda |
-|---|---|---|
-| Crear con solo el título | `createTaskValidator` · [`validators/task.ts`](../../../backend/app/validators/task.ts) y `TasksController.store` | [Creación de una tarea con solo el título](../../../openspec/specs/tasks/spec.md#requirement-creación-de-una-tarea-con-solo-el-título) |
-| Título vacío, en blanco o recortado | `createTaskValidator`, con `trim()` antes de `minLength()` | [Ninguna tarea sin título](../../../openspec/specs/tasks/spec.md#requirement-ninguna-tarea-sin-título) |
-| Longitud máxima del título | `createTaskValidator`, `maxLength(200)` sobre el título ya recortado | [Aviso ante un título demasiado largo](../../../openspec/specs/tasks/spec.md#requirement-aviso-ante-un-título-demasiado-largo) |
-| Responsable y estado los pone el sistema | `TasksController.store`: el validador no acepta esos campos | [Creación de una tarea con solo el título](../../../openspec/specs/tasks/spec.md#requirement-creación-de-una-tarea-con-solo-el-título) |
-| Alcance y orden de la lista | `DEFAULT_LIST_STATUSES` · [`models/task.ts`](../../../backend/app/models/task.ts) y `TasksController.index` | [Una sola lista compartida del espacio](../../../openspec/specs/tasks/spec.md#requirement-una-sola-lista-compartida-del-espacio) |
-| Qué se ve del responsable | `TaskAssigneeTransformer` | [Lo que cada tarea muestra de su responsable](../../../openspec/specs/tasks/spec.md#requirement-lo-que-cada-tarea-muestra-de-su-responsable) |
-| Los tres estados | `TASK_STATUSES` · `models/task.ts`, y `updateTaskStatusValidator` con `vine.enum` | [Tres estados fijos](../../../openspec/specs/tasks/spec.md#requirement-tres-estados-fijos) |
-| Cambiar de estado, sin permisos por responsable | `TaskStatusesController.update` | [Cambio de estado de cualquier tarea](../../../openspec/specs/tasks/spec.md#requirement-cambio-de-estado-de-cualquier-tarea) |
-| Sesión obligatoria | `.use(middleware.auth())` sobre el grupo · `start/routes.ts` | [Las tareas exigen sesión](../../../openspec/specs/tasks/spec.md#requirement-las-tareas-exigen-sesión) |
-| Fecha de vencimiento opcional | Columna `due_date` nulable · [`database/migrations/`](../../../backend/database/migrations/) | [Fecha de vencimiento opcional](../../../openspec/specs/tasks/spec.md#requirement-fecha-de-vencimiento-opcional) |
-| Poner, cambiar y quitar la fecha | `setTaskDueDateValidator` (con `dueDate` nulable) y `TaskDueDatesController.update` | [Fijar, cambiar y retirar la fecha de vencimiento](../../../openspec/specs/tasks/spec.md#requirement-fijar-cambiar-y-retirar-la-fecha-de-vencimiento) |
-| Cuándo una tarea está vencida | `Task.isOverdueOn()` · `models/task.ts` — **única definición del sistema** | [Cuándo una tarea está vencida](../../../openspec/specs/tasks/spec.md#requirement-cuándo-una-tarea-está-vencida) |
-| El día de referencia lo pone quien mira | `taskReferenceDayValidator`, obligatorio y sin valor por defecto | [El día de referencia lo pone quien mira](../../../openspec/specs/tasks/spec.md#requirement-el-día-de-referencia-lo-pone-quien-mira) |
-| La lista no lleva vencimiento | Dos transformers separados, no uno con campos opcionales | [La lista no lleva el vencimiento](../../../openspec/specs/tasks/spec.md#requirement-la-lista-no-lleva-el-vencimiento) |
-| Acotar por estado | `listTasksValidator` y la rama de `TasksController.index` | [Acotar la lista por estado](../../../openspec/specs/tasks/spec.md#requirement-acotar-la-lista-por-estado) |
-| Filtro válido sin resultados ≠ filtro inválido | **Sin cumplir hoy.** `listTasksValidator` declara `status: vine.string().optional()`, no un `vine.enum`, así que un estado inventado no se rechaza: llega al `where` y sale como lista vacía, que es justo lo que el requisito prohíbe. El comentario de `TasksController.index` afirma lo contrario | [Un estado que no existe se rechaza, no se responde vacío](../../../openspec/specs/tasks/spec.md#requirement-un-estado-que-no-existe-se-rechaza-no-se-responde-vacío) |
+| Área | Implementada en |
+|---|---|
+| Crear con solo el título | `createTaskValidator` · [`validators/task.ts`](../../../backend/app/validators/task.ts) y `TasksController.store` |
+| Título vacío, en blanco o recortado | `createTaskValidator`, con `trim()` antes de `minLength()` |
+| Longitud máxima del título | `createTaskValidator`, `maxLength(200)` sobre el título ya recortado |
+| Responsable y estado los pone el sistema | `TasksController.store`: el validador no acepta esos campos |
+| Alcance y orden de la lista | `DEFAULT_LIST_STATUSES` · [`models/task.ts`](../../../backend/app/models/task.ts) y `TasksController.index` |
+| Qué se ve del responsable | `TaskAssigneeTransformer` |
+| Los tres estados | `TASK_STATUSES` · `models/task.ts`, y `updateTaskStatusValidator` con `vine.enum` |
+| Cambiar de estado, sin permisos por responsable | `TaskStatusesController.update` |
+| Sesión obligatoria | `.use(middleware.auth())` sobre el grupo · `start/routes.ts` |
+| Fecha de vencimiento opcional | Columna `due_date` nulable · [`database/migrations/`](../../../backend/database/migrations/) |
+| Poner, cambiar y quitar la fecha | `setTaskDueDateValidator` (con `dueDate` nulable) y `TaskDueDatesController.update` |
+| Cuándo una tarea está vencida | `Task.isOverdueOn()` · `models/task.ts` — **única definición del sistema** |
+| El día de referencia lo pone quien mira | `taskReferenceDayValidator`, obligatorio y sin valor por defecto |
+| La lista no lleva vencimiento | Dos transformers separados, no uno con campos opcionales |
+| Acotar por estado | `listTasksValidator` y la rama de `TasksController.index` |
+| Filtro válido sin resultados ≠ filtro inválido | **Sin cumplir hoy.** `listTasksValidator` declara `status: vine.string().optional()`, no un `vine.enum`, así que un estado inventado no se rechaza: llega al `where` y sale como lista vacía. El comentario de `TasksController.index` afirma lo contrario |
 
 En el frontend, la capability vive en [`pages/tasks-page.tsx`](../../../frontend/src/pages/tasks-page.tsx),
 [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx),
 [`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx) y
 [`components/task-filter.tsx`](../../../frontend/src/components/task-filter.tsx); las llamadas, todas
-en [`lib/api.ts`](../../../frontend/src/lib/api.ts). Los requisitos de interfaz de la spec son los que
-empiezan por «La interfaz SHALL…».
+en [`lib/api.ts`](../../../frontend/src/lib/api.ts).
 
 ## Cómo se prueba en local
 
@@ -126,9 +122,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 
 Los tests de esta capability están en
 [`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). **Hoy solo hay uno**,
-`assignee.spec.ts`, que cubre 3 de los 124 scenarios de la spec: los del requisito *Lo que cada tarea
-muestra de su responsable*. Todo lo demás está sin cubrir, así que el verde de la suite **no** es
-señal de que la capability cumpla su spec.
+`assignee.spec.ts`, que cubre lo que cada tarea muestra de su responsable. Todo lo demás está sin
+cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:
 
@@ -137,8 +132,7 @@ Dos cosas que hay que saber antes de escribir un test aquí:
   por entorno. Aísla siempre con `testUtils.db().withGlobalTransaction()` en un `group.each.setup`,
   como hacen los tests existentes. **No** uses truncate: se llevaría por delante los datos con los que
   estés trabajando.
-- Un test por scenario, citando el requisito en la cabecera del fichero. Es lo que permite leer la
-  spec y saber qué falta.
+- Un test por caso, con un título que diga qué comportamiento comprueba.
 
 ### A mano, contra el servidor real
 
@@ -188,8 +182,8 @@ cd frontend && npm install && npm run dev       # http://localhost:5173
 ```
 
 La lista está en `/tasks`, una tarea en `/tasks/:id`, y el filtro viaja en la URL como `?status=`.
-**El frontend no tiene runner de tests instalado**, así que los requisitos de interfaz de la spec
-—más de la mitad de sus scenarios— solo se pueden comprobar a mano.
+**El frontend no tiene runner de tests instalado**, así que lo que ocurre en la interfaz solo se
+puede comprobar a mano.
 
 ### Antes de dar algo por terminado
 
