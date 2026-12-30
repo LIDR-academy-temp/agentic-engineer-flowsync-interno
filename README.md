@@ -46,29 +46,8 @@ cd frontend && npm run lint && npm run build
 | Tareas: rutas, reglas y cómo probarlas | [`docs/capabilities/tasks/`](./docs/capabilities/tasks/README.md) |
 | Contrato de la API | [`docs/api/openapi.json`](./docs/api/openapi.json) |
 
-## Ejercicio previo a la sesión 1: trabajar sin harness
+## Sesión 1: anatomía de un harness
 
-Antes de construir nada, conviene ver cómo se comporta tu agente cuando solo cuenta con el código y con lo que le escribes en el chat. Lo que anotes aquí es el punto de partida de la sesión.
+Esta rama es el punto de partida del directo. Trae la aplicación sin ningún archivo de harness: ni instrucciones, ni reglas, ni permisos para el agente. La primera capa se construye durante la sesión y queda en `v2/s1/end`.
 
-**El fallo.** Una tarea en «Hecho» cuya fecha de vencimiento ya pasó se sigue mostrando como vencida.
-
-**Reglas**
-
-- Trabaja en tu propia rama: `git checkout -b s1/<tu-nombre>`.
-- No añadas archivos de instrucciones, reglas ni configuración para el agente, ni le pidas que los genere.
-- Si tienes instrucciones personales configuradas en tu herramienta, desactívalas o anótalo en la bitácora.
-
-**Pasos**
-
-1. Arranca la aplicación y reproduce el fallo.
-2. Pide a tu agente que lo corrija, con tus palabras, y que añada un test que falle antes del arreglo y pase después.
-3. Revisa el diff y ejecuta las comprobaciones de arriba.
-4. Escribe la bitácora en `docs/ejercicios/s1-bitacora.md`:
-   - qué herramienta y modelo usaste;
-   - qué le pediste, tal cual;
-   - qué hizo bien sin que se lo dijeras;
-   - qué tuviste que repetir o corregir;
-   - qué dio por hecho sin comprobarlo y qué convenciones del proyecto pasó por alto;
-   - qué comandos ejecutó y cuáles te pidió permiso para ejecutar.
-
-**Entrega:** un PR con la corrección, el test y la bitácora.
+No hay ejercicio previo. Solo comprueba antes de la sesión que la aplicación arranca en tu equipo.
