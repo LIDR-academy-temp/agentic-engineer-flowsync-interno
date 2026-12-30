@@ -48,6 +48,12 @@ cd frontend && npm run lint && npm run build
 
 ## Sesión 1: anatomía de un harness
 
-Esta rama es el punto de partida del directo. Trae la aplicación sin ningún archivo de harness: ni instrucciones, ni reglas, ni permisos para el agente. La primera capa se construye durante la sesión y queda en `v2/s1/end`.
+Esta rama es el resultado del directo: la primera capa del harness y la edición del título de una tarea.
 
-No hay ejercicio previo. Solo comprueba antes de la sesión que la aplicación arranca en tu equipo.
+| Pieza | Dónde está |
+|---|---|
+| Instrucciones del proyecto | [`AGENTS.md`](./AGENTS.md), que [`CLAUDE.md`](./CLAUDE.md) importa |
+| Reglas por carpeta | [`backend/AGENTS.md`](./backend/AGENTS.md) y [`frontend/AGENTS.md`](./frontend/AGENTS.md) |
+| Permisos y modos | [`docs/harness/permisos.md`](./docs/harness/permisos.md) |
+
+Claude Code pide confiar en la carpeta la primera vez. Hasta que aceptas, aplica las reglas de denegación pero no las de permitir.
