@@ -1,0 +1,31 @@
+# FlowSync
+
+Gestor de tareas en equipo. `backend/` es la API (AdonisJS 7, SQLite) y `frontend/` la interfaz (React 19 y Vite). No hay `package.json` en la raíz: los comandos se ejecutan dentro de cada carpeta.
+
+## Antes de tocar código
+
+- Antes de editar o **crear** archivos en `backend/`, lee `backend/AGENTS.md`; en `frontend/`, `frontend/AGENTS.md`.
+- Lee y edita con las herramientas de archivos, no con `cat`, `sed` ni scripts: las reglas de cada carpeta se cargan al abrir sus archivos.
+- Los criterios de aceptación están en `docs/backlog/`. Las decisiones marcadas como abiertas (`PA-n`) o `[PROPUESTO]` no las cierres tú: di qué has asumido.
+
+## Antes de dar algo por terminado
+
+```bash
+cd backend  && npm test && npm run lint && npm run typecheck && npm run openapi:check
+cd frontend && npm run lint && npm run build
+```
+
+En el resumen final, separa lo que has comprobado de lo que queda por probar a mano.
+
+## Límites
+
+- Haz lo que pide la historia. Si ves otro problema, dilo y no lo arregles.
+- No instales dependencias ni abras navegadores sin preguntar.
+- No escribas datos en la base de desarrollo (`backend/tmp/db.sqlite3`): la usan también los tests.
+- Si arrancas un servidor, páralo tú. No pares procesos que no hayas arrancado.
+
+## Git y redacción
+
+- No hagas commit ni push si no te lo piden. Nunca en `main` ni en una rama `v2/*`.
+- Commits en español con prefijo convencional (`feat:`, `fix:`, `docs:`…), explicando el porqué.
+- Documentación y comentarios en español; identificadores en inglés.
