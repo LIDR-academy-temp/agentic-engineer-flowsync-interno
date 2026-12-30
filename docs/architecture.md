@@ -49,11 +49,12 @@ C4Container
   | POST | `/api/v1/tasks` | `TasksController.store` | sí |
   | GET | `/api/v1/tasks/:id` | `TasksController.show` | sí |
   | PATCH | `/api/v1/tasks/:id/status` | `TaskStatusesController.update` | sí |
+  | PATCH | `/api/v1/tasks/:id/title` | `TaskTitlesController.update` | sí |
   | PUT | `/api/v1/tasks/:id/due-date` | `TaskDueDatesController.update` | sí |
 
 - **Validadores** ([`backend/app/validators/`](../backend/app/validators/)) — VineJS 4 con
   `vine.create()`, consumidos con `request.validateUsing(...)`. `user.ts` cubre registro y
-  login; `task.ts` cubre la creación, el filtro por estado, el cambio de estado, el día de
+  login; `task.ts` cubre la creación, la edición del título, el filtro por estado, el cambio de estado, el día de
   referencia y la fecha de vencimiento.
 
 - **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User` y `Task`. No declaran

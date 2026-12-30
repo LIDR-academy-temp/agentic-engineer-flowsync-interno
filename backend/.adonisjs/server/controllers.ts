@@ -9,5 +9,6 @@ export const controllers = {
   Profile: () => import('#controllers/profile_controller'),
   TaskDueDates: () => import('#controllers/task_due_dates_controller'),
   TaskStatuses: () => import('#controllers/task_statuses_controller'),
+  TaskTitles: () => import('#controllers/task_titles_controller'),
   Tasks: () => import('#controllers/tasks_controller'),
 }

@@ -20,6 +20,7 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 | `POST /tasks` | `{ "title": "..." }` | [`TasksController.store`](../../../backend/app/controllers/tasks_controller.ts) | `201` · la tarea creada |
 | `GET /tasks/:id` | `today=AAAA-MM-DD` en query, **obligatorio** | [`TasksController.show`](../../../backend/app/controllers/tasks_controller.ts) | `200` · la tarea con vencimiento |
 | `PATCH /tasks/:id/status` | `{ "status": "pending \| in_progress \| done" }` | [`TaskStatusesController.update`](../../../backend/app/controllers/task_statuses_controller.ts) | `200` · la tarea ya cambiada |
+| `PATCH /tasks/:id/title` | `{ "title": "..." }` | [`TaskTitlesController.update`](../../../backend/app/controllers/task_titles_controller.ts) | `200` · la tarea ya renombrada |
 | `PUT /tasks/:id/due-date` | `{ "dueDate": "AAAA-MM-DD" \| null, "today": "AAAA-MM-DD" }` | [`TaskDueDatesController.update`](../../../backend/app/controllers/task_due_dates_controller.ts) | `200` · la tarea con vencimiento |
 
 Toda respuesta va envuelta en `{ "data": ... }` por el serializer de
@@ -30,7 +31,7 @@ Toda respuesta va envuelta en `{ "data": ... }` por el serializer de
 Son objetos distintos a propósito, no el mismo con campos opcionales:
 
 - **Tarea de lista** — [`TaskTransformer`](../../../backend/app/transformers/task_transformer.ts).
-  La devuelven `GET /tasks`, `POST /tasks` y `PATCH /tasks/:id/status`. **No lleva vencimiento.**
+  La devuelven `GET /tasks`, `POST /tasks`, `PATCH /tasks/:id/status` y `PATCH /tasks/:id/title`. **No lleva vencimiento.**
 
   ```json
   { "id": 1, "title": "Revisar el informe", "status": "pending",
@@ -55,7 +56,7 @@ recorta a `id`, `fullName` e `initials` — nunca el email.
 
 ### El contrato, servido
 
-Las cinco operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
+Las seis operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
 parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
 códigos `200`/`201`/`401`/`404`/`422` de cada operación, cada uno con la forma de lo que devuelve.
@@ -80,6 +81,7 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Crear con solo el título | `createTaskValidator` · [`validators/task.ts`](../../../backend/app/validators/task.ts) y `TasksController.store` |
 | Título vacío, en blanco o recortado | `createTaskValidator`, con `trim()` antes de `minLength()` |
 | Longitud máxima del título | `createTaskValidator`, `maxLength(200)` sobre el título ya recortado |
+| Editar el título, con las mismas reglas que al crear | `updateTaskTitleValidator` y `taskTitle()` · `validators/task.ts`; `TaskTitlesController.update` |
 | Responsable y estado los pone el sistema | `TasksController.store`: el validador no acepta esos campos |
 | Alcance y orden de la lista | `DEFAULT_LIST_STATUSES` · [`models/task.ts`](../../../backend/app/models/task.ts) y `TasksController.index` |
 | Qué se ve del responsable | `TaskAssigneeTransformer` |
@@ -121,8 +123,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). **Hoy solo hay uno**,
-`assignee.spec.ts`, que cubre lo que cada tarea muestra de su responsable. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son dos:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable, y `title.spec.ts`, la edición del título. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:
@@ -161,12 +163,17 @@ curl -s "http://localhost:3333/api/v1/tasks?status=pending" -H "Authorization: B
 # 4. Una tarea suelta — el día de referencia es obligatorio
 curl -s "http://localhost:3333/api/v1/tasks/1?today=2026-08-20" -H "Authorization: Bearer $TOKEN"
 
-# 5. Cambiar el estado
+# 5. Cambiar el título
+curl -s -X PATCH http://localhost:3333/api/v1/tasks/1/title \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"title":"Revisar el informe anual"}'
+
+# 6. Cambiar el estado
 curl -s -X PATCH http://localhost:3333/api/v1/tasks/1/status \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"status":"in_progress"}'
 
-# 6. Poner una fecha ya pasada: vuelve con isOverdue true
+# 7. Poner una fecha ya pasada: vuelve con isOverdue true
 curl -s -X PUT http://localhost:3333/api/v1/tasks/1/due-date \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"dueDate":"2026-08-19","today":"2026-08-20"}'

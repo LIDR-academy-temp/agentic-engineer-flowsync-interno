@@ -2,6 +2,8 @@ import vine from '@vinejs/vine'
 import { TASK_STATUSES } from '#models/task'
 import type { DateTime } from 'luxon'
 
+const taskTitle = () => vine.string().trim().minLength(1).maxLength(200)
+
 /**
  * El título es lo único que una tarea necesita para existir, así que es lo
  * único que se pide aquí. Responsable y estado no se aceptan: los pone el
@@ -14,7 +16,15 @@ import type { DateTime } from 'luxon'
  * y superarlo es un error, nunca un recorte silencioso.
  */
 export const createTaskValidator = vine.create({
-  title: vine.string().trim().minLength(1).maxLength(200),
+  title: taskTitle(),
+})
+
+/**
+ * Editar el título aplica la misma regla que al crear. Comparten `taskTitle()`
+ * para que no puedan divergir.
+ */
+export const updateTaskTitleValidator = vine.create({
+  title: taskTitle(),
 })
 
 /**

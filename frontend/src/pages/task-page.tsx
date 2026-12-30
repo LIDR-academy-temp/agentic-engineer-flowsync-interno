@@ -10,9 +10,10 @@ import * as api from '@/lib/api'
 import { ApiError } from '@/lib/api'
 import { useAuth } from '@/auth/use-auth'
 import { FieldError } from '@/components/field-error'
+import { TaskTitleEditor } from '@/components/task-title-editor'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { TASK_STATUS_LABELS, type TaskDetail } from '@/lib/types'
@@ -96,7 +97,8 @@ export function TaskPage() {
     try {
       setTask(await api.setTaskDueDate(task.id, dueDate, token))
     } catch (error: unknown) {
-      setTask(previous)
+      // Solo vuelve atrás la fecha: entretanto ha podido cambiar el título.
+      setTask((current) => current && { ...current, dueDate: previous.dueDate })
       setDueDateError(
         error instanceof ApiError
           ? (error.fieldErrors.dueDate ?? error.message)
@@ -105,6 +107,22 @@ export function TaskPage() {
     } finally {
       setSaving(false)
     }
+  }
+
+  const saveTitle = async (title: string) => {
+    if (!token || !task) return
+
+    const saved = await api.updateTaskTitle(task.id, title, token)
+
+    // La respuesta no trae vencimiento: se toma de ella solo lo que cambió.
+    setTask(
+      (current) =>
+        current && {
+          ...current,
+          title: saved.title,
+          updatedAt: saved.updatedAt,
+        },
+    )
   }
 
   const handleDueDateChange = (value: string) => {
@@ -155,7 +173,7 @@ export function TaskPage() {
         ) : (
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">{task.title}</CardTitle>
+              <TaskTitleEditor title={task.title} onSave={saveTitle} />
               <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
                 <span
                   className="bg-muted flex size-6 items-center justify-center rounded-full text-xs font-medium"

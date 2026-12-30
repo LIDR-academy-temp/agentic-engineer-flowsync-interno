@@ -32,6 +32,9 @@ export interface ApiDefinition {
     taskStatuses: {
       update: typeof routes['tasks.task_statuses.update']
     }
+    taskTitles: {
+      update: typeof routes['tasks.task_titles.update']
+    }
     taskDueDates: {
       update: typeof routes['tasks.task_due_dates.update']
     }

@@ -264,6 +264,21 @@
           "status"
         ]
       },
+      "UpdateTaskTitleBody": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "Revisar el informe trimestral",
+            "description": "La misma regla que al crear: se recortan los extremos y nunca se trunca."
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
       "SetTaskDueDateBody": {
         "type": "object",
         "properties": {
@@ -636,6 +651,81 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateTaskStatusBody"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{id}/title": {
+      "patch": {
+        "summary": "Cambiar el título de una tarea",
+        "description": "Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, sin fecha ni condición de vencida.",
+        "tags": [
+          "TaskTitles"
+        ],
+        "responses": {
+          "200": {
+            "description": "La tarea con su título nuevo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token o no es válido. Nada cambia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe ninguna tarea con ese identificador. Se comprueba antes que el cuerpo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "El título falta, está vacío, es solo espacios o pasa de 200 caracteres. La tarea conserva el que tenía.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTaskTitleBody"
               }
             }
           }

@@ -150,6 +150,17 @@ export class CreateTaskBody {
   title!: string
 }
 
+export class UpdateTaskTitleBody {
+  @ApiProperty({
+    type: 'string',
+    minLength: 1,
+    maxLength: 200,
+    example: 'Revisar el informe trimestral',
+    description: 'La misma regla que al crear: se recortan los extremos y nunca se trunca.',
+  })
+  title!: string
+}
+
 export class UpdateTaskStatusBody {
   @ApiProperty({
     enum: [...TASK_STATUSES],

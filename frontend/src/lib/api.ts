@@ -288,3 +288,16 @@ export function updateTaskStatus(
     token,
   }).then((response) => response.data)
 }
+
+/** Cambia solo el título. Responde con la forma de lista, sin vencimiento. */
+export function updateTaskTitle(
+  id: number,
+  title: string,
+  token: string,
+): Promise<Task> {
+  return request<{ data: Task }>(`/api/v1/tasks/${id}/title`, {
+    method: 'PATCH',
+    body: { title },
+    token,
+  }).then((response) => response.data)
+}
