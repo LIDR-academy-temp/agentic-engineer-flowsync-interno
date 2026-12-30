@@ -1,0 +1,16 @@
+{
+  // Solo lista de permitidos: Cursor no tiene reglas de denegación en este archivo.
+  "terminalAllowlist": [
+    "npm test",
+    "npm run lint",
+    "npm run typecheck",
+    "npm run build",
+    "npm run openapi:check",
+    "npm run openapi:generate",
+    "node ace test",
+    "node ace list:routes",
+    "git status",
+    "git diff",
+    "git log"
+  ]
+}

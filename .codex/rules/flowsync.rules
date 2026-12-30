@@ -1,0 +1,20 @@
+# Codex carga estas reglas solo si el proyecto es de confianza. Son experimentales.
+# Lo que no aparece aquí queda bajo el sandbox y la política de aprobación de cada persona.
+
+prefix_rule(
+    pattern = ["node", "ace", ["migration:fresh", "migration:reset", "migration:rollback"]],
+    decision = "forbidden",
+    justification = "Borra datos de la base de desarrollo. Pide a la persona que lo ejecute.",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Publica cambios: lo decide la persona.",
+)
+
+prefix_rule(
+    pattern = ["npm", "install"],
+    decision = "prompt",
+    justification = "Cambia las dependencias.",
+)
