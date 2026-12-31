@@ -48,15 +48,21 @@ cd frontend && npm run lint && npm run build
 | Tareas: rutas, reglas y cómo probarlas | [`docs/capabilities/tasks/`](./docs/capabilities/tasks/README.md) |
 | Contrato de la API | [`docs/api/openapi.json`](./docs/api/openapi.json) |
 
-## Sesión 2: las capacidades
+## Sesión 3: el flujo agéntico
 
-Esta rama es el resultado del directo.
+Esta rama es el punto de partida del directo. Trae el requisito de los comentarios ya cerrado, OpenSpec instalado y la spec principal de tareas.
+
+Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo:
+
+```bash
+npm install -g @fission-ai/openspec@2.5.0
+openspec validate --all --strict
+```
+
+Las skills `openspec-*` ya están en [`.agents/skills/`](./.agents/skills/): no ejecutes `openspec init`.
 
 | Pieza | Dónde está |
 |---|---|
-| Instrucciones y reglas por carpeta | `AGENTS.md`, `backend/AGENTS.md`, `frontend/AGENTS.md` |
-| Skills | [`.agents/skills/`](./.agents/skills/) (Claude Code las ve a través de `.claude/skills/`) |
-| Servidor MCP | [`docs/harness/mcp.md`](./docs/harness/mcp.md) |
-| Permisos y modos | [`docs/harness/permisos.md`](./docs/harness/permisos.md) |
+| Spec de tareas | [`openspec/specs/tasks/spec.md`](./openspec/specs/tasks/spec.md) |
+| Requisito de comentarios | [`docs/requisitos/comentarios-en-tareas.md`](./docs/requisitos/comentarios-en-tareas.md) |
 | Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
-| Requisitos cerrados | [`docs/requisitos/`](./docs/requisitos/) |

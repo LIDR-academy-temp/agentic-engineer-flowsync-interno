@@ -8,6 +8,7 @@ Cada documento responde una pregunta. Si lo que buscas no está en ninguno, no e
 | ¿Qué significa cada cosa y qué reglas no se tocan? | [`contexto.md`](./contexto.md) | cambia el dominio |
 | ¿Para quién es esto y qué queda fuera? | [`prd/`](./prd/) | cambia el alcance, con fecha |
 | ¿Qué se decidió antes de construir algo? | [`requisitos/`](./requisitos/) | se cierra un requisito |
+| ¿Qué hace el sistema hoy, regla a regla? | [`../openspec/specs/`](../openspec/specs/) | se archiva un change |
 | ¿Cómo sé que una historia está hecha? | [`backlog/`](./backlog/README.md) | se refina la historia |
 | ¿Qué piezas hay y cómo se hablan? | [`architecture.md`](./architecture.md) | cambia una ruta, un contenedor o el esquema |
 | ¿Qué rutas hay en tareas y cómo se prueban? | [`capabilities/tasks/`](./capabilities/tasks/README.md) | cambia el contrato o una regla |
