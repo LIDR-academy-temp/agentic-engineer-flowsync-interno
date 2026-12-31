@@ -115,5 +115,5 @@ start: ## Levanta backend y frontend a la vez
 clean: ## Borra node_modules y la base de datos SQLite
 	@echo "🧹 Limpiando..."
 	@rm -rf $(BACKEND)/node_modules $(FRONTEND)/node_modules
-	@rm -f $(BACKEND)/tmp/db.sqlite3 $(BACKEND)/tmp/db.sqlite3-wal $(BACKEND)/tmp/db.sqlite3-shm
+	@rm -f $(BACKEND)/tmp/db.sqlite3 $(BACKEND)/tmp/db.sqlite3-wal $(BACKEND)/tmp/db.sqlite3-shm $(BACKEND)/tmp/db.test.sqlite3*
 	@echo "✅ Listo. Vuelve a ejecutar: make setup"

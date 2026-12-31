@@ -41,7 +41,8 @@ export const plugins: Config['plugins'] = [
  * The teardown functions are executed after all the tests
  */
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
-  setup: [],
+  // La base de tests se crea sola la primera vez y queda vacía al terminar.
+  setup: [() => testUtils.db().migrate()],
   teardown: [],
 }
 

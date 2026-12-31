@@ -20,4 +20,4 @@ AdonisJS 7, Lucid 22 y VineJS 4. Son versiones muy recientes: ante una duda de A
 ## Tests
 
 - Japa, en `tests/functional/`. Aísla con `testUtils.db().withGlobalTransaction()`; nunca con `truncate`.
-- Usan la misma base que el servidor de desarrollo. Si tiene datos, fallan con `UNIQUE constraint failed`: no es tu código. Pide permiso antes de vaciarla.
+- Usan su propio fichero, `tmp/db.test.sqlite3`, que se migra solo. No toques los datos de desarrollo desde un test.

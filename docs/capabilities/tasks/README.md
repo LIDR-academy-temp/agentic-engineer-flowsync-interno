@@ -129,11 +129,10 @@ cubrir, así que el verde de la suite **no** es señal de que la capability func
 
 Dos cosas que hay que saber antes de escribir un test aquí:
 
-- La suite functional pega contra **el mismo fichero SQLite que el servidor de desarrollo**:
-  [`config/database.ts`](../../../backend/config/database.ts) declara una sola conexión sin override
-  por entorno. Aísla siempre con `testUtils.db().withGlobalTransaction()` en un `group.each.setup`,
-  como hacen los tests existentes. **No** uses truncate: se llevaría por delante los datos con los que
-  estés trabajando.
+- La suite usa su propio fichero, `tmp/db.test.sqlite3`
+  ([`config/database.ts`](../../../backend/config/database.ts)), que se migra al arrancar. Aísla cada
+  test con `testUtils.db().withGlobalTransaction()` en un `group.each.setup`, como hacen los
+  existentes.
 - Un test por caso, con un título que diga qué comportamiento comprueba.
 
 ### A mano, contra el servidor real

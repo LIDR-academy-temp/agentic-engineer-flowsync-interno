@@ -72,7 +72,7 @@ C4Container
   `ctx.serialize()` en cada `HttpContext`.
 
 **Base de datos** — una única conexión SQLite declarada en
-[`backend/config/database.ts`](../backend/config/database.ts), sin override por entorno. Tres
+[`backend/config/database.ts`](../backend/config/database.ts); los tests apuntan a otro fichero. Tres
 tablas creadas por las migraciones de [`backend/database/migrations/`](../backend/database/migrations/):
 `users`, `auth_access_tokens` y `tasks`, esta última con `assignee_id` apuntando a `users` con
 `onDelete CASCADE` y una `due_date` nulable.
@@ -98,5 +98,4 @@ vencimiento. La sesión vive en [`frontend/src/auth/`](../frontend/src/auth/) y 
   guard `api`, pero ninguna ruta lo usa; el `default` es `api` y toda la autenticación real va
   por access tokens opacos.
 - **Los tests no son un contenedor.** Las suites de `backend/tests/` no se ejecutan en
-  producción; conviene saber, eso sí, que pegan contra el mismo fichero SQLite que el servidor
-  de desarrollo, porque `config/database.ts` no tiene override por entorno.
+  producción, y usan su propio fichero SQLite (`tmp/db.test.sqlite3`).

@@ -21,7 +21,7 @@ En el resumen final, separa lo que has comprobado de lo que queda por probar a m
 
 - Haz lo que pide la historia. Si ves otro problema, dilo y no lo arregles.
 - No instales dependencias ni abras navegadores sin preguntar.
-- No escribas datos en la base de desarrollo (`backend/tmp/db.sqlite3`): la usan también los tests.
+- No borres ni modifiques datos de la base de desarrollo (`backend/tmp/db.sqlite3`) sin permiso.
 - Si arrancas un servidor, páralo tú. No pares procesos que no hayas arrancado.
 
 ## Git y redacción

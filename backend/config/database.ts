@@ -15,7 +15,8 @@ const dbConfig = defineConfig({
       client: 'better-sqlite3',
 
       connection: {
-        filename: app.tmpPath('db.sqlite3'),
+        // Los tests tienen su propio fichero: con datos de desarrollo dentro fallaban.
+        filename: app.tmpPath(app.inTest ? 'db.test.sqlite3' : 'db.sqlite3'),
       },
 
       /**
