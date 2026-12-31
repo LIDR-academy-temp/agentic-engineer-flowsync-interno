@@ -1,6 +1,6 @@
 ---
 name: backend
-description: Procedimiento para añadir o cambiar un endpoint de la API de FlowSync (ruta, controlador, validador, transformer, OpenAPI y tests). Úsala al implementar o modificar cualquier cosa en backend/app, backend/start o backend/tests.
+description: Procedimiento para añadir o cambiar un endpoint de la API de FlowSync (ruta, controlador, validador, transformer, OpenAPI y tests). Úsala al implementar, modificar o planificar cualquier cosa en backend/app, backend/start o backend/tests, aunque solo te pidan los pasos.
 ---
 
 # Añadir o cambiar un endpoint

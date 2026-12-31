@@ -1,6 +1,6 @@
 ---
 name: base-de-datos
-description: Procedimiento para cambiar el esquema o los datos de FlowSync con migraciones de Lucid sobre SQLite. Úsala cuando haya que añadir, cambiar o quitar una tabla, columna, índice o relación, o rellenar datos existentes. No hace falta para leer o borrar filas desde un controlador.
+description: Procedimiento para cambiar el esquema o los datos de FlowSync con migraciones de Lucid sobre SQLite. Úsala cuando haya que añadir, cambiar o quitar una tabla, columna, índice o relación, o rellenar datos existentes, también si solo te piden planificarlo o explicar los pasos. No hace falta para leer o borrar filas desde un controlador.
 ---
 
 # Cambiar el esquema
