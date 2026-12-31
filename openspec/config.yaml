@@ -1,0 +1,15 @@
+schema: spec-driven
+skillsScope: project
+
+# Corto a propósito: las reglas del repo viven en los AGENTS.md y el contexto en docs/.
+context: |
+  Escribe todos los artefactos en español.
+  Deja en inglés las cabeceras estructurales de OpenSpec (Purpose, Requirements,
+  Requirement, Scenario, ADDED, MODIFIED, REMOVED) y las palabras SHALL y MUST:
+  la validación las exige.
+  FlowSync es una lista de tareas compartida. Glosario y reglas de producto en
+  docs/contexto.md; cola de trabajo en docs/backlog.md.
+
+rules:
+  proposal:
+    - "Si existe un requisito en docs/requisitos/ para este trabajo, es la fuente: no reabras sus decisiones."
