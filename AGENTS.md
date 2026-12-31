@@ -6,6 +6,8 @@ Gestor de tareas en equipo. `backend/` es la API (AdonisJS 7, SQLite) y `fronten
 
 - Antes de editar o **crear** archivos en `backend/`, lee `backend/AGENTS.md`; en `frontend/`, `frontend/AGENTS.md`.
 - Lee y edita con las herramientas de archivos, no con `cat`, `sed` ni scripts: las reglas de cada carpeta se cargan al abrir sus archivos.
+- Antes de empezar un trabajo, busca su fila en `docs/backlog.md`: dice de qué depende y qué está sin decidir. Al terminarlo, actualízala.
+- El glosario y las reglas de producto están en `docs/contexto.md`.
 - Los criterios de aceptación están en `docs/backlog/`. Las decisiones marcadas como abiertas (`PA-n`) o `[PROPUESTO]` no las cierres tú: di qué has asumido.
 
 ## Antes de dar algo por terminado
