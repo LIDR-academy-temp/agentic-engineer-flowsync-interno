@@ -40,20 +40,21 @@ cd frontend && npm run lint && npm run build
 
 | Qué | Dónde |
 |---|---|
+| Mapa de la documentación | [`docs/README.md`](./docs/README.md) |
 | Producto | [`docs/prd/`](./docs/prd/) |
+| Qué está hecho y qué viene | [`docs/backlog.md`](./docs/backlog.md) |
 | Historias y criterios de aceptación | [`docs/backlog/`](./docs/backlog/README.md) |
 | Arquitectura | [`docs/architecture.md`](./docs/architecture.md) |
 | Tareas: rutas, reglas y cómo probarlas | [`docs/capabilities/tasks/`](./docs/capabilities/tasks/README.md) |
 | Contrato de la API | [`docs/api/openapi.json`](./docs/api/openapi.json) |
 
-## Sesión 1: anatomía de un harness
+## Sesión 2: las capacidades
 
-Esta rama es el resultado del directo: la primera capa del harness y la edición del título de una tarea.
+Esta rama es el punto de partida del directo. Trae la primera capa del harness, la solución del ejercicio previo, la skill `close-requirement` y la documentación que se recorre en la sesión.
 
 | Pieza | Dónde está |
 |---|---|
-| Instrucciones del proyecto | [`AGENTS.md`](./AGENTS.md), que [`CLAUDE.md`](./CLAUDE.md) importa |
-| Reglas por carpeta | [`backend/AGENTS.md`](./backend/AGENTS.md) y [`frontend/AGENTS.md`](./frontend/AGENTS.md) |
+| Instrucciones y reglas por carpeta | `AGENTS.md`, `backend/AGENTS.md`, `frontend/AGENTS.md` |
+| Skills | [`.agents/skills/`](./.agents/skills/) (Claude Code las ve a través de `.claude/skills/`) |
 | Permisos y modos | [`docs/harness/permisos.md`](./docs/harness/permisos.md) |
-
-Claude Code pide confiar en la carpeta la primera vez. Hasta que aceptas, aplica las reglas de denegación pero no las de permitir.
+| Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
