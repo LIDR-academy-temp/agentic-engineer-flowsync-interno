@@ -8,7 +8,7 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 
 | ID | Qué | Historia | Depende de | Abierto antes de empezar |
 |---|---|---|---|---|
-| E2-11 | Comentarios en las tareas | sin historia todavía ([petición](#peticiones-sin-historia)) | — | Alcance y comportamiento: no hay requisito cerrado |
+| E2-11 | Comentarios en las tareas | sin historia ([petición](#peticiones-sin-historia)); [requisito](./requisitos/comentarios-en-tareas.md) | — | Nada: requisito cerrado. PA-8 y PA-10 decididas solo para comentarios |
 | E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
 | E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
 
