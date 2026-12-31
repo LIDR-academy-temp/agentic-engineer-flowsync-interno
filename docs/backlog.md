@@ -8,9 +8,17 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 
 | ID | Qué | Historia | Depende de | Abierto antes de empezar |
 |---|---|---|---|---|
-| E2-11 | Comentar una tarea | [historia](./backlog/E2-gestion-tareas/us-comentar-tarea.md) | — | Sin requisito cerrado |
+| E2-11 | Comentarios en las tareas | sin historia todavía ([petición](#peticiones-sin-historia)) | — | Alcance y comportamiento: no hay requisito cerrado |
 | E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
 | E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
+
+## Peticiones sin historia
+
+Lo que el equipo ha pedido y nadie ha concretado. Se cierra el requisito antes de diseñar nada.
+
+**E2-11**
+
+> «Necesitamos poder comentar las tareas. Se nos pierde el contexto en el chat y cada vez que alguien retoma una tiene que preguntar.»
 
 ## Hecho
 

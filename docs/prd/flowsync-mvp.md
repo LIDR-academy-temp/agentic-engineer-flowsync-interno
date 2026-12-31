@@ -200,8 +200,8 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 **RF-21 — Las tareas hechas no ocupan la vista.** Por defecto, las tareas en estado «Hecho» no aparecen en la lista, pero deben seguir siendo consultables.
 *Aceptación:* al marcar una tarea como hecha, desaparece de la vista por defecto; sigue siendo accesible mediante el filtro por estado.
 
-**RF-24 — Comentar una tarea** *(añadido en la revisión del 31 dic 2026).* Debe poder dejarse un comentario en cualquier tarea y leerse al abrirla.
-*Aceptación:* el comentario queda junto a la tarea con su autor y su momento, y lo ve cualquier persona con sesión.
+**RF-24 — Comentarios en las tareas** *(añadido en la revisión del 31 dic 2026).* El equipo debe poder dejar comentarios sobre una tarea.
+*Aceptación:* se define al cerrar el requisito de E2-11.
 
 *Por qué cambia el alcance:* el contexto de una tarea se estaba perdiendo en el chat. Sustituye, solo en esto, a lo que excluye [el alcance del MVP](./alcance-mvp.md). Sigue sin ser un chat: no hay hilos, menciones ni avisos.
 
