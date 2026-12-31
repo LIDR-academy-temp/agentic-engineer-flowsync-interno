@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import {
   AlertCircleIcon,
   ArrowLeftIcon,
   CalendarClockIcon,
+  InfoIcon,
   Loader2Icon,
 } from 'lucide-react'
 import * as api from '@/lib/api'
 import { ApiError } from '@/lib/api'
 import { useAuth } from '@/auth/use-auth'
 import { FieldError } from '@/components/field-error'
+import { TaskDeleteAction } from '@/components/task-delete-action'
 import { TaskTitleEditor } from '@/components/task-title-editor'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -31,12 +33,18 @@ function formatDay(day: string) {
   return dateFormatter.format(new Date(year, month - 1, date))
 }
 
+const isNotFound = (error: unknown) =>
+  error instanceof ApiError && error.status === 404
+
 export function TaskPage() {
   const { id } = useParams()
   const { token } = useAuth()
+  const navigate = useNavigate()
 
   const [task, setTask] = useState<TaskDetail | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
+  // Otra persona la ha borrado mientras se miraba: se sabe al intentar actuar.
+  const [isGone, setGone] = useState(false)
   const [dueDateError, setDueDateError] = useState<string | null>(null)
   const [isSaving, setSaving] = useState(false)
   // Lo que hay escrito en el campo, aparte de lo que la tarea tiene guardado.
@@ -97,6 +105,11 @@ export function TaskPage() {
     try {
       setTask(await api.setTaskDueDate(task.id, dueDate, token))
     } catch (error: unknown) {
+      if (isNotFound(error)) {
+        setGone(true)
+        return
+      }
+
       // Solo vuelve atrás la fecha: entretanto ha podido cambiar el título.
       setTask((current) => current && { ...current, dueDate: previous.dueDate })
       setDueDateError(
@@ -112,7 +125,15 @@ export function TaskPage() {
   const saveTitle = async (title: string) => {
     if (!token || !task) return
 
-    const saved = await api.updateTaskTitle(task.id, title, token)
+    let saved
+    try {
+      saved = await api.updateTaskTitle(task.id, title, token)
+    } catch (error: unknown) {
+      // El resto de fallos los pinta el editor junto al campo.
+      if (!isNotFound(error)) throw error
+      setGone(true)
+      return
+    }
 
     // La respuesta no trae vencimiento: se toma de ella solo lo que cambió.
     setTask(
@@ -123,6 +144,22 @@ export function TaskPage() {
           updatedAt: saved.updatedAt,
         },
     )
+  }
+
+  const deleteTask = async () => {
+    if (!token || !task) return
+
+    try {
+      await api.deleteTask(task.id, token)
+    } catch (error: unknown) {
+      // El resto de fallos los pinta el panel, que permite reintentar.
+      if (!isNotFound(error)) throw error
+      setGone(true)
+      return
+    }
+
+    // `replace` para que «Atrás» no regrese a la tarea borrada.
+    navigate('/tasks', { replace: true, state: { deletedTitle: task.title } })
   }
 
   const handleDueDateChange = (value: string) => {
@@ -151,7 +188,18 @@ export function TaskPage() {
       </header>
 
       <main className="mx-auto max-w-3xl p-4 sm:p-6">
-        {loadError ? (
+        {isGone ? (
+          // Sin el rojo de los errores: no es un fallo del sistema.
+          <Alert>
+            <InfoIcon />
+            <AlertDescription className="flex flex-col items-start gap-3">
+              <span>Esta tarea ya no existe</span>
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/tasks">Volver a la lista</Link>
+              </Button>
+            </AlertDescription>
+          </Alert>
+        ) : loadError ? (
           <Alert variant="destructive">
             <AlertCircleIcon />
             <AlertDescription className="flex flex-col items-start gap-3">
@@ -252,6 +300,8 @@ export function TaskPage() {
                   </p>
                 )}
               </div>
+
+              <TaskDeleteAction title={task.title} onDelete={deleteTask} />
             </CardContent>
           </Card>
         )}

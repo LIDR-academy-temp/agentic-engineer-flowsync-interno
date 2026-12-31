@@ -119,6 +119,12 @@ function toApiError(status: number, body: unknown): ApiError {
     return new ApiError('El email o la contraseña no son correctos.', status)
   }
 
+  // Lo único que puede no encontrarse son las tareas, y no es un fallo del
+  // sistema: otra persona la ha podido borrar mientras se miraba.
+  if (status === 404) {
+    return new ApiError('Esta tarea ya no existe.', status)
+  }
+
   if (status === 422 && errors?.length) {
     const fieldErrors: Record<string, string> = {}
     for (const error of errors) {
@@ -137,7 +143,7 @@ function toApiError(status: number, body: unknown): ApiError {
 }
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'PUT'
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
   token?: string | null
 }
@@ -287,6 +293,13 @@ export function updateTaskStatus(
     body: { status },
     token,
   }).then((response) => response.data)
+}
+
+/** Borra la tarea para todo el equipo. No tiene vuelta atrás. */
+export function deleteTask(id: number, token: string): Promise<void> {
+  return request(`/api/v1/tasks/${id}`, { method: 'DELETE', token }).then(
+    () => undefined,
+  )
 }
 
 /** Cambia solo el título. Responde con la forma de lista, sin vencimiento. */

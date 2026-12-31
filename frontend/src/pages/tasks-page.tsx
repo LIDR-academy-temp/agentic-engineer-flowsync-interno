@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { AlertCircleIcon, InfoIcon, Loader2Icon } from 'lucide-react'
 import * as api from '@/lib/api'
 import { ApiError } from '@/lib/api'
@@ -117,6 +117,24 @@ export function TasksPage() {
     }
   }, [token, statusParam])
 
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Lo deja la pantalla de la tarea al volver de borrarla.
+  const deletedTitle = (location.state as { deletedTitle?: string } | null)
+    ?.deletedTitle
+
+  // Va después del efecto de carga, que limpia el aviso. El estado de la entrada
+  // se gasta al leerlo para que recargar o volver a ella no lo repita.
+  useEffect(() => {
+    if (!deletedTitle) return
+
+    setNotice(`Has borrado “${deletedTitle}”`)
+    navigate(
+      { pathname: location.pathname, search: location.search },
+      { replace: true, state: null },
+    )
+  }, [deletedTitle, location.pathname, location.search, navigate])
+
   const handleFilter = (status: TaskStatus | null) => {
     // Quitar el filtro es borrar el parámetro, no poner uno que diga «todas»:
     // la vista por defecto es la ausencia de filtro, no un filtro más.
@@ -186,6 +204,25 @@ export function TasksPage() {
             current,
         )
       } catch (error: unknown) {
+        // Otra persona la ha borrado: la fila se va en vez de restaurarse, y se
+        // cuenta como aviso, no como fallo.
+        if (error instanceof ApiError && error.status === 404) {
+          setTasks(
+            (current) =>
+              current?.filter((item) => item.id !== task.id) ?? current,
+          )
+          setNotice(error.message)
+
+          // Si era la única fila, el estado vacío necesita saber cuántas hechas
+          // hay, y la carga inicial solo lo pregunta cuando llega vacía.
+          if (!statusParam) {
+            setDoneCount(null)
+            const done = await api.listTasks(token, 'done').catch(() => [])
+            setDoneCount(done.length)
+          }
+          return
+        }
+
         setTasks(
           (current) =>
             current?.map((item) =>
@@ -206,7 +243,7 @@ export function TasksPage() {
         })
       }
     },
-    [matchesFilter, pendingIds, token],
+    [matchesFilter, pendingIds, statusParam, token],
   )
 
   // Lo que se pinta no es lo que trajo la API sino lo que sigue cumpliendo el

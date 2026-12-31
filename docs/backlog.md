@@ -8,7 +8,6 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 
 | ID | Qué | Historia | Depende de | Abierto antes de empezar |
 |---|---|---|---|---|
-| E2-10 | Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) | — | Nada: [requisito cerrado](./requisitos/borrar-tarea.md). PA-8 solo queda decidida para el borrado |
 | E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
 | E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
 
@@ -23,6 +22,7 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 | E2-4 | Cambiar el estado desde la lista | [historia](./backlog/E2-gestion-tareas/us-cambiar-estado.md) | |
 | E2-5 | Abrir una tarea | [historia](./backlog/E2-gestion-tareas/us-abrir-tarea.md) | |
 | E2-6 | Editar el título | [historia](./backlog/E2-gestion-tareas/us-editar-titulo.md) | |
+| E2-10 | Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) | [Requisito](./requisitos/borrar-tarea.md). PA-8 solo queda decidida para el borrado. Pantalla pendiente de probar a mano |
 | FS-118 | Fecha de vencimiento | [historia](./backlog/E2-gestion-tareas/us-fechas-vencimiento.md) | Con un fallo conocido (abajo) |
 | FS-142 | Filtrar por estado | [historia](./backlog/E2-gestion-tareas/us-filtrar-por-estado.md) | CA-11 y CA-12 esperan a E3-2; CA-9 y CA-17 se contradicen |
 
@@ -41,7 +41,7 @@ Las que condicionan lo pendiente. La lista completa está en [el PRD](./prd/flow
 |---|---|---|
 | PA-3 | ¿Cómo se ordena y agrupa la lista? | E3-1 |
 | PA-8 | ¿Qué ve quien tiene abierta una tarea que otro cambia o borra? | E2-7, E2-10, E3-2 |
-| PA-10 | Cualquiera que se registre puede borrar cualquier tarea | E2-10 |
+| PA-10 | Cualquiera que se registre puede borrar cualquier tarea | E2-10: aceptado mientras no se publique ([requisito](./requisitos/borrar-tarea.md), decisión 14). Volver a decidirlo antes de publicar |
 
 ## Fuera del alcance
 

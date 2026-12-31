@@ -22,8 +22,9 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 | `PATCH /tasks/:id/status` | `{ "status": "pending \| in_progress \| done" }` | [`TaskStatusesController.update`](../../../backend/app/controllers/task_statuses_controller.ts) | `200` · la tarea ya cambiada |
 | `PATCH /tasks/:id/title` | `{ "title": "..." }` | [`TaskTitlesController.update`](../../../backend/app/controllers/task_titles_controller.ts) | `200` · la tarea ya renombrada |
 | `PUT /tasks/:id/due-date` | `{ "dueDate": "AAAA-MM-DD" \| null, "today": "AAAA-MM-DD" }` | [`TaskDueDatesController.update`](../../../backend/app/controllers/task_due_dates_controller.ts) | `200` · la tarea con vencimiento |
+| `DELETE /tasks/:id` | nada | [`TasksController.destroy`](../../../backend/app/controllers/tasks_controller.ts) | `204` · sin cuerpo |
 
-Toda respuesta va envuelta en `{ "data": ... }` por el serializer de
+Toda respuesta con cuerpo va envuelta en `{ "data": ... }` por el serializer de
 [`providers/api_provider.ts`](../../../backend/providers/api_provider.ts).
 
 ### Dos formas de tarea, no una
@@ -56,10 +57,10 @@ recorta a `id`, `fullName` e `initials` — nunca el email.
 
 ### El contrato, servido
 
-Las seis operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
+Las siete operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
 parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
-códigos `200`/`201`/`401`/`404`/`422` de cada operación, cada uno con la forma de lo que devuelve.
+códigos `200`/`201`/`204`/`401`/`404`/`422` de cada operación, cada uno con la forma de lo que devuelve.
 
 Las formas que se repiten viven en
 [`backend/app/openapi/schemas.ts`](../../../backend/app/openapi/schemas.ts) y se publican en
@@ -88,6 +89,9 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Los tres estados | `TASK_STATUSES` · `models/task.ts`, y `updateTaskStatusValidator` con `vine.enum` |
 | Cambiar de estado, sin permisos por responsable | `TaskStatusesController.update` |
 | Sesión obligatoria | `.use(middleware.auth())` sobre el grupo · `start/routes.ts` |
+| Borrar, sin permisos por responsable ni papelera | `TasksController.destroy`: la fila se elimina |
+| Borrar siempre se confirma, y solo desde la tarea abierta | [`components/task-delete-action.tsx`](../../../frontend/src/components/task-delete-action.tsx) |
+| Actuar sobre una tarea que otra persona ha borrado | La API responde `404`; `pages/task-page.tsx` sustituye la tarea por el aviso y `pages/tasks-page.tsx` quita la fila |
 | Fecha de vencimiento opcional | Columna `due_date` nulable · [`database/migrations/`](../../../backend/database/migrations/) |
 | Poner, cambiar y quitar la fecha | `setTaskDueDateValidator` (con `dueDate` nulable) y `TaskDueDatesController.update` |
 | Cuándo una tarea está vencida | `Task.isOverdueOn()` · `models/task.ts` — **única definición del sistema** |
@@ -123,8 +127,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son tres:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; y `filter.spec.ts`, el filtro por estado. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son cuatro:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; y `delete.spec.ts`, el borrado. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:
@@ -176,6 +180,9 @@ curl -s -X PATCH http://localhost:3333/api/v1/tasks/1/status \
 curl -s -X PUT http://localhost:3333/api/v1/tasks/1/due-date \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"dueDate":"2026-08-19","today":"2026-08-20"}'
+
+# 8. Borrarla — 204, y no se puede recuperar
+curl -s -i -X DELETE http://localhost:3333/api/v1/tasks/1 -H "Authorization: Bearer $TOKEN"
 ```
 
 Ojo: esto **escribe en la base de datos de desarrollo**. Para dejarla como estaba, `node ace
