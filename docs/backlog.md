@@ -8,6 +8,7 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 
 | ID | Qué | Historia | Depende de | Abierto antes de empezar |
 |---|---|---|---|---|
+| E2-11 | Comentar una tarea | [historia](./backlog/E2-gestion-tareas/us-comentar-tarea.md) | — | Sin requisito cerrado |
 | E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
 | E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
 
@@ -45,4 +46,4 @@ Las que condicionan lo pendiente. La lista completa está en [el PRD](./prd/flow
 
 ## Fuera del alcance
 
-Comentarios, búsqueda, historial, exportación, permisos, proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.
+Hilos y adjuntos, búsqueda, historial, exportación, permisos, proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.

@@ -50,11 +50,13 @@ cd frontend && npm run lint && npm run build
 
 ## Sesión 2: las capacidades
 
-Esta rama es el punto de partida del directo. Trae la primera capa del harness, la solución del ejercicio previo, la skill `close-requirement` y la documentación que se recorre en la sesión.
+Esta rama es el resultado del directo.
 
 | Pieza | Dónde está |
 |---|---|
 | Instrucciones y reglas por carpeta | `AGENTS.md`, `backend/AGENTS.md`, `frontend/AGENTS.md` |
 | Skills | [`.agents/skills/`](./.agents/skills/) (Claude Code las ve a través de `.claude/skills/`) |
+| Servidor MCP | [`docs/harness/mcp.md`](./docs/harness/mcp.md) |
 | Permisos y modos | [`docs/harness/permisos.md`](./docs/harness/permisos.md) |
 | Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
+| Requisitos cerrados | [`docs/requisitos/`](./docs/requisitos/) |

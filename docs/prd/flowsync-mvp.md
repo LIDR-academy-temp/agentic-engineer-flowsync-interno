@@ -102,7 +102,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Informes y métricas dentro del producto | No hay lead que los lea, y en cuanto existen el tablero se lee como vigilancia |
 | Notificaciones push, email o Slack | La señal espera, no interrumpe. Notificar reintroduce el problema original |
 | Presencia, «quién está conectado», actividad por persona | Rechazo deliberado: es vigilancia |
-| Comentarios, hilos, adjuntos | Aquí no se conversa; el chat ya existe |
+| Hilos, adjuntos, menciones | Aquí no se conversa; el chat ya existe. Los comentarios en una tarea entraron el 31 dic 2026 (RF-24) |
 | Integraciones Git / PR / CI / calendario | Otro producto. Contradice que el estado lo teclee la persona |
 | Bloqueos y dependencias entre tareas | Es la otra mitad de la daily. Declarado, no resuelto |
 | Entidad «equipo», multi-espacio, pertenencia múltiple | Con un solo espacio el producto ya es demostrable |
@@ -199,6 +199,11 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 
 **RF-21 — Las tareas hechas no ocupan la vista.** Por defecto, las tareas en estado «Hecho» no aparecen en la lista, pero deben seguir siendo consultables.
 *Aceptación:* al marcar una tarea como hecha, desaparece de la vista por defecto; sigue siendo accesible mediante el filtro por estado.
+
+**RF-24 — Comentar una tarea** *(añadido en la revisión del 31 dic 2026).* Debe poder dejarse un comentario en cualquier tarea y leerse al abrirla.
+*Aceptación:* el comentario queda junto a la tarea con su autor y su momento, y lo ve cualquier persona con sesión.
+
+*Por qué cambia el alcance:* el contexto de una tarea se estaba perdiendo en el chat. Sustituye, solo en esto, a lo que excluye [el alcance del MVP](./alcance-mvp.md). Sigue sin ser un chat: no hay hilos, menciones ni avisos.
 
 ### E3 · Actividad del equipo
 
