@@ -1,0 +1,11 @@
+# El mismo servidor que .mcp.json, en el formato de Codex. Si cambias uno, cambia el otro.
+# Codex solo lo carga si el proyecto es de confianza.
+[mcp_servers.playwright]
+command = "npx"
+args = [
+  "-y",
+  "@playwright/mcp@0.0.88",
+  "--isolated",
+  "--allowed-origins",
+  "http://localhost:5173;http://localhost:3333",
+]
