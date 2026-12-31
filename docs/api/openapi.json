@@ -118,6 +118,42 @@
           "message"
         ]
       },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationErrorItem"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "ValidationErrorItem": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "The title field must be defined"
+          },
+          "rule": {
+            "type": "string",
+            "example": "required"
+          },
+          "field": {
+            "type": "string",
+            "example": "title"
+          }
+        },
+        "required": [
+          "message",
+          "rule",
+          "field"
+        ]
+      },
       "TaskDetailResponse": {
         "type": "object",
         "properties": {
@@ -182,42 +218,6 @@
           "assignee",
           "createdAt",
           "updatedAt"
-        ]
-      },
-      "ValidationErrorResponse": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ValidationErrorItem"
-            }
-          }
-        },
-        "required": [
-          "errors"
-        ]
-      },
-      "ValidationErrorItem": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "example": "The title field must be defined"
-          },
-          "rule": {
-            "type": "string",
-            "example": "required"
-          },
-          "field": {
-            "type": "string",
-            "example": "title"
-          }
-        },
-        "required": [
-          "message",
-          "rule",
-          "field"
         ]
       },
       "CreateTaskBody": {
@@ -441,6 +441,16 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "El estado pedido no existe. No se devuelve ninguna tarea.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -448,7 +458,7 @@
             "in": "query",
             "name": "status",
             "required": false,
-            "description": "Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Hoy el validador solo comprueba que sea texto, así que un valor fuera de estos tres no se rechaza: devuelve una lista vacía.",
+            "description": "Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.",
             "schema": {
               "type": "string",
               "enum": [

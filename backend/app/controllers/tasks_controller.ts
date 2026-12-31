@@ -51,7 +51,7 @@ export default class TasksController {
     required: false,
     enum: [...TASK_STATUSES],
     description:
-      'Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Hoy el validador solo comprueba que sea texto, así que un valor fuera de estos tres no se rechaza: devuelve una lista vacía.',
+      'Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.',
   })
   @ApiResponse({
     status: 200,
@@ -63,6 +63,11 @@ export default class TasksController {
     status: 401,
     description: 'Falta el token o no es válido. No se devuelve ninguna tarea.',
     type: () => ErrorResponse,
+  })
+  @ApiResponse({
+    status: 422,
+    description: 'El estado pedido no existe. No se devuelve ninguna tarea.',
+    type: () => ValidationErrorResponse,
   })
   async index({ request, serialize }: HttpContext) {
     const { status } = await request.validateUsing(listTasksValidator)

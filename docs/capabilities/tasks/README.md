@@ -94,7 +94,7 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | El día de referencia lo pone quien mira | `taskReferenceDayValidator`, obligatorio y sin valor por defecto |
 | La lista no lleva vencimiento | Dos transformers separados, no uno con campos opcionales |
 | Acotar por estado | `listTasksValidator` y la rama de `TasksController.index` |
-| Filtro válido sin resultados ≠ filtro inválido | **Sin cumplir hoy.** `listTasksValidator` declara `status: vine.string().optional()`, no un `vine.enum`, así que un estado inventado no se rechaza: llega al `where` y sale como lista vacía. El comentario de `TasksController.index` afirma lo contrario |
+| Filtro válido sin resultados ≠ filtro inválido | `listTasksValidator` usa `vine.enum`: un estado inventado da 422 y uno válido sin tareas, una lista vacía |
 
 En el frontend, la capability vive en [`pages/tasks-page.tsx`](../../../frontend/src/pages/tasks-page.tsx),
 [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx),
@@ -123,8 +123,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son dos:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable, y `title.spec.ts`, la edición del título. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son tres:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; y `filter.spec.ts`, el filtro por estado. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:
