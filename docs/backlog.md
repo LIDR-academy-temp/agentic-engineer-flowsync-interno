@@ -8,7 +8,7 @@ La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está he
 
 | ID | Qué | Historia | Depende de | Abierto antes de empezar |
 |---|---|---|---|---|
-| E2-10 | Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) | — | CA-7 y CA-11 (propuestos), PA-8 |
+| E2-10 | Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) | — | Nada: [requisito cerrado](./requisitos/borrar-tarea.md). PA-8 solo queda decidida para el borrado |
 | E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
 | E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
 
