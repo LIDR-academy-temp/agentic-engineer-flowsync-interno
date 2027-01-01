@@ -6,6 +6,7 @@
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type TaskAssigneeTransformer from '#transformers/task_assignee_transformer'
+import type TaskCommentTransformer from '#transformers/task_comment_transformer'
 import type TaskDetailTransformer from '#transformers/task_detail_transformer'
 import type TaskTransformer from '#transformers/task_transformer'
 import type UserTransformer from '#transformers/user_transformer'
@@ -14,6 +15,10 @@ export namespace Data {
   export type TaskAssignee = InferData<TaskAssigneeTransformer>
   export namespace TaskAssignee {
     export type Variants = InferVariants<TaskAssigneeTransformer>
+  }
+  export type TaskComment = InferData<TaskCommentTransformer>
+  export namespace TaskComment {
+    export type Variants = InferVariants<TaskCommentTransformer>
   }
   export type TaskDetail = InferData<TaskDetailTransformer>
   export namespace TaskDetail {

@@ -175,4 +175,28 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tasks_controller').default['destroy']>>>
     }
   }
+  'tasks.task_comments.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/tasks/:id/comments'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['index']>>>
+    }
+  }
+  'tasks.task_comments.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/tasks/:id/comments'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/task').createTaskCommentValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/task').createTaskCommentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
 }

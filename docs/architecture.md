@@ -21,7 +21,7 @@ C4Container
         Container(spa, "SPA de FlowSync", "React 19 + react-router + Vite 8 + Tailwind v4 + shadcn/ui", "Pantallas de login registro perfil lista de tareas y tarea suelta. Los guards ProtectedRoute y PublicOnlyRoute deciden a que se llega con sesion y a que sin ella")
         ContainerDb(storage, "localStorage del navegador", "Web Storage API", "Guarda el token de acceso bajo la clave flowsync.token. Al arrancar la SPA lo revalida contra el perfil antes de darlo por bueno")
         Container(api, "API de FlowSync", "AdonisJS 7 sobre Node escuchando en el puerto 3333", "Expone las rutas bajo /api/v1. Valida con VineJS 4 autentica con access tokens opacos y devuelve toda respuesta envuelta en data por el serializer del ApiProvider")
-        ContainerDb(db, "Base de datos de FlowSync", "SQLite mediante better-sqlite3 en el fichero backend/tmp/db.sqlite3", "Tablas users auth_access_tokens y tasks. El esquema se genera desde las migraciones")
+        ContainerDb(db, "Base de datos de FlowSync", "SQLite mediante better-sqlite3 en el fichero backend/tmp/db.sqlite3", "Tablas users auth_access_tokens tasks y task_comments. El esquema se genera desde las migraciones")
     }
 
     Rel(miembro, spa, "Usa desde el navegador", "HTTP en el puerto 5173")
@@ -52,31 +52,36 @@ C4Container
   | PATCH | `/api/v1/tasks/:id/title` | `TaskTitlesController.update` | sí |
   | PUT | `/api/v1/tasks/:id/due-date` | `TaskDueDatesController.update` | sí |
   | DELETE | `/api/v1/tasks/:id` | `TasksController.destroy` | sí |
+  | GET | `/api/v1/tasks/:id/comments` | `TaskCommentsController.index` | sí |
+  | POST | `/api/v1/tasks/:id/comments` | `TaskCommentsController.store` | sí |
 
 - **Validadores** ([`backend/app/validators/`](../backend/app/validators/)) — VineJS 4 con
   `vine.create()`, consumidos con `request.validateUsing(...)`. `user.ts` cubre registro y
   login; `task.ts` cubre la creación, la edición del título, el filtro por estado, el cambio de estado, el día de
-  referencia y la fecha de vencimiento.
+  referencia, la fecha de vencimiento y el texto de un comentario.
 
-- **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User` y `Task`. No declaran
-  columnas: extienden las clases de `database/schema.ts`, que está autogenerado desde las
-  migraciones. `Task` aporta la relación `belongsTo` con su responsable y la única definición
-  de «vencida» del sistema (`isOverdueOn`); `User` aporta el mixin de auth, el proveedor de
-  access tokens y el getter `initials`.
+- **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User`, `Task` y `TaskComment`.
+  No declaran columnas: extienden las clases de `database/schema.ts`, que está autogenerado desde
+  las migraciones. `Task` aporta la relación `belongsTo` con su responsable, la `hasMany` con sus
+  comentarios y la única definición de «vencida» del sistema (`isOverdueOn`); `TaskComment`, la
+  `belongsTo` con su autor; `User` aporta el mixin de auth, el proveedor de access tokens y el
+  getter `initials`.
 
 - **Transformers** ([`backend/app/transformers/`](../backend/app/transformers/)) — deciden qué
   sale por el cable. `UserTransformer` para la cuenta propia; `TaskTransformer` para la lista;
   `TaskDetailTransformer` para la tarea suelta, que es la única que lleva fecha de vencimiento
-  y condición de vencida; y `TaskAssigneeTransformer`, que recorta el responsable a lo justo
+  y condición de vencida; `TaskCommentTransformer` para los comentarios; y
+  `TaskAssigneeTransformer`, que recorta el responsable, o el autor de un comentario, a lo justo
   para identificarlo. El envoltorio `{ data: ... }` lo pone
   [`providers/api_provider.ts`](../backend/providers/api_provider.ts), que inyecta
   `ctx.serialize()` en cada `HttpContext`.
 
 **Base de datos** — una única conexión SQLite declarada en
-[`backend/config/database.ts`](../backend/config/database.ts); los tests apuntan a otro fichero. Tres
+[`backend/config/database.ts`](../backend/config/database.ts); los tests apuntan a otro fichero. Cuatro
 tablas creadas por las migraciones de [`backend/database/migrations/`](../backend/database/migrations/):
-`users`, `auth_access_tokens` y `tasks`, esta última con `assignee_id` apuntando a `users` con
-`onDelete CASCADE` y una `due_date` nulable.
+`users`, `auth_access_tokens`, `tasks`, con `assignee_id` apuntando a `users` con
+`onDelete CASCADE` y una `due_date` nulable, y `task_comments`, con `task_id` apuntando a `tasks` y
+`author_id` a `users`, ambos con `onDelete CASCADE`.
 
 **SPA de FlowSync** — [`frontend/src/lib/api.ts`](../frontend/src/lib/api.ts) es el único punto
 de contacto con el backend: envuelve `fetch`, desenvuelve el `{ data }`, adjunta el `Bearer` y

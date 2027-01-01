@@ -70,8 +70,19 @@ export type Task = {
   title: string
   status: TaskStatus
   assignee: TaskAssignee
+  /** Cuántos comentarios tiene; `0` si ninguno. */
+  commentsCount: number
   createdAt: string
   updatedAt: string
+}
+
+/** Un comentario de una tarea. El autor llega como el responsable: sin email. */
+export type TaskComment = {
+  id: number
+  /** Texto plano, con sus saltos de línea. */
+  body: string
+  createdAt: string
+  author: TaskAssignee
 }
 
 /** El título es lo único que hace falta para crear una tarea. */
@@ -81,7 +92,8 @@ export type CreateTaskPayload = {
 
 /**
  * Una tarea abierta: lo mismo que en la lista, más su fecha de vencimiento y su
- * condición de vencida.
+ * condición de vencida, y sin el número de comentarios: aquí se ven los propios
+ * comentarios.
  *
  * Es un tipo aparte de `Task` y no `Task` con campos opcionales, porque la lista
  * de verdad no los trae: el backend usa otro transformer. Si estuvieran aquí como
@@ -90,7 +102,7 @@ export type CreateTaskPayload = {
  * `isOverdue` llega ya resuelto por el servidor contra el día que se le manda. No
  * se calcula aquí: la regla de vencimiento vive en un solo sitio y no es este.
  */
-export type TaskDetail = Task & {
+export type TaskDetail = Omit<Task, 'commentsCount'> & {
   /** Un día del calendario, `AAAA-MM-DD`, o `null` si no tiene fecha. */
   dueDate: string | null
   isOverdue: boolean

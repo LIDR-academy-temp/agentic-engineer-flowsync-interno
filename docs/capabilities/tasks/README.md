@@ -23,6 +23,8 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 | `PATCH /tasks/:id/title` | `{ "title": "..." }` | [`TaskTitlesController.update`](../../../backend/app/controllers/task_titles_controller.ts) | `200` · la tarea ya renombrada |
 | `PUT /tasks/:id/due-date` | `{ "dueDate": "AAAA-MM-DD" \| null, "today": "AAAA-MM-DD" }` | [`TaskDueDatesController.update`](../../../backend/app/controllers/task_due_dates_controller.ts) | `200` · la tarea con vencimiento |
 | `DELETE /tasks/:id` | nada | [`TasksController.destroy`](../../../backend/app/controllers/tasks_controller.ts) | `204` · sin cuerpo |
+| `GET /tasks/:id/comments` | nada | [`TaskCommentsController.index`](../../../backend/app/controllers/task_comments_controller.ts) | `200` · todos los comentarios, del más antiguo al más reciente |
+| `POST /tasks/:id/comments` | `{ "body": "..." }` | [`TaskCommentsController.store`](../../../backend/app/controllers/task_comments_controller.ts) | `201` · el comentario creado |
 
 Toda respuesta con cuerpo va envuelta en `{ "data": ... }` por el serializer de
 [`providers/api_provider.ts`](../../../backend/providers/api_provider.ts).
@@ -33,9 +35,10 @@ Son objetos distintos a propósito, no el mismo con campos opcionales:
 
 - **Tarea de lista** — [`TaskTransformer`](../../../backend/app/transformers/task_transformer.ts).
   La devuelven `GET /tasks`, `POST /tasks`, `PATCH /tasks/:id/status` y `PATCH /tasks/:id/title`. **No lleva vencimiento.**
+  Es la única que lleva `commentsCount`.
 
   ```json
-  { "id": 1, "title": "Revisar el informe", "status": "pending",
+  { "id": 1, "title": "Revisar el informe", "status": "pending", "commentsCount": 0,
     "createdAt": "...", "updatedAt": "...",
     "assignee": { "id": 1, "fullName": "Ada Lovelace", "initials": "AL" } }
   ```
@@ -55,9 +58,19 @@ El `assignee` sale siempre por
 [`TaskAssigneeTransformer`](../../../backend/app/transformers/task_assignee_transformer.ts), que lo
 recorta a `id`, `fullName` e `initials` — nunca el email.
 
+### La forma de un comentario
+
+Sale de [`TaskCommentTransformer`](../../../backend/app/transformers/task_comment_transformer.ts). El
+`author` pasa por el mismo `TaskAssigneeTransformer` que el responsable.
+
+```json
+{ "id": 7, "body": "Falta el anexo.\nLo pido hoy.", "createdAt": "...",
+  "author": { "id": 1, "fullName": "Ada Lovelace", "initials": "AL" } }
+```
+
 ### El contrato, servido
 
-Las siete operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
+Las nueve operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
 parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
 códigos `200`/`201`/`204`/`401`/`404`/`422` de cada operación, cada uno con la forma de lo que devuelve.
@@ -90,6 +103,8 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Cambiar de estado, sin permisos por responsable | `TaskStatusesController.update` |
 | Sesión obligatoria | `.use(middleware.auth())` sobre el grupo · `start/routes.ts` |
 | Borrar, sin permisos por responsable ni papelera | `TasksController.destroy`: la fila se elimina |
+| Borrar una tarea borra sus comentarios | `ON DELETE CASCADE` de `task_comments.task_id` · [`database/migrations/`](../../../backend/database/migrations/) |
+| Número de comentarios en la forma de lista | `TaskTransformer`; lo cargan `TasksController.index` y `store`, `TaskStatusesController` y `TaskTitlesController` |
 | Borrar siempre se confirma, y solo desde la tarea abierta | [`components/task-delete-action.tsx`](../../../frontend/src/components/task-delete-action.tsx) |
 | Actuar sobre una tarea que otra persona ha borrado | La API responde `404`; `pages/task-page.tsx` sustituye la tarea por el aviso y `pages/tasks-page.tsx` quita la fila |
 | Fecha de vencimiento opcional | Columna `due_date` nulable · [`database/migrations/`](../../../backend/database/migrations/) |
@@ -99,10 +114,21 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | La lista no lleva vencimiento | Dos transformers separados, no uno con campos opcionales |
 | Acotar por estado | `listTasksValidator` y la rama de `TasksController.index` |
 | Filtro válido sin resultados ≠ filtro inválido | `listTasksValidator` usa `vine.enum`: un estado inventado da 422 y uno válido sin tareas, una lista vacía |
+| Comentar y leer, sin permisos por responsable ni estado | `TaskCommentsController`, dentro del grupo con sesión |
+| Texto del comentario: recortado, no vacío, máximo 2.000 | `createTaskCommentValidator` · `validators/task.ts` |
+| El autor es el de la sesión | `TaskCommentsController.store`: el validador no acepta ese campo |
+| Orden de los comentarios | `TaskCommentsController.index`: `createdAt` y, a igualdad, `id` |
+| Comentar no cambia la tarea | `TaskCommentsController.store` crea el comentario sin guardar la tarea |
+| Los comentarios no se editan ni se borran | No hay rutas para ello |
+| Leer y escribir comentarios solo en la tarea abierta, como texto plano | [`components/task-comments.tsx`](../../../frontend/src/components/task-comments.tsx), montado por `pages/task-page.tsx` |
+| Envío con botón o ⌘/Ctrl+Intro, sin doble envío, y sin perder el texto si falla | `components/task-comments.tsx` |
+| El texto sin enviar se descarta al salir | `components/task-comments.tsx`: solo vive en su estado, con `key={task.id}` |
+| Número de comentarios en cada fila, nada con cero | [`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx) |
 
 En el frontend, la capability vive en [`pages/tasks-page.tsx`](../../../frontend/src/pages/tasks-page.tsx),
 [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx),
-[`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx) y
+[`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx),
+[`components/task-comments.tsx`](../../../frontend/src/components/task-comments.tsx) y
 [`components/task-filter.tsx`](../../../frontend/src/components/task-filter.tsx); las llamadas, todas
 en [`lib/api.ts`](../../../frontend/src/lib/api.ts).
 
@@ -127,8 +153,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son cuatro:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; y `delete.spec.ts`, el borrado. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son cinco:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; y `comments.spec.ts`, los comentarios. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:

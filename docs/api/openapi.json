@@ -50,6 +50,11 @@
           "assignee": {
             "$ref": "#/components/schemas/TaskAssignee"
           },
+          "commentsCount": {
+            "type": "number",
+            "example": 3,
+            "description": "Cuántos comentarios tiene la tarea. `0` si no tiene ninguno."
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -64,6 +69,7 @@
           "title",
           "status",
           "assignee",
+          "commentsCount",
           "createdAt",
           "updatedAt"
         ]
@@ -300,6 +306,74 @@
           "dueDate",
           "today"
         ]
+      },
+      "TaskCommentListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskComment"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "TaskComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 7
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 2000,
+            "example": "Falta el anexo.\nLo pido hoy.",
+            "description": "Texto plano, con sus saltos de línea. No se interpreta formato ni HTML."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "$ref": "#/components/schemas/TaskAssignee"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "createdAt",
+          "author"
+        ]
+      },
+      "CreateTaskCommentBody": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Falta el anexo.\nLo pido hoy.",
+            "description": "Se recortan los espacios y saltos de línea de los extremos antes de comprobar la longitud. Pasarse de 2.000 es un error, nunca un recorte."
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "TaskCommentResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TaskComment"
+          }
+        },
+        "required": [
+          "data"
+        ]
       }
     }
   },
@@ -417,7 +491,7 @@
     "/api/v1/tasks": {
       "get": {
         "summary": "La lista compartida del espacio",
-        "description": "Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, de la más reciente a la más antigua y sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. No informa del vencimiento, y por eso no pide día de referencia.",
+        "description": "Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, de la más reciente a la más antigua y sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.",
         "tags": [
           "Tasks"
         ],
@@ -477,7 +551,7 @@
       },
       "post": {
         "summary": "Crear una tarea con solo el título",
-        "description": "El título es el único dato que se lee. La tarea nace en `pending` y a nombre de la cuenta dueña del token: un `status` o un responsable enviados en el cuerpo se ignoran, no se rechazan. Tampoco admite fecha de vencimiento, que se pone después con `PUT /tasks/{id}/due-date`.",
+        "description": "El título es el único dato que se lee. La tarea nace en `pending` y a nombre de la cuenta dueña del token: un `status` o un responsable enviados en el cuerpo se ignoran, no se rechazan. Tampoco admite fecha de vencimiento, que se pone después con `PUT /tasks/{id}/due-date`. Nace sin comentarios.",
         "tags": [
           "Tasks"
         ],
@@ -608,7 +682,7 @@
       },
       "delete": {
         "summary": "Borrar una tarea",
-        "description": "Elimina la tarea definitivamente: no hay papelera ni forma de recuperarla, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.",
+        "description": "Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.",
         "tags": [
           "Tasks"
         ],
@@ -660,7 +734,7 @@
     "/api/v1/tasks/{id}/status": {
       "patch": {
         "summary": "Cambiar el estado de una tarea",
-        "description": "Cualquier cuenta con sesión cambia el estado de cualquier tarea, sea o no la responsable, y en cualquier dirección: volver de `done` a `pending` está permitido. El título y el responsable no se tocan. Responde con la forma de lista, sin fecha ni condición de vencida, así que no pide día de referencia.",
+        "description": "Cualquier cuenta con sesión cambia el estado de cualquier tarea, sea o no la responsable, y en cualquier dirección: volver de `done` a `pending` está permitido. El título y el responsable no se tocan. Responde con la forma de lista, con su número de comentarios, sin fecha ni condición de vencida, así que no pide día de referencia.",
         "tags": [
           "TaskStatuses"
         ],
@@ -735,7 +809,7 @@
     "/api/v1/tasks/{id}/title": {
       "patch": {
         "summary": "Cambiar el título de una tarea",
-        "description": "Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, sin fecha ni condición de vencida.",
+        "description": "Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.",
         "tags": [
           "TaskTitles"
         ],
@@ -861,6 +935,135 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SetTaskDueDateBody"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{id}/comments": {
+      "get": {
+        "summary": "Los comentarios de una tarea",
+        "description": "Devuelve todos los comentarios de la tarea, del más antiguo al más reciente y sin paginar. Cualquier cuenta con sesión lee los de cualquier tarea.",
+        "tags": [
+          "TaskComments"
+        ],
+        "responses": {
+          "200": {
+            "description": "Los comentarios, o una lista vacía si no tiene. El autor no trae su email.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskCommentListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token o no es válido. No se devuelve ningún comentario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe ninguna tarea con ese identificador.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Comentar una tarea",
+        "description": "Cualquier cuenta con sesión comenta cualquier tarea, en cualquier estado. El autor es siempre la cuenta dueña del token: cualquier otro campo del cuerpo se ignora. La tarea no cambia. Los comentarios no se editan ni se borran.",
+        "tags": [
+          "TaskComments"
+        ],
+        "responses": {
+          "201": {
+            "description": "El comentario ya creado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskCommentResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token o no es válido. No se guarda nada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe ninguna tarea con ese identificador. Se comprueba antes que el cuerpo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "El texto falta, está vacío, es solo espacios o pasa de 2.000 caracteres. No se guarda nada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskCommentBody"
               }
             }
           }

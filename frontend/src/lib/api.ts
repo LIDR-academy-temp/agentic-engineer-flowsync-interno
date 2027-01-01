@@ -4,6 +4,7 @@ import type {
   LoginPayload,
   SignupPayload,
   Task,
+  TaskComment,
   TaskDetail,
   TaskStatus,
   User,
@@ -48,6 +49,7 @@ const FIELD_LABELS: Record<string, string> = {
   status: 'el estado',
   dueDate: 'la fecha de vencimiento',
   today: 'el día de hoy',
+  body: 'el comentario',
 }
 
 const label = (field?: string) => FIELD_LABELS[field ?? ''] ?? 'el campo'
@@ -300,6 +302,28 @@ export function deleteTask(id: number, token: string): Promise<void> {
   return request(`/api/v1/tasks/${id}`, { method: 'DELETE', token }).then(
     () => undefined,
   )
+}
+
+/** Todos los comentarios de una tarea, del más antiguo al más reciente. */
+export function listTaskComments(
+  taskId: number,
+  token: string,
+): Promise<TaskComment[]> {
+  return request<{ data: TaskComment[] }>(`/api/v1/tasks/${taskId}/comments`, {
+    token,
+  }).then((response) => response.data)
+}
+
+export function createTaskComment(
+  taskId: number,
+  body: string,
+  token: string,
+): Promise<TaskComment> {
+  return request<{ data: TaskComment }>(`/api/v1/tasks/${taskId}/comments`, {
+    method: 'POST',
+    body: { body },
+    token,
+  }).then((response) => response.data)
 }
 
 /** Cambia solo el título. Responde con la forma de lista, sin vencimiento. */

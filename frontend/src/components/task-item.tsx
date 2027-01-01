@@ -50,8 +50,19 @@ export function TaskItem({ task, onChangeStatus, isBusy }: TaskItemProps) {
               aria-hidden="true"
             />
           </Link>
-          <p className="text-muted-foreground truncate text-sm">
-            {task.assignee.fullName ?? 'Sin nombre'}
+          <p className="text-muted-foreground flex gap-1 text-sm">
+            <span className="truncate">
+              {task.assignee.fullName ?? 'Sin nombre'}
+            </span>
+            {/* `shrink-0`: un nombre largo se corta él, no el número. */}
+            {task.commentsCount > 0 && (
+              <span className="shrink-0">
+                <span aria-hidden="true">· </span>
+                {task.commentsCount === 1
+                  ? '1 comentario'
+                  : `${task.commentsCount} comentarios`}
+              </span>
+            )}
           </p>
         </div>
       </div>

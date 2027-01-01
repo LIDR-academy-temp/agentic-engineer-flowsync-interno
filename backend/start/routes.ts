@@ -55,6 +55,8 @@ router
         router.patch(':id/title', [controllers.TaskTitles, 'update'])
         router.put(':id/due-date', [controllers.TaskDueDates, 'update'])
         router.delete(':id', [controllers.Tasks, 'destroy'])
+        router.get(':id/comments', [controllers.TaskComments, 'index'])
+        router.post(':id/comments', [controllers.TaskComments, 'store'])
       })
       .prefix('tasks')
       .as('tasks')

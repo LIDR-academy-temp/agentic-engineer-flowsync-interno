@@ -6,6 +6,8 @@ export default class TaskTransformer extends BaseTransformer<Task> {
   toObject() {
     return {
       ...this.pick(this.resource, ['id', 'title', 'status', 'createdAt', 'updatedAt']),
+      // Lo cargan `withCount` o `loadCount` en cada controlador que usa esta forma.
+      commentsCount: Number(this.resource.$extras.comments_count),
       // El responsable va por `TaskAssigneeTransformer` y no por
       // `UserTransformer`: el segundo incluye el email y las fechas de la
       // cuenta, y el requisito «Lo que cada tarea muestra de su responsable»

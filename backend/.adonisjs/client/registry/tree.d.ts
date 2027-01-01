@@ -39,5 +39,9 @@ export interface ApiDefinition {
     taskDueDates: {
       update: typeof routes['tasks.task_due_dates.update']
     }
+    taskComments: {
+      index: typeof routes['tasks.task_comments.index']
+      store: typeof routes['tasks.task_comments.store']
+    }
   }
 }

@@ -92,8 +92,8 @@ export function TaskDeleteAction({ title, onDelete }: TaskDeleteActionProps) {
         onKeyDown={handleKeyDown}
       >
         <p id="delete-question" className="text-sm break-words">
-          ¿Borrar “{title}”? Se borrará para todo el equipo y no se puede
-          recuperar.
+          ¿Borrar “{title}”? Se borrará, con sus comentarios, para todo el
+          equipo y no se puede recuperar.
         </p>
         <FieldError id="delete-error" message={error ?? undefined} />
         <div className="flex flex-wrap gap-2">

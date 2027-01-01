@@ -1,7 +1,8 @@
 import User from '#models/user'
-import { belongsTo } from '@adonisjs/lucid/orm'
+import TaskComment from '#models/task_comment'
+import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import { TaskSchema } from '#database/schema'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 
 /**
  * Los tres estados que puede tener una tarea. No se añaden, ni se renombran,
@@ -27,6 +28,9 @@ export const DEFAULT_LIST_STATUSES = [
 export default class Task extends TaskSchema {
   @belongsTo(() => User, { foreignKey: 'assigneeId' })
   declare assignee: BelongsTo<typeof User>
+
+  @hasMany(() => TaskComment)
+  declare comments: HasMany<typeof TaskComment>
 
   /**
    * Si la tarea está vencida para quien mira desde `referenceDay`, un día del

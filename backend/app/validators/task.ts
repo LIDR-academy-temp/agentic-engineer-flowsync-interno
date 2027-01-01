@@ -28,6 +28,15 @@ export const updateTaskTitleValidator = vine.create({
 })
 
 /**
+ * El texto de un comentario. Mismo orden que el título: `trim()` antes que las
+ * longitudes, y pasarse del máximo es un error, nunca un recorte. Los saltos de
+ * línea de en medio se conservan.
+ */
+export const createTaskCommentValidator = vine.create({
+  body: vine.string().trim().minLength(1).maxLength(2000),
+})
+
+/**
  * El estado por el que se acota la lista. `optional()` es lo que mantiene
  * separados los dos caminos que nunca deben juntarse: no pedir filtro es una
  * cosa, y pedir uno que no existe es otra que termina en 422 señalando el

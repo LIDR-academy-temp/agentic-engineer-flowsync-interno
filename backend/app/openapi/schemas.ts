@@ -61,6 +61,13 @@ export class Task {
   @ApiProperty({ type: () => TaskAssignee })
   assignee!: TaskAssignee
 
+  @ApiProperty({
+    type: 'number',
+    example: 3,
+    description: 'Cuántos comentarios tiene la tarea. `0` si no tiene ninguno.',
+  })
+  commentsCount!: number
+
   @ApiProperty({ type: 'string', format: 'date-time' })
   createdAt!: string
 
@@ -189,6 +196,51 @@ export class SetTaskDueDateBody {
       'Día de referencia con el que se resuelve `isOverdue` en la respuesta. Obligatorio y sin valor por defecto.',
   })
   today!: string
+}
+
+/**
+ * Un comentario de una tarea (`TaskCommentTransformer`). El autor tiene la misma
+ * forma que el responsable, así que tampoco lleva email.
+ */
+export class TaskComment {
+  @ApiProperty({ type: 'number', example: 7 })
+  id!: number
+
+  @ApiProperty({
+    type: 'string',
+    maxLength: 2000,
+    example: 'Falta el anexo.\nLo pido hoy.',
+    description: 'Texto plano, con sus saltos de línea. No se interpreta formato ni HTML.',
+  })
+  body!: string
+
+  @ApiProperty({ type: 'string', format: 'date-time' })
+  createdAt!: string
+
+  @ApiProperty({ type: () => TaskAssignee })
+  author!: TaskAssignee
+}
+
+export class TaskCommentResponse {
+  @ApiProperty({ type: () => TaskComment })
+  data!: TaskComment
+}
+
+export class TaskCommentListResponse {
+  @ApiProperty({ type: () => [TaskComment] })
+  data!: TaskComment[]
+}
+
+export class CreateTaskCommentBody {
+  @ApiProperty({
+    type: 'string',
+    minLength: 1,
+    maxLength: 2000,
+    example: 'Falta el anexo.\nLo pido hoy.',
+    description:
+      'Se recortan los espacios y saltos de línea de los extremos antes de comprobar la longitud. Pasarse de 2.000 es un error, nunca un recorte.',
+  })
+  body!: string
 }
 
 /**

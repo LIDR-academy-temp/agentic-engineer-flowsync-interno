@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import {
   AlertCircleIcon,
@@ -11,6 +11,7 @@ import * as api from '@/lib/api'
 import { ApiError } from '@/lib/api'
 import { useAuth } from '@/auth/use-auth'
 import { FieldError } from '@/components/field-error'
+import { TaskComments } from '@/components/task-comments'
 import { TaskDeleteAction } from '@/components/task-delete-action'
 import { TaskTitleEditor } from '@/components/task-title-editor'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -45,6 +46,8 @@ export function TaskPage() {
   const [loadError, setLoadError] = useState<string | null>(null)
   // Otra persona la ha borrado mientras se miraba: se sabe al intentar actuar.
   const [isGone, setGone] = useState(false)
+  // Estable, porque la carga de los comentarios depende de ella.
+  const markGone = useCallback(() => setGone(true), [])
   const [dueDateError, setDueDateError] = useState<string | null>(null)
   const [isSaving, setSaving] = useState(false)
   // Lo que hay escrito en el campo, aparte de lo que la tarea tiene guardado.
@@ -300,6 +303,10 @@ export function TaskPage() {
                   </p>
                 )}
               </div>
+
+              {/* `key`: al cambiar de tarea se empieza de cero, sin arrastrar
+                  ni los comentarios ni el texto sin enviar. */}
+              <TaskComments key={task.id} taskId={task.id} onGone={markGone} />
 
               <TaskDeleteAction title={task.title} onDelete={deleteTask} />
             </CardContent>

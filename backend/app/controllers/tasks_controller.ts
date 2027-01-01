@@ -44,7 +44,7 @@ export default class TasksController {
   @ApiOperation({
     summary: 'La lista compartida del espacio',
     description:
-      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, de la más reciente a la más antigua y sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. No informa del vencimiento, y por eso no pide día de referencia.',
+      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, de la más reciente a la más antigua y sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.',
   })
   @ApiQuery({
     name: 'status',
@@ -72,7 +72,7 @@ export default class TasksController {
   async index({ request, serialize }: HttpContext) {
     const { status } = await request.validateUsing(listTasksValidator)
 
-    const query = Task.query().preload('assignee')
+    const query = Task.query().preload('assignee').withCount('comments')
 
     if (status) {
       query.where('status', status)
@@ -143,7 +143,7 @@ export default class TasksController {
   @ApiOperation({
     summary: 'Crear una tarea con solo el título',
     description:
-      'El título es el único dato que se lee. La tarea nace en `pending` y a nombre de la cuenta dueña del token: un `status` o un responsable enviados en el cuerpo se ignoran, no se rechazan. Tampoco admite fecha de vencimiento, que se pone después con `PUT /tasks/{id}/due-date`.',
+      'El título es el único dato que se lee. La tarea nace en `pending` y a nombre de la cuenta dueña del token: un `status` o un responsable enviados en el cuerpo se ignoran, no se rechazan. Tampoco admite fecha de vencimiento, que se pone después con `PUT /tasks/{id}/due-date`. Nace sin comentarios.',
   })
   @ApiBody({ type: () => CreateTaskBody })
   @ApiResponse({
@@ -171,6 +171,7 @@ export default class TasksController {
     // ese defecto no llegaría a la respuesta.
     const task = await Task.create({ title, status: 'pending', assigneeId: user.id })
     await task.load('assignee')
+    await task.loadCount('comments')
 
     // El estado se marca aparte y el cuerpo se devuelve: `serialize()` entrega
     // una promesa que resuelve el pipeline al devolverla, y pasársela a
@@ -188,7 +189,7 @@ export default class TasksController {
   @ApiOperation({
     summary: 'Borrar una tarea',
     description:
-      'Elimina la tarea definitivamente: no hay papelera ni forma de recuperarla, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.',
+      'Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.',
   })
   @ApiResponse({
     status: 204,

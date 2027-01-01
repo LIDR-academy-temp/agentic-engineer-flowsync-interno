@@ -90,6 +90,18 @@ const routes = {
     tokens: [{"old":"/api/v1/tasks/:id","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id","type":1,"val":"id","end":""}],
     types: placeholder as Registry['tasks.tasks.destroy']['types'],
   },
+  'tasks.task_comments.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/tasks/:id/comments',
+    tokens: [{"old":"/api/v1/tasks/:id/comments","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id/comments","type":1,"val":"id","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"comments","end":""}],
+    types: placeholder as Registry['tasks.task_comments.index']['types'],
+  },
+  'tasks.task_comments.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/tasks/:id/comments',
+    tokens: [{"old":"/api/v1/tasks/:id/comments","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id/comments","type":1,"val":"id","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"comments","end":""}],
+    types: placeholder as Registry['tasks.task_comments.store']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

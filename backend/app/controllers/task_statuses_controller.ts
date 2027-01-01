@@ -26,7 +26,7 @@ export default class TaskStatusesController {
   @ApiOperation({
     summary: 'Cambiar el estado de una tarea',
     description:
-      'Cualquier cuenta con sesión cambia el estado de cualquier tarea, sea o no la responsable, y en cualquier dirección: volver de `done` a `pending` está permitido. El título y el responsable no se tocan. Responde con la forma de lista, sin fecha ni condición de vencida, así que no pide día de referencia.',
+      'Cualquier cuenta con sesión cambia el estado de cualquier tarea, sea o no la responsable, y en cualquier dirección: volver de `done` a `pending` está permitido. El título y el responsable no se tocan. Responde con la forma de lista, con su número de comentarios, sin fecha ni condición de vencida, así que no pide día de referencia.',
   })
   @ApiBody({ type: () => UpdateTaskStatusBody })
   @ApiResponse({
@@ -57,6 +57,7 @@ export default class TaskStatusesController {
     task.status = status
     await task.save()
     await task.load('assignee')
+    await task.loadCount('comments')
 
     return serialize(TaskTransformer.transform(task))
   }

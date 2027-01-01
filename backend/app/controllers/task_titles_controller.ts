@@ -20,7 +20,7 @@ export default class TaskTitlesController {
   @ApiOperation({
     summary: 'Cambiar el título de una tarea',
     description:
-      'Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, sin fecha ni condición de vencida.',
+      'Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.',
   })
   @ApiBody({ type: () => UpdateTaskTitleBody })
   @ApiResponse({
@@ -51,6 +51,7 @@ export default class TaskTitlesController {
     task.title = title
     await task.save()
     await task.load('assignee')
+    await task.loadCount('comments')
 
     return serialize(TaskTransformer.transform(task))
   }
