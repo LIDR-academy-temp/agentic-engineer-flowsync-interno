@@ -48,20 +48,22 @@ cd frontend && npm run lint && npm run build
 | Tareas: rutas, reglas y cómo probarlas | [`docs/capabilities/tasks/`](./docs/capabilities/tasks/README.md) |
 | Contrato de la API | [`docs/api/openapi.json`](./docs/api/openapi.json) |
 
-## Sesión 4: control del flujo
+## Sesión 5: trabajo en equipo
 
-Esta rama es el resultado del directo: revisiones hechas por un subagente sin contexto, hooks que no dependen de que el agente haga caso, y los permisos sobre tareas construidos con ellos.
+Esta rama es el punto de partida del directo. Trae los dos requisitos del ejercicio previo y las piezas de equipo que llegan hechas.
 
-Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo:
+Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo y comprueba el flujo:
 
 ```bash
-npm install -g @fission-ai/openspec@2.5.0
-openspec validate --all --strict
+npm install -g @fission-ai/openspec@$(cat .openspec-version)
+node scripts/sdd/check.mjs
 ```
 
 | Pieza | Dónde está |
 |---|---|
-| Hooks | [`docs/harness/hooks.md`](./docs/harness/hooks.md) |
-| Subagente revisor | [`.claude/agents/`](./.claude/agents/) y [`.codex/agents/`](./.codex/agents/) |
-| Cómo se trabaja | [`docs/flujo-sdd.md`](./docs/flujo-sdd.md) |
-| El change, con sus revisiones | [`openspec/changes/archive/`](./openspec/changes/archive/) |
+| Schema con Definition of Done | [`openspec/schemas/flowsync-sdd/`](./openspec/schemas/flowsync-sdd/) |
+| Comprobación y aprobación | [`scripts/sdd/`](./scripts/sdd/) |
+| Jira y Confluence | [`docs/jira.md`](./docs/jira.md), [`docs/confluence.md`](./docs/confluence.md) |
+| Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
+
+Para Jira y Confluence necesitas tu propio proyecto: copia `docs/harness/atlassian.example.json` como `atlassian.local.json` y rellénalo. Sin él, el flujo funciona igual.
