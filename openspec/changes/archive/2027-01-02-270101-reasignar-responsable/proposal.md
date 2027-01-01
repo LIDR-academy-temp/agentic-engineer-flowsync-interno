@@ -1,6 +1,6 @@
 # Reasignar el responsable de una tarea
 
-Fila `reasignar-responsable` de [`docs/backlog.md`](../../../docs/backlog.md). La fuente es [`requirement.md`](./requirement.md): aquí no se repiten sus decisiones ni sus criterios.
+Fila `reasignar-responsable` de [`docs/backlog.md`](../../../../docs/backlog.md). La fuente es [`requirement.md`](./requirement.md): aquí no se repiten sus decisiones ni sus criterios.
 
 ## Why
 

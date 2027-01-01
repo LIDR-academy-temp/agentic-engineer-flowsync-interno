@@ -1,6 +1,6 @@
 # Requisito: reasignar el responsable de una tarea
 
-- **Origen:** fila `reasignar-responsable` de [`docs/backlog.md`](../../../docs/backlog.md) y su ficha · [historia E2-7](../../../docs/backlog/E2-gestion-tareas/us-reasignar-responsable.md) · RF-10 del [PRD](../../../docs/prd/flowsync-mvp.md)
+- **Origen:** fila `reasignar-responsable` de [`docs/backlog.md`](../../../../docs/backlog.md) y su ficha · [historia E2-7](../../../../docs/backlog/E2-gestion-tareas/us-reasignar-responsable.md) · RF-10 del [PRD](../../../../docs/prd/flowsync-mvp.md)
 - **Cerrado con:** Antonio · 2027-01-01
 
 ## Problema
