@@ -21,11 +21,27 @@ El sistema SHALL mostrar a todas las cuentas la misma lista, de la tarea más re
 - **THEN** reciben las mismas tareas en el mismo orden
 
 ### Requirement: Lo que muestra cada fila de la lista
-Cada fila de la lista SHALL mostrar el título, el responsable y el estado de la tarea, y MUST NOT mostrar su fecha de vencimiento.
+Cada fila de la lista SHALL mostrar el título, el responsable y el estado de la tarea, y MUST NOT mostrar su fecha de vencimiento. Si la tarea tiene comentarios, la fila SHALL mostrar cuántos; si no tiene ninguno, no muestra nada sobre ellos.
 
 #### Scenario: Ver quién está en qué
 - **WHEN** alguien mira la lista
 - **THEN** lee el título, el responsable y el estado de cada tarea sin abrirla
+
+#### Scenario: Cero, uno y tres comentarios
+- **WHEN** alguien mira la lista con tareas que tienen cero, uno y tres comentarios
+- **THEN** la primera no muestra nada, la segunda «1 comentario» y la tercera «3 comentarios»
+
+#### Scenario: Número con cualquier filtro
+- **WHEN** alguien pide la lista, con o sin filtro
+- **THEN** cada tarea trae su número de comentarios correcto
+
+#### Scenario: Cambiar la tarea conserva el número
+- **WHEN** alguien cambia el estado o el título de una tarea con comentarios
+- **THEN** la respuesta trae el mismo número y la fila lo sigue mostrando
+
+#### Scenario: Volver después de comentar
+- **WHEN** alguien comenta una tarea y vuelve a la lista
+- **THEN** el número de esa tarea ya incluye su comentario
 
 ### Requirement: Datos visibles del responsable
 El sistema SHALL identificar al responsable de una tarea solo por su nombre y sus iniciales, y MUST NOT exponer su email.
@@ -106,12 +122,20 @@ El sistema SHALL permitir a cualquier cuenta borrar de forma definitiva cualquie
 - **WHEN** alguien confirma el borrado
 - **THEN** la tarea desaparece para todos y la lista avisa de qué se ha borrado
 
+#### Scenario: Sus comentarios se borran con ella
+- **WHEN** alguien borra una de dos tareas que tienen comentarios
+- **THEN** los comentarios de la borrada dejan de existir y los de la otra siguen
+
 ### Requirement: Confirmación del borrado
-Antes de borrar, el sistema SHALL pedir confirmación dentro de la tarea con el texto «¿Borrar “{título}”? Se borrará para todo el equipo y no se puede recuperar.», con el foco en «Cancelar».
+Antes de borrar, el sistema SHALL pedir confirmación dentro de la tarea con el texto «¿Borrar “{título}”? Se borrará, con sus comentarios, para todo el equipo y no se puede recuperar.», con el foco en «Cancelar».
 
 #### Scenario: Echarse atrás
 - **WHEN** alguien pulsa «Cancelar» o Escape
 - **THEN** la tarea sigue igual
+
+#### Scenario: Pedir el borrado
+- **WHEN** alguien pulsa «Borrar» en la tarea abierta
+- **THEN** ve la confirmación con ese texto y todavía no se borra nada
 
 ### Requirement: Actuar sobre una tarea borrada
 Cuando alguien actúa sobre una tarea que otra persona ha borrado, el sistema SHALL decir «Esta tarea ya no existe» sin presentarlo como un fallo.
@@ -119,3 +143,144 @@ Cuando alguien actúa sobre una tarea que otra persona ha borrado, el sistema SH
 #### Scenario: Guardar sobre una tarea borrada
 - **WHEN** alguien guarda un cambio en una tarea que ya se borró
 - **THEN** ve «Esta tarea ya no existe» con salida a la lista
+
+#### Scenario: Comentar una tarea borrada
+- **WHEN** alguien envía un comentario en una tarea que ya se borró
+- **THEN** ve «Esta tarea ya no existe» con salida a la lista, y el texto escrito se pierde
+
+### Requirement: Quién puede leer y escribir comentarios
+El sistema SHALL permitir a cualquier cuenta con sesión leer y escribir comentarios en cualquier tarea, propia o ajena, en cualquier estado. Sin sesión, la API MUST responder 401 sin devolver ni guardar nada. Sobre una tarea que no existe, MUST responder 404.
+
+#### Scenario: Tarea ajena ya hecha
+- **WHEN** alguien comenta una tarea en «Hecho» que lleva otra persona
+- **THEN** el comentario se guarda
+
+#### Scenario: Sin sesión
+- **WHEN** alguien sin un token válido intenta leer o escribir comentarios
+- **THEN** la API responde 401 y no se guarda nada
+
+#### Scenario: Tarea que no existe
+- **WHEN** alguien con sesión intenta leer o escribir los comentarios de una tarea que no existe
+- **THEN** la API responde 404
+
+### Requirement: Un comentario es texto plano
+El sistema SHALL mostrar cada comentario como texto, respetando sus saltos de línea. MUST NOT interpretar formato ni HTML, ni convertir direcciones en enlaces. No hay adjuntos, menciones ni hilos.
+
+#### Scenario: Saltos, direcciones y etiquetas
+- **WHEN** alguien mira un comentario con saltos de línea, una dirección web y etiquetas HTML
+- **THEN** ve los saltos de línea, la dirección no se puede pulsar y las etiquetas se leen como texto
+
+### Requirement: Reglas del texto del comentario
+El texto de un comentario SHALL tener entre 1 y 2.000 caracteres después de quitar los espacios de los extremos, y MUST NOT recortarse en silencio. Si no cumple, la API MUST responder 422 sin guardar nada y la pantalla MUST decir el motivo junto al campo, conservando el texto.
+
+#### Scenario: Extremos y saltos de línea
+- **WHEN** alguien envía un texto con espacios en los extremos y saltos de línea en medio
+- **THEN** se guarda sin los espacios de los extremos y con los saltos de línea
+
+#### Scenario: Texto en blanco
+- **WHEN** alguien envía un texto vacío, ausente o solo de espacios y saltos de línea
+- **THEN** la API responde 422 y no se guarda nada
+
+#### Scenario: En el límite
+- **WHEN** alguien envía un texto de 2.000 caracteres
+- **THEN** se guarda entero
+
+#### Scenario: Por encima del límite
+- **WHEN** alguien envía un texto de 2.001 caracteres
+- **THEN** la API responde 422 y no se guarda nada
+
+#### Scenario: Aviso en la pantalla
+- **WHEN** alguien envía desde la tarea abierta un texto vacío o pega y envía uno de más de 2.000 caracteres
+- **THEN** ve el motivo junto al campo y el texto sigue entero en él
+
+### Requirement: Autor y momento de cada comentario
+Cada comentario SHALL mostrar las iniciales y el nombre de su autor («Sin nombre» si no tiene), la fecha y la hora en la zona de quien mira, y el texto. El autor MUST ser la cuenta de la sesión que lo envía, y sus datos MUST NOT incluir el email.
+
+#### Scenario: Comentario propio recién guardado
+- **WHEN** alguien comenta una tarea y pide sus comentarios
+- **THEN** recibe el suyo con su nombre, sus iniciales, el texto y la fecha y hora
+
+#### Scenario: Otro autor en la petición
+- **WHEN** la petición de comentar incluye otro autor
+- **THEN** el comentario queda a nombre de la cuenta de la sesión
+
+#### Scenario: Sin el email del autor
+- **WHEN** alguien recibe cualquier comentario de la API
+- **THEN** los datos del autor no incluyen su email
+
+#### Scenario: Autor sin nombre
+- **WHEN** alguien mira en la pantalla el comentario de una cuenta sin nombre
+- **THEN** lee «Sin nombre» con sus iniciales, y la hora en su propia zona
+
+### Requirement: Leer los comentarios en la tarea abierta
+La tarea abierta SHALL mostrar todos sus comentarios, sin paginar, del más antiguo al más reciente, con el campo para escribir al final. Los comentarios MUST NOT leerse ni escribirse desde la lista.
+
+#### Scenario: Varios comentarios
+- **WHEN** una cuenta pide los comentarios de una tarea comentada por dos cuentas
+- **THEN** recibe todos los de esa tarea, del más antiguo al más reciente, y ninguno de otra
+
+#### Scenario: Tarea sin comentarios
+- **WHEN** alguien abre una tarea sin comentarios
+- **THEN** ve «Todavía no hay comentarios» y el campo para escribir el primero
+
+#### Scenario: Desde la lista
+- **WHEN** alguien mira la lista
+- **THEN** no ve el texto de ningún comentario ni tiene dónde escribir uno
+
+### Requirement: Enviar un comentario
+El sistema SHALL enviar el comentario con un botón o con ⌘/Ctrl+Intro; Intro solo MUST saltar de línea. Mientras se envía MUST mostrar «Enviando…», impedir un segundo envío y no dar el comentario por guardado hasta que responda el servidor.
+
+#### Scenario: Teclado
+- **WHEN** alguien pulsa Intro mientras escribe
+- **THEN** salta de línea y no se envía
+
+#### Scenario: Envío por atajo o botón
+- **WHEN** alguien pulsa ⌘/Ctrl+Intro, o llega al botón con el tabulador y lo pulsa
+- **THEN** el comentario se envía
+
+#### Scenario: Envío en curso
+- **WHEN** el servidor aún no ha respondido
+- **THEN** se ve «Enviando…», no se puede enviar otra vez y el comentario no aparece todavía
+
+#### Scenario: Envío correcto
+- **WHEN** el servidor confirma el comentario
+- **THEN** aparece al final y el campo queda vacío
+
+### Requirement: Un fallo no pierde lo escrito ni oculta la tarea
+Si el envío falla por red o servidor, el sistema SHALL conservar el texto y permitir reintentar. Si falla la carga de los comentarios, MUST mostrar la tarea igual y reintentar los comentarios aparte.
+
+#### Scenario: Servidor parado al enviar
+- **WHEN** alguien envía un comentario con el backend parado
+- **THEN** ve un mensaje, el texto sigue en el campo y puede reintentar cuando vuelva
+
+#### Scenario: Fallo al cargar los comentarios
+- **WHEN** alguien abre una tarea y la petición de comentarios falla
+- **THEN** ve la tarea y, en el sitio de los comentarios, un mensaje con un reintento que funciona cuando la petición vuelve a ir bien
+
+### Requirement: El texto sin enviar no se guarda
+Salir de la tarea con texto sin enviar SHALL descartarlo, sin aviso ni borrador.
+
+#### Scenario: Salir y volver
+- **WHEN** alguien escribe sin enviar, vuelve a la lista y abre otra vez la tarea
+- **THEN** no se le ha avisado y el campo está vacío
+
+### Requirement: Los comentarios no se editan ni se borran
+El sistema MUST NOT permitir a nadie editar ni borrar un comentario, tampoco a su autor. Un comentario solo desaparece al borrar su tarea.
+
+#### Scenario: Sin controles
+- **WHEN** alguien mira un comentario, propio o ajeno
+- **THEN** no hay ningún control para editarlo ni borrarlo
+
+### Requirement: Comentar no cambia la tarea
+Comentar SHALL dejar igual el título, el estado, el responsable, la fecha de vencimiento y la fecha de última modificación de la tarea.
+
+#### Scenario: Tarea intacta
+- **WHEN** alguien comenta una tarea
+- **THEN** sus datos y su fecha de última modificación no cambian
+
+### Requirement: Cuándo se ven los comentarios de otros
+Los comentarios de otras personas y el número de la lista SHALL actualizarse al abrir o recargar, sin avisos ni marca de «nuevo».
+
+#### Scenario: Otra sesión comenta
+- **WHEN** alguien tiene una tarea abierta, otra sesión la comenta y no hace nada
+- **THEN** el comentario no aparece hasta que recarga

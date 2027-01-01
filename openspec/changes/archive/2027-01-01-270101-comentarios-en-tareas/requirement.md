@@ -1,6 +1,6 @@
 # Requisito: comentarios en las tareas
 
-- **Origen:** fila E2-11 de [`docs/backlog.md`](../../../docs/backlog.md), a partir de una petición sin historia · RF-24 del [PRD](../../../docs/prd/flowsync-mvp.md)
+- **Origen:** fila E2-11 de [`docs/backlog.md`](../../../../docs/backlog.md), a partir de una petición sin historia · RF-24 del [PRD](../../../../docs/prd/flowsync-mvp.md)
 - **Cerrado con:** Antonio · 2026-12-31
 
 ## Problema
@@ -21,7 +21,7 @@ El contexto de una tarea se pierde en el chat, y quien la retoma tiene que pregu
 | 6 | Los comentarios se leen y se escriben solo en la tarea abierta | La lista responde «quién está en qué» (RF-17) |
 | 7 | Cada fila de la lista muestra cuántos comentarios tiene la tarea («1 comentario», «3 comentarios»), con cualquier filtro. Si no tiene ninguno, no muestra nada | Se ve dónde hay contexto escrito sin abrir cada tarea |
 | 8 | Los comentarios no se editan ni se borran. Un comentario equivocado, o con un dato que no debía estar, solo desaparece borrando la tarea entera | Lo pedido es no perder contexto. Aceptado mientras sea una demo local |
-| 9 | Al borrar una tarea se borran sus comentarios. La confirmación pasa a decir: «¿Borrar “{título}”? Se borrará, con sus comentarios, para todo el equipo y no se puede recuperar.» | No hay papelera: hay que avisar de lo que se pierde. Sustituye el texto de la decisión 6 de [borrar tarea](../../../docs/requisitos/borrar-tarea.md) |
+| 9 | Al borrar una tarea se borran sus comentarios. La confirmación pasa a decir: «¿Borrar “{título}”? Se borrará, con sus comentarios, para todo el equipo y no se puede recuperar.» | No hay papelera: hay que avisar de lo que se pierde. Sustituye el texto de la decisión 6 de [borrar tarea](../../../../docs/requisitos/borrar-tarea.md) |
 | 10 | Las tareas que ya existen empiezan sin comentarios. Comentar no cambia nada de la tarea, tampoco su fecha de última modificación | No hay datos que rellenar |
 | 11 | Se envía con un botón o con ⌘/Ctrl+Intro; Intro solo salta de línea. Mientras se envía se muestra «Enviando…» con el botón desactivado, y el comentario no aparece hasta que responde el servidor | Que nada parezca guardado sin estarlo ni se envíe dos veces |
 | 12 | Si falla el envío, el texto se conserva y se puede reintentar. Si falla la carga de los comentarios, la tarea se ve igual y los comentarios se reintentan aparte | No perder lo escrito (RNF-10) |

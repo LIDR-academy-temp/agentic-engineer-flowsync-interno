@@ -20,6 +20,8 @@ La mayor parte del código la escriben agentes. Lo que mantiene ese trabajo orde
 
 En Claude Code, cada skill se pide con `/nombre`.
 
+Al archivar, la carpeta del change baja un nivel: revisa sus enlaces relativos.
+
 ## Las dos reglas
 
 - **No se implementa sin contrato aprobado.**

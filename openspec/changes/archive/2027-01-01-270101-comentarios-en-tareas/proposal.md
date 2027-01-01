@@ -1,6 +1,6 @@
 # Proposal
 
-Fila `comentarios-en-tareas` (E2-11) de [`docs/backlog.md`](../../../docs/backlog.md). Las decisiones y los criterios de aceptación están en [`requirement.md`](./requirement.md), que es la fuente.
+Fila `comentarios-en-tareas` (E2-11) de [`docs/backlog.md`](../../../../docs/backlog.md). Las decisiones y los criterios de aceptación están en [`requirement.md`](./requirement.md), que es la fuente.
 
 ## Why
 

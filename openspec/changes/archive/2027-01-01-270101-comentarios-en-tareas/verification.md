@@ -63,4 +63,5 @@ Ninguna observada.
 ## Huecos
 
 - Criterio 22: parar el backend, enviar un comentario, comprobar que el texto sigue y reintentar al arrancarlo.
+  - 2027-01-01: revisada esta verificación, la persona decide archivar el change con este criterio **sin comprobar**.
 - Solo se probó en un navegador y con teclado emulado.
