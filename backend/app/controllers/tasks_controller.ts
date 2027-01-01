@@ -44,7 +44,7 @@ export default class TasksController {
   @ApiOperation({
     summary: 'La lista compartida del espacio',
     description:
-      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, de la más reciente a la más antigua y sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.',
+      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, primero las que están en curso y, dentro de cada grupo, de la más reciente a la más antigua, sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.',
   })
   @ApiQuery({
     name: 'status',
@@ -82,6 +82,8 @@ export default class TasksController {
     }
 
     const tasks = await query
+      // Lo que alguien tiene entre manos, arriba.
+      .orderByRaw("case when status = 'in_progress' then 0 else 1 end")
       .orderBy('createdAt', 'desc')
       // Desempate estable: dos tareas creadas en el mismo milisegundo tienen
       // la misma marca de tiempo, y sin esto su orden relativo sería el que

@@ -14,11 +14,15 @@ El sistema SHALL exigir una sesión válida para ver o modificar cualquier tarea
 - **THEN** la API responde 401 y nada cambia
 
 ### Requirement: Una sola lista compartida
-El sistema SHALL mostrar a todas las cuentas la misma lista, de la tarea más reciente a la más antigua.
+El sistema SHALL mostrar a todas las cuentas la misma lista: primero las tareas en curso y después las demás y, dentro de cada grupo, de la más reciente a la más antigua.
 
 #### Scenario: Dos personas miran la lista
 - **WHEN** dos cuentas piden la lista con el mismo filtro
 - **THEN** reciben las mismas tareas en el mismo orden
+
+#### Scenario: Lo que está en marcha, arriba
+- **WHEN** hay una tarea en curso creada antes que una pendiente
+- **THEN** la que está en curso aparece primero
 
 ### Requirement: Lo que muestra cada fila de la lista
 Cada fila de la lista SHALL mostrar el título, el responsable y el estado de la tarea, y MUST NOT mostrar su fecha de vencimiento. Si la tarea tiene comentarios, la fila SHALL mostrar cuántos; si no tiene ninguno, no muestra nada sobre ellos.

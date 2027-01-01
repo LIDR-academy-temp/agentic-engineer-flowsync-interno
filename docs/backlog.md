@@ -101,6 +101,7 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | E2-10 · Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) · [requisito](./requisitos/borrar-tarea.md) | hecho · sin change. Pantalla pendiente de probar a mano |
 | FS-118 · Fecha de vencimiento | [historia](./backlog/E2-gestion-tareas/us-fechas-vencimiento.md) | hecho · sin change |
 | FS-142 · Filtrar por estado | [historia](./backlog/E2-gestion-tareas/us-filtrar-por-estado.md) | hecho · sin change. CA-11 y CA-12 esperan a `lista-viva`; CA-9 y CA-17 se contradicen |
+| En curso, primero (Luis Ortega) | [change](../openspec/changes/archive/2027-01-02-270102-en-curso-primero/proposal.md) | hecho · `2027-01-02-270102-en-curso-primero` |
 
 ## No son changes: carril corto
 
