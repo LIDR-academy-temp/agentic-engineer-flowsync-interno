@@ -48,9 +48,9 @@ cd frontend && npm run lint && npm run build
 | Tareas: rutas, reglas y cómo probarlas | [`docs/capabilities/tasks/`](./docs/capabilities/tasks/README.md) |
 | Contrato de la API | [`docs/api/openapi.json`](./docs/api/openapi.json) |
 
-## Sesión 3: el flujo agéntico
+## Sesión 4: control del flujo
 
-Esta rama es el resultado del directo: el flujo de specs montado y recorrido una vez, de principio a fin, con los comentarios en las tareas.
+Esta rama es el punto de partida del directo. Trae el contrato de los permisos sobre tareas aprobado a mano y las tres revisiones, que llegan hechas.
 
 Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo:
 
@@ -61,7 +61,6 @@ openspec validate --all --strict
 
 | Pieza | Dónde está |
 |---|---|
+| Contrato por implementar | [`openspec/changes/270101-permisos-sobre-tareas/`](./openspec/changes/270101-permisos-sobre-tareas/) |
+| Revisiones | [`.agents/skills/`](./.agents/skills/): `spec-review`, `adversarial-review` y `verify-evidence` |
 | Cómo se trabaja | [`docs/flujo-sdd.md`](./docs/flujo-sdd.md) |
-| Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
-| Specs | [`openspec/specs/`](./openspec/specs/) |
-| El primer change, archivado | [`openspec/changes/archive/`](./openspec/changes/archive/) |
