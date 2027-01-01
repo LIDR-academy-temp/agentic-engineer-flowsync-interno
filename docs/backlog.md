@@ -22,7 +22,8 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 |---|---|---|---|---|---|---|
 | `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md) | hecho · `2027-01-01-270101-comentarios-en-tareas`. Criterio 22 (enviar con el backend parado) sin comprobar |
 | `permisos-sobre-tareas` | Controlar quién puede tocar cada tarea | [Ficha](#permisos-sobre-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-permisos-sobre-tareas/requirement.md) | hecho · `2027-01-01-270101-permisos-sobre-tareas` |
-| `reasignar-responsable` | Cambiar quién lleva una tarea | [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | — | CA-6 y CA-11 (propuestos), PA-8 | |
+| `reasignar-responsable` | Cambiar quién lleva una tarea, para que las de quien está ausente no se queden bloqueadas | [Ficha](#reasignar-responsable) · [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | `permisos-sobre-tareas` (hecho) | Nada: [requisito cerrado](../openspec/changes/270101-reasignar-responsable/requirement.md) | en curso · `270101-reasignar-responsable` |
+| `filtrar-por-responsable` | Acotar la lista por quién lleva cada tarea, para encontrar las propias | [Ficha](#filtrar-por-responsable) · RF-26 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `reasignar-responsable` | Nada: [requisito cerrado](./requisitos/filtrar-por-responsable.md) | |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | |
 
 ## Fichas
@@ -44,6 +45,30 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 
 **Entra:** decidir y aplicar quién puede hacer qué sobre una tarea.
 **No entra:** roles de administrador, equipos, invitaciones y proyectos.
+
+### reasignar-responsable
+
+**ID:** E2-7 (provisional), RF-10. **Objetivo.** Que una ausencia no deje tareas que nadie puede mover.
+
+> «Me voy de vacaciones y mis tareas se quedan bloqueadas: nadie puede tocarlas.»
+
+**Hoy:** cualquiera puede cambiar el estado de esas tareas y comentarlas. El título, la fecha y el borrado son solo del responsable (RF-25), y el responsable no se puede cambiar.
+
+**Entra:** cambiar el responsable de una tarea, eligiendo entre las personas registradas, y decidir quién puede hacerlo.
+**No entra:** roles de administrador, notificaciones e histórico.
+
+### filtrar-por-responsable
+
+**ID:** RF-26. **Objetivo.** Que cada persona encuentre sus tareas sin recorrer la lista entera.
+
+> «Con tantas tareas ya no encuentro las mías.»
+
+**Hoy:** la lista solo se acota por estado. Cada fila muestra su responsable, pero hay que buscarlo a ojo.
+
+**Entra:** elegir entre «Todo el equipo» y «Mías», combinado con el filtro por estado, y conservar los filtros al volver de una tarea.
+**No entra:** filtrar por otra persona, una vista «lo mío» aparte de la lista, agrupar u ordenar por persona (PA-3) y la búsqueda.
+
+**Depende de** `reasignar-responsable`: los dos tocan la spec `tasks`.
 
 ## Hecho
 
