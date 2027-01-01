@@ -90,7 +90,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 4. Cambiar el estado desde la propia lista, en un gesto.
 5. La lista se mantiene fresca sola mientras está abierta.
 6. Filtro por estado, única dimensión de filtrado.
-7. Editar, reasignar y borrar cualquier tarea (roles planos).
+7. Editar, reasignar y borrar cualquier tarea (roles planos; en revisión, RF-25).
 8. Las tareas hechas salen de la vista por defecto.
 9. Fecha de vencimiento **opcional**, fuera de la vista principal.
 
@@ -106,7 +106,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Integraciones Git / PR / CI / calendario | Otro producto. Contradice que el estado lo teclee la persona |
 | Bloqueos y dependencias entre tareas | Es la otra mitad de la daily. Declarado, no resuelto |
 | Entidad «equipo», multi-espacio, pertenencia múltiple | Con un solo espacio el producto ya es demostrable |
-| Permisos, roles, jerarquía, invitaciones | Los permisos solo significan algo con jerarquía, y no la hay |
+| Roles, jerarquía, invitaciones | No hay jerarquía. Los permisos sobre tareas entraron el 1 ene 2027 (RF-25) |
 | Subtareas y checklists | A esta escala, una tarea que las necesita está mal partida |
 | Etiquetas, áreas o proyectos | Primer paso hacia la configuración |
 | Búsqueda | La lista de 6 personas cabe en una pantalla |
@@ -119,7 +119,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 No son deuda oculta: son límites conocidos y aceptados.
 
 1. **Espacio único.** Quien se registra queda dentro. Razonable para un caso de estudio, insostenible en producto real.
-2. **Roles planos.** Todos ven y editan todo, incluidas las tareas ajenas.
+2. **Roles planos.** Todos ven y editan todo, incluidas las tareas ajenas. *En revisión desde el 1 ene 2027 (RF-25).*
 3. **El estado lo teclea una persona.** No se deriva de ninguna señal externa.
 4. **Un solo equipo.** Varios equipos, o gente en más de uno, queda fuera.
 
@@ -204,6 +204,11 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 *Aceptación:* se define al cerrar el requisito de E2-11.
 
 *Por qué cambia el alcance:* el contexto de una tarea se estaba perdiendo en el chat. Sustituye, solo en esto, a lo que excluye [el alcance del MVP](./alcance-mvp.md). Sigue sin ser un chat: no hay hilos, menciones ni avisos.
+
+**RF-25 — Permisos sobre tareas** *(añadido en la revisión del 1 ene 2027).* Debe poder limitarse quién modifica una tarea. Puede restringir lo que RF-10, RF-11 y RF-12 permiten a cualquiera.
+*Aceptación:* se define al cerrar el requisito de E2-12.
+
+*Por qué cambia el alcance:* alguien borró la tarea de otra persona, y el borrado no se puede deshacer. Siguen fuera los roles y la jerarquía.
 
 ### E3 · Actividad del equipo
 

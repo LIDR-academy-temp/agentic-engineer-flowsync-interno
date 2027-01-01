@@ -21,6 +21,7 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | Change candidato | Qué es | Documento de partida | Capabilities | Depende de | Abierto | Estado |
 |---|---|---|---|---|---|---|
 | `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md) | hecho · `2027-01-01-270101-comentarios-en-tareas`. Criterio 22 (enviar con el backend parado) sin comprobar |
+| `permisos-sobre-tareas` | Controlar quién puede tocar cada tarea | [Ficha](#permisos-sobre-tareas) | `tasks` | — | Alcance y comportamiento: no hay requisito cerrado | |
 | `reasignar-responsable` | Cambiar quién lleva una tarea | [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | — | CA-6 y CA-11 (propuestos), PA-8 | |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | |
 
@@ -34,6 +35,15 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 
 **Entra:** escribir y leer comentarios en la tarea abierta, y ver en la lista cuántos hay.
 **No entra:** editar o borrar comentarios, hilos, adjuntos, menciones y avisos.
+
+### permisos-sobre-tareas
+
+**ID:** E2-12. **Objetivo.** Que una persona no pueda estropear por error el trabajo de otra.
+
+> «Ayer alguien me borró una tarea. Deberíamos controlar quién puede tocar qué.»
+
+**Entra:** decidir y aplicar quién puede hacer qué sobre una tarea.
+**No entra:** roles de administrador, equipos, invitaciones y proyectos.
 
 ## Hecho
 
@@ -61,4 +71,4 @@ Arreglos que devuelven el comportamiento a lo que una spec, un test o una regla 
 
 ## Fuera del alcance
 
-Hilos y adjuntos, búsqueda, historial, exportación, permisos y proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.
+Hilos y adjuntos, búsqueda, historial, exportación, roles, jerarquía y proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.

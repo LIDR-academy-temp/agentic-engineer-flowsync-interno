@@ -3,6 +3,7 @@
 > Alcance consensuado, cerrado el 2026-08-07. Es la base sobre la que se escribirá el PRD.
 > Sustituye a cualquier versión previa discutida en conversación. Si algo no está aquí, no está acordado.
 > **Revisión del 31 dic 2026:** los comentarios en tareas entran en el alcance (RF-24 del [PRD](./flowsync-mvp.md)). Hilos, adjuntos y menciones siguen fuera.
+> **Revisión del 1 ene 2027:** los permisos sobre tareas entran en el alcance (RF-25). Los roles y la jerarquía siguen fuera.
 
 ---
 

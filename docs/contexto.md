@@ -19,7 +19,7 @@ Un gestor de tareas para un equipo remoto y plano de 3 a 10 personas. Responde a
 
 ## Reglas que no se discuten en una historia
 
-- Roles planos: cualquiera edita, reasigna y borra cualquier tarea.
+- Roles planos: cualquiera edita, reasigna y borra cualquier tarea. **En revisión desde el 1 ene 2027:** los permisos sobre tareas entraron en el alcance (RF-25) y el detalle está sin decidir.
 - No hay histórico ni papelera: lo que se borra no vuelve.
 - No hay señales de presencia ni actividad por persona.
 - Las hechas salen de la vista por defecto, pero se pueden consultar.
