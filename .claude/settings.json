@@ -9,6 +9,7 @@
       "Bash(npm run openapi:generate *)",
       "Bash(node ace test *)",
       "Bash(node ace list:routes *)",
+      "Bash(openspec *)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)"

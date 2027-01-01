@@ -12,4 +12,27 @@ context: |
 
 rules:
   proposal:
-    - "Si existe un requisito en docs/requisitos/ para este trabajo, es la fuente: no reabras sus decisiones."
+    - "Si el change tiene requirement.md, es la fuente: sus decisiones no se reabren ni se contradicen."
+    - "Cita la fila de docs/backlog.md y di qué queda fuera del alcance."
+    - "No repitas requirement.md: remite a él. Orientativo: no más de 60 líneas."
+  specs:
+    - "Cada escenario debe poder comprobarse con un test o con un paso manual concreto."
+    - "Un MODIFIED copia el requisito entero, con todos los escenarios que ya tenía."
+    - "Di quién puede hacer cada cosa y qué ocurre si no puede."
+  design:
+    - "Es el contrato técnico: tablas y columnas, rutas con su autorización y forma de las respuestas."
+    - "Nombra los archivos reales que se reutilizan, comprobados en el código, y cómo se prueba."
+    - "Orientativo: no más de 150 líneas."
+  tasks:
+    - "Cada tarea termina con el comando o la comprobación que demuestra que está hecha."
+    - "La última sección pasa las comprobaciones de AGENTS.md de cada carpeta tocada."
+
+operations:
+  apply:
+    guidance:
+      - "No empieces si el contrato (proposal.md, design.md, specs/) no está en un commit aprobado por la persona."
+      - "Si hay que cambiar el contrato, para y avisa."
+  archive:
+    guidance:
+      - "Antes de archivar debe existir verification.md, rellenado por la persona."
+      - "Tras archivar, marca la fila de docs/backlog.md como hecha, con el nombre del change archivado."

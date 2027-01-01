@@ -2,6 +2,14 @@
 
 Gestor de tareas en equipo. `backend/` es la API (AdonisJS 7, SQLite) y `frontend/` la interfaz (React 19 y Vite). No hay `package.json` en la raíz: los comandos se ejecutan dentro de cada carpeta.
 
+## Cómo se trabaja: el contrato es el change
+
+Todo lo que añade o cambia comportamiento es un change de OpenSpec en `openspec/changes/<AAMMDD>-<nombre>/`. El flujo y sus dos revisiones están en `docs/flujo-sdd.md`.
+
+- **No implementes sin el contrato aprobado** (su commit). Si no está, para y dilo.
+- **No cambies el contrato por el camino.** Si hace falta tocar `proposal.md`, `design.md` o `specs/`, para y avisa.
+- La aprobación y la verificación las hace la persona: no las des tú por hechas.
+
 ## Antes de tocar código
 
 - Antes de editar o **crear** archivos en `backend/`, lee `backend/AGENTS.md`; en `frontend/`, `frontend/AGENTS.md`.

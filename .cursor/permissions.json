@@ -9,6 +9,7 @@
     "npm run openapi:generate",
     "node ace test",
     "node ace list:routes",
+    "openspec",
     "git status",
     "git diff",
     "git log"

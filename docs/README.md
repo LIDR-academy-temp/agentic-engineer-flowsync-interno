@@ -5,6 +5,7 @@ Cada documento responde una pregunta. Si lo que buscas no está en ninguno, no e
 | Pregunta | Documento | Cambia cuando |
 |---|---|---|
 | ¿Qué hago ahora y de qué depende? | [`backlog.md`](./backlog.md) | empieza o termina un trabajo |
+| ¿Cómo se trabaja un cambio? | [`flujo-sdd.md`](./flujo-sdd.md) | cambia el flujo |
 | ¿Qué significa cada cosa y qué reglas no se tocan? | [`contexto.md`](./contexto.md) | cambia el dominio |
 | ¿Para quién es esto y qué queda fuera? | [`prd/`](./prd/) | cambia el alcance, con fecha |
 | ¿Qué se decidió antes de construir algo? | [`requisitos/`](./requisitos/) | se cierra un requisito |
