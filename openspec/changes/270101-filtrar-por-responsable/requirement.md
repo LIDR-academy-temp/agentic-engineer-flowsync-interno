@@ -1,8 +1,8 @@
 # Requisito: filtrar la lista por responsable
 
-- **Origen:** fila `filtrar-por-responsable` de [`docs/backlog.md`](../backlog.md) y su ficha · RF-26 del [PRD](../prd/flowsync-mvp.md)
+- **Origen:** fila `filtrar-por-responsable` de [`docs/backlog.md`](../../../docs/backlog.md) y su ficha · RF-26 del [PRD](../../../docs/prd/flowsync-mvp.md)
 - **Cerrado con:** Antonio · 2027-01-01
-- **Change:** sin abrir. Espera a que se archive `reasignar-responsable`, que toca la misma spec.
+- **Change:** `270101-filtrar-por-responsable`, abierto con `270101-reasignar-responsable` todavía en curso. Los dos tocan la spec `tasks`: está acordado que quien se archive segundo refresca su delta y vuelve a aprobar.
 
 ## Problema
 

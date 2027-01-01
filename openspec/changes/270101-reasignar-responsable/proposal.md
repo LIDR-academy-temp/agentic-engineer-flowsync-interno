@@ -29,7 +29,7 @@ Ninguna.
 - **Pantalla:** la tarea abierta. La lista no cambia.
 - **Datos:** sin migración. **Dependencias:** ninguna nueva.
 - **Documentación:** contexto, PRD, README de la capability, arquitectura e historias.
-- **Otros changes:** `filtrar-por-responsable` (Marta Ruiz) espera a que este se archive porque toca la misma spec.
+- **Otros changes:** `filtrar-por-responsable` (Marta Ruiz) toca la misma spec y avanza a la vez: quien se archive segundo refresca su delta y vuelve a aprobar.
 
 ## Fuera del alcance
 
