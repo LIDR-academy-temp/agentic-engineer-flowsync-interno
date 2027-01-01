@@ -20,6 +20,7 @@ Se hace **una vez**, sobre el código ya corregido y preferiblemente sin el cont
 2. Sin test: si es automatizable, es un hueco. Si es de pantalla, compruébalo con el navegador si lo tienes; si no, déjalo como **sin evidencia** con los pasos.
 3. Ejecuta ahora las comprobaciones de los `AGENTS.md` y `openspec validate --all --strict`.
 4. Compara lo implementado con `design.md`.
+5. Recorre `definition-of-done.md` punto por punto, con la misma regla: sin evidencia, es un hueco. Un punto que solo puede cumplir una persona queda como hueco hasta que ella lo confirme.
 
 ## Salida
 
@@ -37,6 +38,10 @@ Se hace **una vez**, sobre el código ya corregido y preferiblemente sin el cont
 ## Comandos
 | Comando | Salida |
 |---|---|
+
+## Definition of Done
+| Punto | Cumplido | Evidencia |
+|---|---|---|
 
 ## Desviaciones respecto al diseño
 ## Huecos

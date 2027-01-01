@@ -31,6 +31,7 @@ Todo lo de `openspec/changes/<change>/`, las specs base que toca en `openspec/sp
 6. **Casos que faltan:** quién no puede y qué ve, sin sesión, recurso que no existe, datos que ya existen, dos personas a la vez.
 7. **Lo que ya había:** tests y escenarios que el cambio contradice.
 8. **Tareas:** cada requisito tiene al menos una, y cada una dice cómo se comprueba.
+9. **Definition of Done**, si existe: es de este change, cada punto se puede comprobar y no contradice a las specs.
 
 ## Salida
 
