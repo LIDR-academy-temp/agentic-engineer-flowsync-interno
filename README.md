@@ -64,5 +64,5 @@ Las skills `openspec-*` ya están en [`.agents/skills/`](./.agents/skills/): no 
 | Pieza | Dónde está |
 |---|---|
 | Spec de tareas | [`openspec/specs/tasks/spec.md`](./openspec/specs/tasks/spec.md) |
-| Requisito de comentarios | [`docs/requisitos/comentarios-en-tareas.md`](./docs/requisitos/comentarios-en-tareas.md) |
+| Requisito de comentarios | [`openspec/changes/270101-comentarios-en-tareas/requirement.md`](./openspec/changes/270101-comentarios-en-tareas/requirement.md) |
 | Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |

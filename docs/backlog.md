@@ -20,7 +20,7 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 
 | Change candidato | Qué es | Documento de partida | Capabilities | Depende de | Abierto | Estado |
 |---|---|---|---|---|---|---|
-| `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](./requisitos/comentarios-en-tareas.md) | |
+| `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/270101-comentarios-en-tareas/requirement.md) | en curso · `270101-comentarios-en-tareas` |
 | `reasignar-responsable` | Cambiar quién lleva una tarea | [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | — | CA-6 y CA-11 (propuestos), PA-8 | |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | |
 
