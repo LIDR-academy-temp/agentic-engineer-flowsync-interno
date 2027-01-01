@@ -22,10 +22,10 @@ if (existe(`${carpeta}/approval.md`)) parar('ya hay approval.md; bórralo si el 
 const persona = git('config', 'user.name')
 if (!persona) parar('git config user.name está vacío')
 
-git('add', '--', carpeta)
-if (git('diff', '--cached', '--name-only', '--', carpeta)) {
-  git('commit', '-m', `docs(${change.slice(7)}): contrato`, '--', carpeta)
-}
+// Con el contrato van lo que cambió al arrancarlo: la fila del backlog y el requisito que se movió.
+git('add', '--', carpeta, 'docs/backlog.md')
+const propios = git('diff', '--cached', '--name-only', '--no-renames', '--', carpeta, 'docs/backlog.md', 'docs/requisitos')
+if (propios) git('commit', '-m', `docs(${change.slice(7)}): contrato`, '--', ...propios.split('\n'))
 const sha = git('log', '-1', '--format=%h', '--', carpeta)
 
 writeFileSync(
