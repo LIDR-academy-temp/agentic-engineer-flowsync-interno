@@ -1,6 +1,6 @@
 # Verificación: 270101-permisos-sobre-tareas
 
-- **Resultado:** VERIFICADO, con un hallazgo bajo pendiente de que una persona lo acepte
+- **Resultado:** VERIFICADO
 - **Fecha:** 2027-01-01, sobre `cb8a20c`
 
 La primera pasada encontró un hueco: faltaba el test de una cláusula de «Guardar un título». Se añadió después.
@@ -43,7 +43,7 @@ Las rutas de test son relativas a `backend/tests/functional/tasks/`. «Navegador
 
 ## Desviaciones respecto al diseño
 
-- **Cuerpo ilegible o demasiado grande.** El `bodyparser` responde 400 o 413 antes de comprobar sesión, existencia y responsable, contra el orden 401, 404, 403, 422 de la spec. Es el hallazgo 1 de [`adversarial-review.md`](./adversarial-review.md), de donde sale esta evidencia: no se ha reproducido aquí. No cambia datos y es anterior a este change. Lo aceptó Claude, no una persona: **falta que alguien lo acepte**.
+- **Cuerpo ilegible o demasiado grande.** El `bodyparser` responde 400 o 413 antes de comprobar sesión, existencia y responsable, contra el orden 401, 404, 403, 422 de la spec. Es el hallazgo 1 de [`adversarial-review.md`](./adversarial-review.md), de donde sale esta evidencia: no se ha reproducido aquí. No cambia datos y es anterior a este change. Aceptado por Antonio Pérez el 2027-01-02.
 - La regla, la excepción, el orden en los tres controladores, OpenAPI, la pantalla y la documentación coinciden con `design.md`.
 - El rango desde la aprobación (`71c56e0`) incluye además cambios del harness (hooks), que no son de este change y no se han verificado.
 
