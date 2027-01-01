@@ -156,8 +156,8 @@ export function TasksPage() {
 
     return submit(async () => {
       const created = await api.createTask({ title }, token)
-      // La API devuelve la lista con las más recientes primero, así que la
-      // recién creada entra por arriba. Sin recargar ni volver a pedirla.
+      // Entra sin recargar ni volver a pedir la lista; su sitio lo decide el
+      // orden de `visibleTasks`.
       setTasks((current) => [created, ...(current ?? [])])
       setTitle('')
 
@@ -248,7 +248,17 @@ export function TasksPage() {
 
   // Lo que se pinta no es lo que trajo la API sino lo que sigue cumpliendo el
   // filtro: de aquí sale que marcar algo como hecho lo saque de la vista.
-  const visibleTasks = tasks?.filter((task) => matchesFilter(task.status))
+  // El mismo orden que da la API, para que crear una tarea o cambiarle el
+  // estado la deje donde quedaría al recargar.
+  const visibleTasks = tasks
+    ?.filter((task) => matchesFilter(task.status))
+    .sort(
+      (a, b) =>
+        Number(b.status === 'in_progress') -
+          Number(a.status === 'in_progress') ||
+        b.createdAt.localeCompare(a.createdAt) ||
+        b.id - a.id,
+    )
 
   // El estado pedido, si de verdad es uno de los tres. Se busca en vez de
   // afirmarlo con un `as`: lo que viene de la URL no merece ese voto de
