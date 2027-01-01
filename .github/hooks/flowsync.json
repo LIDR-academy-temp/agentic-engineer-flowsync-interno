@@ -6,6 +6,11 @@
         "type": "command",
         "bash": "node scripts/hooks/contrato.mjs",
         "timeoutSec": 30
+      },
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/comandos.mjs",
+        "timeoutSec": 30
       }
     ]
   }
