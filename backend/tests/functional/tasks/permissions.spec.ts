@@ -89,6 +89,21 @@ test.group('Tasks | permisos', (group) => {
     assert.isNull(await Task.find(task.id))
   })
 
+  test('el responsable quita la fecha de una tarea vencida, que deja de estarlo', async ({
+    client,
+    assert,
+  }) => {
+    const { duena, task } = await escenario(client, '2026-08-01')
+
+    const response = await fechar(client, task.id, duena.token, { today: HOY, dueDate: null })
+
+    response.assertStatus(200)
+    assert.isNull(response.body().data.dueDate)
+    assert.isFalse(response.body().data.isOverdue)
+    await task.refresh()
+    assert.isNull(task.dueDate)
+  })
+
   test('otra cuenta no borra la tarea, y sus comentarios siguen', async ({ client, assert }) => {
     const { otra, task } = await escenario(client)
 
