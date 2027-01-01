@@ -50,7 +50,7 @@ cd frontend && npm run lint && npm run build
 
 ## Sesión 4: control del flujo
 
-Esta rama es el punto de partida del directo. Trae el contrato de los permisos sobre tareas aprobado a mano y las tres revisiones, que llegan hechas.
+Esta rama es el resultado del directo: revisiones hechas por un subagente sin contexto, hooks que no dependen de que el agente haga caso, y los permisos sobre tareas construidos con ellos.
 
 Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo:
 
@@ -61,6 +61,7 @@ openspec validate --all --strict
 
 | Pieza | Dónde está |
 |---|---|
-| Contrato por implementar | [`openspec/changes/270101-permisos-sobre-tareas/`](./openspec/changes/270101-permisos-sobre-tareas/) |
-| Revisiones | [`.agents/skills/`](./.agents/skills/): `spec-review`, `adversarial-review` y `verify-evidence` |
+| Hooks | [`docs/harness/hooks.md`](./docs/harness/hooks.md) |
+| Subagente revisor | [`.claude/agents/`](./.claude/agents/) y [`.codex/agents/`](./.codex/agents/) |
 | Cómo se trabaja | [`docs/flujo-sdd.md`](./docs/flujo-sdd.md) |
+| El change, con sus revisiones | [`openspec/changes/archive/`](./openspec/changes/archive/) |
