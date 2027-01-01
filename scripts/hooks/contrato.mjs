@@ -2,7 +2,8 @@
  * Antes de editar. Dos garantías:
  *  - con un change sin contrato aprobado, no se toca el código;
  *  - con el contrato aprobado, no se cambia.
- * Aprobado = review.md en LISTO PARA APROBAR, en un commit y sin cambios.
+ * Aprobado = review.md en LISTO PARA APROBAR y approval.md, los dos en un commit
+ * y sin cambios. Para reabrir un contrato, la persona borra approval.md.
  * No ve lo que se escriba con la terminal (sed, scripts): para eso está git.
  */
 import { execFileSync } from 'node:child_process'
@@ -22,32 +23,40 @@ const changes = existsSync(carpeta)
       .map((d) => d.name)
   : []
 
+const git = (...args) => execFileSync('git', args, { cwd: base, encoding: 'utf8' }).trim()
+const enCommit = (ruta) =>
+  existsSync(join(base, ruta)) &&
+  git('log', '-1', '--format=%h', '--', ruta) !== '' &&
+  git('status', '--porcelain', '--', ruta) === ''
+
 function aprobado(change) {
   const review = `openspec/changes/${change}/review.md`
-  if (!existsSync(join(base, review))) return false
-  if (!/Veredicto:\*\* LISTO PARA APROBAR/.test(readFileSync(join(base, review), 'utf8'))) return false
-  const git = (...args) => execFileSync('git', args, { cwd: base, encoding: 'utf8' }).trim()
+  if (!enCommit(review) || !enCommit(`openspec/changes/${change}/approval.md`)) return false
 
-  return git('log', '-1', '--format=%h', '--', review) !== '' && git('status', '--porcelain', '--', review) === ''
+  return /Veredicto:\*\* LISTO PARA APROBAR/.test(readFileSync(join(base, review), 'utf8'))
 }
+
+// En la rama de un change solo cuenta el suyo: el de otra persona no te bloquea.
+const propio = git('branch', '--show-current').replace(/^feature\//, '')
+const vigilados = changes.includes(propio) ? [propio] : changes
 
 const esCodigo = (ruta) => /^(backend|frontend\/src)\//.test(ruta) && !ruta.endsWith('.md')
 const esContrato = (ruta) =>
-  ruta.match(/^openspec\/changes\/([^/]+)\/(requirement\.md|proposal\.md|design\.md|specs\/)/)?.[1]
+  ruta.match(/^openspec\/changes\/([^/]+)\/(requirement\.md|proposal\.md|design\.md|definition-of-done\.md|specs\/)/)?.[1]
 
 for (const ruta of rutas) {
   const change = esContrato(ruta)
   if (change && change !== 'archive' && aprobado(change)) {
     bloquear(
-      `El contrato de ${change} está aprobado y no se cambia por el camino. Para y explica a la persona qué habría que cambiar: si lo decide, se revisa y se aprueba de nuevo.`
+      `El contrato de ${change} está aprobado y no se cambia por el camino. Para y explica a la persona qué habría que cambiar: si lo decide, borra approval.md, se revisa y se aprueba de nuevo.`
     )
   }
 
   if (esCodigo(ruta)) {
-    const pendiente = changes.find((nombre) => !aprobado(nombre))
+    const pendiente = vigilados.find((nombre) => !aprobado(nombre))
     if (pendiente) {
       bloquear(
-        `El change ${pendiente} no tiene el contrato aprobado (review.md en LISTO PARA APROBAR y en un commit). No se toca código hasta entonces.`
+        `El change ${pendiente} no tiene el contrato aprobado (review.md en LISTO PARA APROBAR y approval.md, en un commit). No se toca código hasta entonces.`
       )
     }
   }

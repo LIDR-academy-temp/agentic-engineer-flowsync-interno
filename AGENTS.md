@@ -6,7 +6,8 @@ Gestor de tareas en equipo. `backend/` es la API (AdonisJS 7, SQLite) y `fronten
 
 Todo lo que añade o cambia comportamiento es un change de OpenSpec en `openspec/changes/<AAMMDD>-<nombre>/`. El flujo y sus dos revisiones están en `docs/flujo-sdd.md`.
 
-- **No implementes sin el contrato aprobado**: `review.md` en «LISTO PARA APROBAR» y en un commit de la persona. Si no está, para y dilo.
+- **No implementes sin el contrato aprobado**: `review.md` en «LISTO PARA APROBAR» y `approval.md`, que escribe `node scripts/sdd/approve.mjs <change>` cuando la persona dice que sí. Si no está, para y dilo.
+- Antes de implementar, de archivar y de pedir revisión: `node scripts/sdd/check.mjs`.
 - **No cambies el contrato por el camino.** Si hace falta tocar `proposal.md`, `design.md` o `specs/`, para y avisa.
 - Las revisiones las hace el subagente `revisor`, no quien escribió. La aprobación la hace la persona: no la des tú por hecha.
 

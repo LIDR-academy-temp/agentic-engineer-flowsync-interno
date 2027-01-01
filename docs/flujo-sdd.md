@@ -14,7 +14,7 @@ La mayor parte del código la escriben agentes. Lo que mantiene ese trabajo orde
 | 2 | Anclar en el código | skill `openspec-explore` | nada |
 | 3 | Proponer | skill `openspec-propose` | `proposal.md`, `specs/`, `design.md`, `tasks.md` |
 | 4 | Revisar el contrato | skill `spec-review`, en el subagente `revisor` | `review.md` |
-| 5 | **Aprobar** ★ | la persona | el commit del contrato y de `review.md` |
+| 5 | **Aprobar** ★ | la persona, con `approve.mjs` | el commit del contrato y `approval.md` |
 | 6 | Implementar | skill `openspec-apply-change` | código y casillas de `tasks.md` |
 | 7 | Intentar romperlo | skill `adversarial-review`, en el subagente | `adversarial-review.md` |
 | 8 | Verificar | skill `verify-evidence` | `verification.md` |
@@ -50,7 +50,15 @@ Las hace el subagente `revisor`, que no ha visto la conversación: quien escribe
 
 ## Aprobar (paso 5)
 
-La decisión sigue siendo de la persona. Con `review.md` en **LISTO PARA APROBAR**, lee el contrato y haz un commit con él y con `review.md`, sin código: `docs(<nombre>): contrato`.
+La decisión sigue siendo de la persona. Con `review.md` en **LISTO PARA APROBAR**, lee el contrato y, si estás de acuerdo:
+
+```bash
+node scripts/sdd/approve.mjs <change>
+```
+
+Hace el commit del contrato y escribe `approval.md`: quién aprobó y sobre qué commit. Si el contrato cambia después, `sdd-check` lo dice. Para reabrirlo se borra `approval.md`, se corrige, se revisa y se aprueba otra vez.
+
+`node scripts/sdd/check.mjs` comprueba el conjunto antes de implementar, de archivar y de pedir revisión: forma, quién lo lleva, aprobación y specs que otro haya cambiado.
 
 ## Verificar (paso 8)
 

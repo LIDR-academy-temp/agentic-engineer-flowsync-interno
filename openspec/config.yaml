@@ -33,7 +33,7 @@ operations:
   apply:
     guidance:
       - "Al terminar, usa jira-sync."
-      - "No empieces si review.md no está en «LISTO PARA APROBAR» y en un commit de la persona."
+      - "No empieces si falta approval.md o si node scripts/sdd/check.mjs da errores."
       - "Al terminar las tareas, lanza adversarial-review en el subagente revisor."
       - "Si hay que cambiar el contrato, para y avisa."
   archive:
