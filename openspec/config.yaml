@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: flowsync-sdd
 skillsScope: project
 
 # Corto a propósito: las reglas del repo viven en los AGENTS.md y el contexto en docs/.
@@ -23,6 +23,8 @@ rules:
     - "Es el contrato técnico: tablas y columnas, rutas con su autorización y forma de las respuestas."
     - "Nombra los archivos reales que se reutilizan, comprobados en el código, y cómo se prueba."
     - "Orientativo: no más de 150 líneas."
+  definition-of-done:
+    - "Específico de este change: nada de «funciona correctamente» ni «por definir». Orientativo: no más de 25 puntos."
   tasks:
     - "Cada tarea termina con el comando o la comprobación que demuestra que está hecha."
     - "La última sección pasa las comprobaciones de AGENTS.md de cada carpeta tocada."
