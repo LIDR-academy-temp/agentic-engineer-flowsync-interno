@@ -67,3 +67,13 @@ node scripts/sdd/check.mjs
 | Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
 
 Para Jira y Confluence necesitas tu propio proyecto: copia `docs/harness/atlassian.example.json` como `atlassian.local.json` y rellénalo. Sin él, el flujo funciona igual.
+
+### Cómo queda al terminar el directo
+
+| Pieza | Qué hace |
+|---|---|
+| Skill `mapa-dependencias` | dibuja por oleadas lo que queda; las calcula `scripts/sdd/mapa.mjs`. El dibujo, como artefacto, solo en Claude |
+| Hooks de `scripts/hooks/` | sin `approval.md` no se toca código; al terminar el turno se exige sincronizar Jira y Confluence |
+| Specs | reasignar, filtrar por responsable y el orden «en curso, primero» |
+
+La primera vez que sincronices, el flujo crea en tu proyecto una tarjeta por fila del backlog y publica los changes archivados.
