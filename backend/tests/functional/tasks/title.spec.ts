@@ -49,17 +49,6 @@ test.group('Tasks | editar título', (group) => {
     assert.equal(task.assigneeId, user.id)
   })
 
-  test('se puede editar la tarea de otra persona', async ({ client, assert }) => {
-    const { task } = await tarea(client)
-    const otra = await cuenta(client, 'grace@example.com')
-
-    const response = await editar(client, task.id, otra.token, 'Otro título')
-
-    response.assertStatus(200)
-    await task.refresh()
-    assert.equal(task.title, 'Otro título')
-  })
-
   test('un título vacío o de solo espacios se rechaza y se conserva el anterior', async ({
     client,
     assert,

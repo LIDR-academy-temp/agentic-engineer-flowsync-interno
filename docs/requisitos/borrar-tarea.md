@@ -3,6 +3,8 @@
 - **Origen:** [E2-10](../backlog/E2-gestion-tareas/us-borrar-tarea.md) (RF-12) · fila E2-10 de [`docs/backlog.md`](../backlog.md)
 - **Cerrado con:** Antonio · 2026-12-31
 
+> **Nota del 1 ene 2027:** [RF-25](../prd/flowsync-mvp.md) sustituye las decisiones 1 y 14 y el criterio 2: una tarea solo la borra su responsable. El texto cerrado no se reescribe.
+
 ## Problema
 
 Quien forma parte del equipo necesita quitar una tarea que ya no tiene sentido, para que la lista no se llene de trabajo que nadie va a hacer. Es la única acción irreversible del producto y los roles son planos, así que no puede completarse por accidente.

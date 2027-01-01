@@ -183,13 +183,12 @@ export default class TasksController {
   /**
    * Borrar es la única acción irreversible del producto: la fila desaparece, sin
    * papelera ni marca de «borrada». La confirmación es cosa de la pantalla; aquí
-   * solo se exige sesión, porque los roles son planos y cualquiera borra
-   * cualquier tarea, propia o ajena, en cualquier estado.
+   * se exige sesión y ser el responsable, en cualquier estado de la tarea.
    */
   @ApiOperation({
     summary: 'Borrar una tarea',
     description:
-      'Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.',
+      'Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Solo la borra su responsable, esté en el estado que esté.',
   })
   @ApiResponse({
     status: 204,
@@ -201,13 +200,19 @@ export default class TasksController {
     type: () => ErrorResponse,
   })
   @ApiResponse({
+    status: 403,
+    description: 'Quien lo pide no es el responsable de la tarea. No se borra nada.',
+    type: () => ErrorResponse,
+  })
+  @ApiResponse({
     status: 404,
     description:
       'No existe ninguna tarea con ese identificador, por ejemplo porque ya se había borrado.',
     type: () => ErrorResponse,
   })
-  async destroy({ params, response }: HttpContext) {
+  async destroy({ params, response, auth }: HttpContext) {
     const task = await Task.findOrFail(params.id)
+    task.assertAssignedTo(auth.getUserOrFail().id)
     await task.delete()
 
     return response.noContent()

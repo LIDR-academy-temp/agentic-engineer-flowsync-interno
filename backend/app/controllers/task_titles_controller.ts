@@ -15,12 +15,12 @@ export default class TaskTitlesController {
   /**
    * El título tiene endpoint propio, como el estado y la fecha: así cada
    * cambio toca un solo dato y no se cuela el responsable por un update
-   * genérico. Cualquier persona con sesión puede editar cualquier tarea.
+   * genérico. Solo el responsable de la tarea puede editarlo.
    */
   @ApiOperation({
     summary: 'Cambiar el título de una tarea',
     description:
-      'Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.',
+      'Solo el responsable de la tarea cambia su título. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.',
   })
   @ApiBody({ type: () => UpdateTaskTitleBody })
   @ApiResponse({
@@ -34,6 +34,12 @@ export default class TaskTitlesController {
     type: () => ErrorResponse,
   })
   @ApiResponse({
+    status: 403,
+    description:
+      'Quien lo pide no es el responsable de la tarea. Se comprueba antes que el cuerpo. Nada cambia.',
+    type: () => ErrorResponse,
+  })
+  @ApiResponse({
     status: 404,
     description: 'No existe ninguna tarea con ese identificador. Se comprueba antes que el cuerpo.',
     type: () => ErrorResponse,
@@ -44,8 +50,9 @@ export default class TaskTitlesController {
       'El título falta, está vacío, es solo espacios o pasa de 200 caracteres. La tarea conserva el que tenía.',
     type: () => ValidationErrorResponse,
   })
-  async update({ params, request, serialize }: HttpContext) {
+  async update({ params, request, auth, serialize }: HttpContext) {
     const task = await Task.findOrFail(params.id)
+    task.assertAssignedTo(auth.getUserOrFail().id)
     const { title } = await request.validateUsing(updateTaskTitleValidator)
 
     task.title = title

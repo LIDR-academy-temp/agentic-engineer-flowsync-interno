@@ -114,12 +114,13 @@ DADO que he puesto o quitado la fecha de una tarea
 CUANDO cierro la tarea
 ENTONCES el cambio ya está guardado, sin ningún paso extra de guardado.
 
-**CA-17 — Cualquiera puede poner o quitar la fecha de cualquier tarea** · **[PROPUESTO]**
+**CA-17 — Solo el responsable puede poner o quitar la fecha**
 DADO una tarea cuyo responsable es otra persona
-CUANDO la abro y le cambio la fecha
-ENTONCES el cambio se aplica sin advertencia ni permiso especial, igual que el resto de ediciones.
+CUANDO intento ponerle, cambiarle o quitarle la fecha
+ENTONCES se rechaza
+Y la tarea conserva la fecha que tuviera.
 
-*Motivo de la propuesta: se deduce de los roles planos, pero el PRD nunca lo dice de la fecha en concreto, y es justo el campo donde alguien esperaría una excepción.*
+*Motivo: cambiar la fecha es modificar la tarea, y desde RF-25 eso queda para su responsable, igual que el título y el borrado.*
 
 **CA-18 — Reasignar no toca la fecha** · **[PROPUESTO]**
 DADO una tarea con fecha de vencimiento
@@ -149,7 +150,7 @@ ENTONCES aparece como vencida, sin que nadie haya modificado nada.
 Dependen de decisiones abiertas en el PRD; se dejan anotados para que nadie dé por completa la lista.
 
 - **Volver de «Hecho» a un estado anterior con la fecha pasada.** Por CA-8 la tarea dejó de estar vencida; si se permite el camino de vuelta, debería volver a estarlo. Pendiente de **PA-7**.
-- **Dos personas cambiando la fecha de la misma tarea a la vez.** Qué ve quien pierde el cambio está pendiente de **PA-8**.
+- **Dos sesiones del responsable cambiando la fecha de la misma tarea a la vez.** Qué ve quien pierde el cambio está pendiente de **PA-8**.
 
 ---
 
@@ -198,7 +199,7 @@ Las tallas S/M/L miden dentro de ese techo, no en horas. Talla y riesgo van por 
 - [ ] La entrada se valida con el mecanismo de validación del proyecto; una fecha no válida se rechaza señalando el campo, con el mismo formato de error que ya usa el resto de la API.
 - [ ] Una fecha ya pasada se acepta sin bloquearla.
 - [ ] Retirar la fecha es una operación admitida, no un caso de error.
-- [ ] Exige sesión iniciada, igual que el resto del espacio, y no comprueba propiedad de la tarea.
+- [ ] Exige sesión iniciada, igual que el resto del espacio. Fijar o retirar la fecha exige además ser el responsable; consultarla está abierto a cualquier cuenta.
 - [ ] Pruebas de integración de: fijar, cambiar, retirar y entrada no válida.
 - [ ] Los tipos generados para el cliente se regeneran y se commitean si cambian.
 - [ ] Lint, formato y typecheck del backend en verde.

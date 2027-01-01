@@ -1,5 +1,6 @@
 import User from '#models/user'
 import TaskComment from '#models/task_comment'
+import NotTaskAssigneeException from '#exceptions/not_task_assignee_exception'
 import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import { TaskSchema } from '#database/schema'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
@@ -31,6 +32,17 @@ export default class Task extends TaskSchema {
 
   @hasMany(() => TaskComment)
   declare comments: HasMany<typeof TaskComment>
+
+  /**
+   * Lanza un 403 si `userId` no es el responsable. Borrar la tarea y cambiar su
+   * título o su fecha son cosa solo suya: no hay roles ni excepciones. El estado
+   * y los comentarios siguen abiertos a cualquiera y no pasan por aquí.
+   *
+   * Esta es la única definición de la regla en el servidor.
+   */
+  assertAssignedTo(userId: number): void {
+    if (this.assigneeId !== userId) throw new NotTaskAssigneeException()
+  }
 
   /**
    * Si la tarea está vencida para quien mira desde `referenceDay`, un día del

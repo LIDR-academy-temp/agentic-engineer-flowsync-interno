@@ -36,8 +36,10 @@ C4Container
 
 - **Rutas** ([`backend/start/routes.ts`](../backend/start/routes.ts)), todas bajo `/api/v1`.
   Referencian a los controladores por el mapa generado en `.adonisjs/server/controllers.ts`,
-  no con imports perezosos. `silent_auth_middleware` corre en todas; la protección real es
-  `middleware.auth()` sobre los grupos `account` y `tasks`.
+  no con imports perezosos. `silent_auth_middleware` corre en todas; la protección de acceso es
+  `middleware.auth()` sobre los grupos `account` y `tasks`. Además, borrar una tarea y cambiar su
+  título o su fecha exigen ser su responsable: lo comprueba el controlador, con
+  `Task.assertAssignedTo`, y responde `403`.
 
   | Método | Ruta | Controlador | Auth |
   |---|---|---|---|
@@ -63,7 +65,8 @@ C4Container
 - **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User`, `Task` y `TaskComment`.
   No declaran columnas: extienden las clases de `database/schema.ts`, que está autogenerado desde
   las migraciones. `Task` aporta la relación `belongsTo` con su responsable, la `hasMany` con sus
-  comentarios y la única definición de «vencida» del sistema (`isOverdueOn`); `TaskComment`, la
+  comentarios, la única definición de «vencida» del sistema (`isOverdueOn`) y la de quién puede
+  borrarla o cambiar su título y su fecha (`assertAssignedTo`); `TaskComment`, la
   `belongsTo` con su autor; `User` aporta el mixin de auth, el proveedor de access tokens y el
   getter `initials`.
 

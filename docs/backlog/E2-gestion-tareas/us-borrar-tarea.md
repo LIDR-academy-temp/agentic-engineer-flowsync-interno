@@ -10,7 +10,7 @@
 
 > **Nota de estado.** Los criterios marcados **[PROPUESTO]** siguen pendientes de validación: no derivan del PRD, sino que cubren huecos detectados al redactarlos. El resto sale directamente de los requisitos.
 
-> **Por qué esta historia se escribe con más cuidado del que su tamaño sugiere.** Es la única acción irreversible del producto. No hay papelera, no hay histórico y los roles son planos: cualquiera puede borrar el trabajo de cualquiera y nadie puede deshacerlo. Los criterios de abajo son casi todos guardarraíles, y esa proporción es deliberada.
+> **Por qué esta historia se escribe con más cuidado del que su tamaño sugiere.** Es la única acción irreversible del producto. No hay papelera ni histórico: solo el responsable de una tarea puede borrarla, y nadie puede deshacerlo. Los criterios de abajo son casi todos guardarraíles, y esa proporción es deliberada.
 
 ---
 
@@ -28,10 +28,11 @@ DADO que he borrado una tarea
 CUANDO otra persona mira la lista
 ENTONCES esa tarea tampoco está para ella.
 
-**CA-3 — Se puede borrar una tarea ajena**
-DADO que la tarea la creó y la lleva otra persona
-CUANDO la borro y confirmo
-ENTONCES se borra, sin permiso especial.
+**CA-3 — No se puede borrar una tarea ajena**
+DADO que la tarea la lleva otra persona
+CUANDO intento borrarla
+ENTONCES se rechaza
+Y la tarea sigue.
 
 ### El guardarraíl de lo irreversible
 
@@ -76,12 +77,12 @@ CUANDO intento borrar una tarea
 ENTONCES no se borra nada.
 
 **CA-11 — Borrar dos veces no es un error nuevo** · **[PROPUESTO]**
-DADO que otra persona ha borrado ya una tarea que yo tenía a la vista
+DADO que ya he borrado, desde otra sesión de mi cuenta, una tarea que aún tengo a la vista
 CUANDO intento borrarla
 ENTONCES se me dice que ya no existe
 Y no se me presenta como un fallo del sistema.
 
-*Motivo de la propuesta: con la lista actualizándose sola y roles planos, dos personas borrando lo mismo a la vez es un caso corriente, y ningún requisito dice qué debe ocurrir.*
+*Motivo de la propuesta: una misma cuenta puede tener la tarea abierta en dos sesiones, y ningún requisito dice qué debe ocurrir al borrarla por segunda vez.*
 
 ---
 
@@ -90,8 +91,6 @@ Y no se me presenta como un fallo del sistema.
 Dependen de decisiones abiertas en el PRD; se dejan anotados para que nadie dé por completa la lista.
 
 - **Qué ve alguien cuya tarea abierta borra otra persona.** Es el caso literal que nombra **PA-8**, y esta historia es una de las dos que lo provocan.
-- **Si borrar debería estar limitado de alguna forma.** Los roles planos son un supuesto declarado del PRD, no un descuido, así que hoy la respuesta es que no. Se anota porque es la primera cosa que cambiará si el producto crece más allá del caso de estudio.
-
 ---
 
 ## Tickets

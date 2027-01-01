@@ -55,6 +55,14 @@ const FIELD_LABELS: Record<string, string> = {
 const label = (field?: string) => FIELD_LABELS[field ?? ''] ?? 'el campo'
 
 /**
+ * Lo que se le dice a quien no es el responsable de una tarea. La misma frase
+ * sirve para explicar en la tarea abierta por qué faltan controles y para el 403
+ * de la API, si alguien llega a pedir el cambio.
+ */
+export const NOT_ASSIGNEE_MESSAGE =
+  'Solo su responsable puede cambiar el título o la fecha, o borrarla'
+
+/**
  * Traduce un error de VineJS a una frase que el usuario pueda entender.
  * Cubre todas las reglas que usa `app/validators/user.ts` en el backend.
  */
@@ -119,6 +127,11 @@ function toApiError(status: number, body: unknown): ApiError {
   // `User.verifyCredentials` lanza E_INVALID_CREDENTIALS con un 400 sin `field`.
   if (status === 400) {
     return new ApiError('El email o la contraseña no son correctos.', status)
+  }
+
+  // Lo único prohibido a una cuenta con sesión es tocar la tarea de otra.
+  if (status === 403) {
+    return new ApiError(NOT_ASSIGNEE_MESSAGE, status)
   }
 
   // Lo único que puede no encontrarse son las tareas, y no es un fallo del

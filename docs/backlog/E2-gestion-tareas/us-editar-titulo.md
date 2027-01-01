@@ -6,7 +6,7 @@
 
 ## Historia
 
-> Como miembro del equipo, quiero corregir el título de cualquier tarea, para que la lista siga diciendo la verdad cuando el trabajo resulta ser otro del que parecía.
+> Como miembro del equipo, quiero corregir el título de las tareas que llevo, para que la lista siga diciendo la verdad cuando el trabajo resulta ser otro del que parecía.
 
 > **Nota de estado.** Los criterios marcados **[PROPUESTO]** siguen pendientes de validación: no derivan del PRD, sino que cubren huecos detectados al redactarlos. El resto sale directamente de los requisitos.
 
@@ -28,10 +28,11 @@ DADO que he cambiado el título de una tarea
 CUANDO otra persona mira la lista
 ENTONCES ve el título nuevo, no el anterior.
 
-**CA-3 — Se puede editar una tarea ajena**
-DADO que la tarea la creó otra persona y la lleva otra persona
-CUANDO cambio su título
-ENTONCES el cambio se aplica, sin permiso especial ni advertencia.
+**CA-3 — No se puede editar una tarea ajena**
+DADO que la tarea la lleva otra persona
+CUANDO intento cambiar su título
+ENTONCES se rechaza
+Y la tarea conserva el título que tenía.
 
 **CA-4 — Se edita sin ratón**
 DADO que quiero corregir un título
@@ -74,7 +75,7 @@ DADO que he escrito un título nuevo pero no he guardado
 CUANDO me echo atrás
 ENTONCES la tarea conserva el título original.
 
-*Motivo de la propuesta: ningún requisito dice si la edición se confirma o se guarda sola al escribir. Se propone que haya un punto explícito de guardado, porque con roles planos cualquiera edita tareas ajenas y un guardado automático convierte un clic accidental en un cambio para todo el equipo.*
+*Motivo de la propuesta: ningún requisito dice si la edición se confirma o se guarda sola al escribir. Se propone que haya un punto explícito de guardado, porque el título lo ve todo el equipo y un guardado automático convierte un clic accidental en un cambio para todos.*
 
 **CA-11 — Editar exige haber entrado**
 DADO que no he iniciado sesión
@@ -88,7 +89,7 @@ ENTONCES no se aplica ningún cambio.
 Dependen de decisiones abiertas en el PRD; se dejan anotados para que nadie dé por completa la lista.
 
 - **Qué cuenta exactamente como «con holgura» y como «desmedido».** El propio PRD reconoce que RF-6 no se puede verificar tal como está redactado, así que CA-6 y CA-7 no pueden suspender a nadie hasta que haya un umbral. Pendiente de **PA-9**.
-- **Qué ve alguien que tiene la tarea abierta y editando cuando otro le cambia el título a la vez.** Pendiente de **PA-8**.
+- **Qué ve alguien que tiene la tarea abierta y editando cuando otra sesión del responsable le cambia el título a la vez.** Pendiente de **PA-8**.
 - **Si queda rastro del título anterior.** El PRD excluye el histórico del alcance, de modo que un título corregido borra al anterior sin dejar huella. Es consecuencia aceptada, no hueco.
 
 ---

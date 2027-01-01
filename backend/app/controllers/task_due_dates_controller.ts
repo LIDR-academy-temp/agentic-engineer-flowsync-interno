@@ -21,13 +21,13 @@ export default class TaskDueDatesController {
    * motivo que el estado: por ahí se colarían el título y el responsable, que
    * este change no permite tocar.
    *
-   * Cualquiera con sesión puede cambiar la fecha de cualquier tarea, igual que
-   * el estado. No se comprueba quién es el responsable.
+   * A diferencia del estado, solo el responsable de la tarea puede cambiar su
+   * fecha.
    */
   @ApiOperation({
     summary: 'Fijar, cambiar o retirar la fecha de vencimiento',
     description:
-      'Las tres cosas son la misma operación: enviar una fecha la pone o la sustituye, y enviar `null` la retira, que es una operación admitida y no un error. Se acepta una fecha ya pasada sin advertir nada. El título, el responsable y el estado siguen igual. Cualquier cuenta con sesión puede hacerlo sobre cualquier tarea.',
+      'Las tres cosas son la misma operación: enviar una fecha la pone o la sustituye, y enviar `null` la retira, que es una operación admitida y no un error. Se acepta una fecha ya pasada sin advertir nada. El título, el responsable y el estado siguen igual. Solo puede hacerlo el responsable de la tarea.',
   })
   @ApiBody({ type: () => SetTaskDueDateBody })
   @ApiResponse({
@@ -42,6 +42,12 @@ export default class TaskDueDatesController {
     type: () => ErrorResponse,
   })
   @ApiResponse({
+    status: 403,
+    description:
+      'Quien lo pide no es el responsable de la tarea. Se comprueba antes que el cuerpo. Nada cambia.',
+    type: () => ErrorResponse,
+  })
+  @ApiResponse({
     status: 404,
     description: 'No existe ninguna tarea con ese identificador. Se comprueba antes que el cuerpo.',
     type: () => ErrorResponse,
@@ -52,8 +58,9 @@ export default class TaskDueDatesController {
       '`dueDate` es una fecha imposible o mal formada, o falta `today` o no vale. La tarea conserva intacta la fecha que tuviera.',
     type: () => ValidationErrorResponse,
   })
-  async update({ params, request, serialize }: HttpContext) {
+  async update({ params, request, auth, serialize }: HttpContext) {
     const task = await Task.findOrFail(params.id)
+    task.assertAssignedTo(auth.getUserOrFail().id)
     const { today, dueDate } = await request.validateUsing(setTaskDueDateValidator)
 
     // El `DateTime` del validador se queda aquí: hacia dentro, una fecha de

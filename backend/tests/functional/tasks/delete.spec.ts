@@ -60,16 +60,6 @@ test.group('Tasks | borrar', (group) => {
     }
   })
 
-  test('se puede borrar la tarea que lleva otra persona', async ({ client, assert }) => {
-    const { task } = await tarea(client)
-    const otra = await cuenta(client, 'grace@example.com')
-
-    const response = await borrar(client, task.id, otra.token)
-
-    response.assertStatus(204)
-    assert.isNull(await Task.find(task.id))
-  })
-
   test('se puede borrar una tarea hecha', async ({ client, assert }) => {
     const { token, task } = await tarea(client)
     task.status = 'done'

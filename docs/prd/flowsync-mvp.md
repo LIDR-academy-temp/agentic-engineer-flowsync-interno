@@ -90,7 +90,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 4. Cambiar el estado desde la propia lista, en un gesto.
 5. La lista se mantiene fresca sola mientras está abierta.
 6. Filtro por estado, única dimensión de filtrado.
-7. Editar, reasignar y borrar cualquier tarea (roles planos; en revisión, RF-25).
+7. Editar, reasignar y borrar tareas. Cambiar el título o la fecha, y borrar, son cosa solo de su responsable (RF-25).
 8. Las tareas hechas salen de la vista por defecto.
 9. Fecha de vencimiento **opcional**, fuera de la vista principal.
 
@@ -119,7 +119,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 No son deuda oculta: son límites conocidos y aceptados.
 
 1. **Espacio único.** Quien se registra queda dentro. Razonable para un caso de estudio, insostenible en producto real.
-2. **Roles planos.** Todos ven y editan todo, incluidas las tareas ajenas. *En revisión desde el 1 ene 2027 (RF-25).*
+2. **Sin roles.** Todos ven todo. Cambiar el título o la fecha de una tarea, y borrarla, son cosa solo de su responsable (RF-25).
 3. **El estado lo teclea una persona.** No se deriva de ninguna señal externa.
 4. **Un solo equipo.** Varios equipos, o gente en más de uno, queda fuera.
 
@@ -179,10 +179,10 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 **RF-10 — Reasignar responsable.** Debe poder cambiarse el responsable de cualquier tarea a cualquier persona registrada, incluida una tarea creada por otro.
 *Aceptación:* una persona puede asignarse una tarea ajena sin ningún permiso especial ni advertencia.
 
-**RF-11 — Editar una tarea.** Debe poder modificarse el título de cualquier tarea, propia o ajena.
+**RF-11 — Editar una tarea.** Debe poder modificarse el título de una tarea. Solo puede hacerlo su responsable (RF-25).
 *Aceptación:* el cambio queda reflejado para todos los miembros del espacio.
 
-**RF-12 — Borrar una tarea.** Debe poder borrarse cualquier tarea, propia o ajena.
+**RF-12 — Borrar una tarea.** Debe poder borrarse una tarea. Solo puede hacerlo su responsable (RF-25).
 *Aceptación:* la acción pide confirmación explícita, ya que no hay histórico ni papelera y la pérdida es irreversible; tras confirmar, la tarea desaparece para todos.
 
 **RF-13 — Fecha de vencimiento opcional.** Una tarea puede tener una fecha de vencimiento, y crearla **sin** fecha debe ser el camino por defecto.
@@ -205,8 +205,8 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 
 *Por qué cambia el alcance:* el contexto de una tarea se estaba perdiendo en el chat. Sustituye, solo en esto, a lo que excluye [el alcance del MVP](./alcance-mvp.md). Sigue sin ser un chat: no hay hilos, menciones ni avisos.
 
-**RF-25 — Permisos sobre tareas** *(añadido en la revisión del 1 ene 2027).* Debe poder limitarse quién modifica una tarea. Puede restringir lo que RF-10, RF-11 y RF-12 permiten a cualquiera.
-*Aceptación:* se define al cerrar el requisito de E2-12.
+**RF-25 — Permisos sobre tareas** *(añadido en la revisión del 1 ene 2027).* Solo el responsable de una tarea puede borrarla, cambiar su título o poner, cambiar o quitar su fecha de vencimiento. Ver, crear, comentar y cambiar el estado siguen abiertos a cualquiera. La regla para reasignar (RF-10) se decide en `reasignar-responsable`.
+*Aceptación:* a cualquier otra cuenta se le responde con un rechazo y nada cambia, y al abrir una tarea ajena no se le ofrecen esas tres acciones.
 
 *Por qué cambia el alcance:* alguien borró la tarea de otra persona, y el borrado no se puede deshacer. Siguen fuera los roles y la jerarquía.
 
@@ -326,7 +326,7 @@ Del PA-3 en adelante, los puntos proceden de una revisión adversarial del propi
 
 **PA-1 — «De un vistazo» frente a «fuera de la vista principal».** La fecha de vencimiento entró en el alcance porque se quería ver de un vistazo qué se ha pasado de plazo, pero una de las dos condiciones de su inclusión la saca de la lista (RF-15). Ambas cosas no se cumplen a la vez: en el MVP, el vencimiento **no** se ve de un vistazo. Se construye según lo acordado —la condición prevalece— y se deja anotado para decidir después de usarlo, no antes.
 
-**PA-2 — Papelera o deshacer.** RF-12 borra de forma irreversible y lo compensa con una confirmación. Con roles planos, cualquiera puede borrar el trabajo de cualquiera. Es aceptable para un caso de estudio; para uso real habría que revisarlo.
+**PA-2 — Papelera o deshacer.** RF-12 borra de forma irreversible y lo compensa con una confirmación. Desde RF-25 solo borra una tarea su responsable, lo que evita borrar por error el trabajo de otra persona, pero no recupera lo borrado. Es aceptable para un caso de estudio; para uso real habría que revisarlo.
 
 **PA-3 — Cómo se ordena y se agrupa la lista.** RF-17 promete que alguien pueda enumerar en qué trabaja cada miembro sin abrir nada. Sin embargo, ningún requisito fija el orden de la lista, no existe agrupación por persona y RF-20 descarta el filtro por responsable. Con las 200 tareas de RNF-5, la promesa no se sostiene: responder «quién está en qué» obliga a recorrer la lista entera filtrando nombres a ojo. Es la decisión que más condiciona si el producto responde su propia pregunta.
 *Para decidirlo hace falta:* fijar una regla de orden por defecto, decidir si la lista se agrupa por persona y revisar si el filtro por responsable debe volver — o si el tamaño real de uso lo hace innecesario. Conviene decidirlo con una lista poblada delante, no en abstracto.
@@ -343,13 +343,13 @@ Del PA-3 en adelante, los puntos proceden de una revisión adversarial del propi
 **PA-7 — Transiciones permitidas y vuelta atrás desde «Hecho».** RF-8 fija tres estados, pero ningún requisito declara qué transiciones son legales. Combinado con RF-21, marcar algo como hecho por error lo hace desaparecer de la vista, y el camino de vuelta pasa por el filtro por estado — **que se queda dentro del alcance**. Lo abierto no es si el filtro existe, sino si ese camino basta para deshacer un error que RF-9 hace muy fácil de cometer: dos clics, sin confirmación.
 *Para decidirlo hace falta:* declarar explícitamente si se puede volver de «Hecho», y si el filtro es recuperación suficiente o hace falta algo más inmediato.
 
-**PA-8 — Qué se ve cuando dos personas chocan.** Los roles planos (RF-10, RF-11, RF-12) y la lista viva (RF-18) garantizan colisiones: alguien borra o reasigna la tarea que otro tiene abierta y editando. RF-19 solo protege el foco y el texto a medio escribir; qué ve esa persona cuando su tarea se desvanece bajo sus dedos no está escrito en ninguna parte.
+**PA-8 — Qué se ve cuando dos personas chocan.** La lista viva (RF-18) no evita las colisiones: alguien reasigna (RF-10) o cambia de estado la tarea que otra persona tiene abierta, o su responsable la edita o la borra desde otra sesión. RF-19 solo protege el foco y el texto a medio escribir; qué ve esa persona cuando su tarea se desvanece bajo sus dedos no está escrito en ninguna parte.
 *Para decidirlo hace falta:* elegir el comportamiento visible (avisar, cerrar, quién gana). Es poco trabajo, pero hoy está indefinido.
 
 **PA-9 — Requisitos sin criterio que pueda suspender.** Varios requisitos no se pueden verificar tal y como están redactados: RF-6 («con holgura», «desmedido»), RF-15 («evidente sin cálculo mental»), RNF-3 («sin espera perceptible», sin umbral), RNF-9 («uso razonable en tablet»), y RF-9 junto con RNF-1, que fijan «2 interacciones» sin definir qué cuenta como interacción. P-1 fija 10 segundos sin decir si el sujeto conoce el producto o lo ve por primera vez, lo que da resultados opuestos. P-3 es el caso extremo: depende de que los títulos sean reconocibles (4.4), de modo que si falla siempre puede atribuirse a las convenciones del equipo — es infalsificable.
 *Para decidirlo hace falta:* sustituir cada adjetivo por un umbral o un protocolo de comprobación, y dar a P-3 un criterio que pueda fallar de verdad.
 
-**PA-10 — Registro abierto multiplicado por borrado irreversible.** El supuesto 1 mete dentro del espacio a cualquiera que se registre, y RF-12 permite borrar cualquier tarea sin vuelta atrás. Ninguna de las dos cosas es un descuido por separado, pero nadie las ha multiplicado: cualquier desconocido que llegue a la dirección puede entrar y vaciar el tablero del equipo. Para una demo local es irrelevante; en cuanto esto se despliegue en algún sitio accesible, deja de serlo.
+**PA-10 — Registro abierto multiplicado por borrado irreversible.** El supuesto 1 mete dentro del espacio a cualquiera que se registre, y RF-12 borra sin vuelta atrás. Desde RF-25 un desconocido ya no puede borrar las tareas del equipo, pero cualquiera que llegue a la dirección puede entrar, verlas todas, comentarlas y cambiar su estado. Para una demo local es irrelevante; en cuanto esto se despliegue en algún sitio accesible, deja de serlo.
 *Para decidirlo hace falta:* decidir si el MVP se publica en algún entorno alcanzable. Si no, se queda tal cual y basta con dejarlo escrito.
 
 **PA-11 — E1 no está tan terminada como afirma R-2.** R-2 da la épica por hecha y concentra el esfuerzo en E2 y E3, pero el criterio de RF-1 exige que quien se registra quede dentro de un espacio compartido, y ese espacio no existe todavía ni siquiera como concepto. Es poco trabajo, pero hoy se planifica como cero.

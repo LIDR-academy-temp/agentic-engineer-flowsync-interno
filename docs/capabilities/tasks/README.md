@@ -73,7 +73,9 @@ Sale de [`TaskCommentTransformer`](../../../backend/app/transformers/task_commen
 Las nueve operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
 parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
-códigos `200`/`201`/`204`/`401`/`404`/`422` de cada operación, cada uno con la forma de lo que devuelve.
+códigos `200`/`201`/`204`/`401`/`403`/`404`/`422` de cada operación, cada uno con la forma de lo que
+devuelve. El `403` solo lo tienen borrar una tarea y cambiar su título o su fecha, que son cosa de su
+responsable; las comprobaciones van por este orden: `401`, `404`, `403` y `422`.
 
 Las formas que se repiten viven en
 [`backend/app/openapi/schemas.ts`](../../../backend/app/openapi/schemas.ts) y se publican en
@@ -102,7 +104,9 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Los tres estados | `TASK_STATUSES` · `models/task.ts`, y `updateTaskStatusValidator` con `vine.enum` |
 | Cambiar de estado, sin permisos por responsable | `TaskStatusesController.update` |
 | Sesión obligatoria | `.use(middleware.auth())` sobre el grupo · `start/routes.ts` |
-| Borrar, sin permisos por responsable ni papelera | `TasksController.destroy`: la fila se elimina |
+| Borrar, sin papelera | `TasksController.destroy`: la fila se elimina |
+| Solo el responsable borra, cambia el título o cambia la fecha (`403`, antes de validar los datos) | `Task.assertAssignedTo()` · `models/task.ts` — **única definición en el servidor** —, que lanza [`NotTaskAssigneeException`](../../../backend/app/exceptions/not_task_assignee_exception.ts); la llaman `TasksController.destroy`, `TaskTitlesController` y `TaskDueDatesController` |
+| En una tarea ajena abierta no se ofrece editar el título, cambiar la fecha ni borrar, y se dice por qué | [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx) y [`components/task-title-editor.tsx`](../../../frontend/src/components/task-title-editor.tsx); el texto, `NOT_ASSIGNEE_MESSAGE` en `lib/api.ts` |
 | Borrar una tarea borra sus comentarios | `ON DELETE CASCADE` de `task_comments.task_id` · [`database/migrations/`](../../../backend/database/migrations/) |
 | Número de comentarios en la forma de lista | `TaskTransformer`; lo cargan `TasksController.index` y `store`, `TaskStatusesController` y `TaskTitlesController` |
 | Borrar siempre se confirma, y solo desde la tarea abierta | [`components/task-delete-action.tsx`](../../../frontend/src/components/task-delete-action.tsx) |
@@ -153,8 +157,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son cinco:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; y `comments.spec.ts`, los comentarios. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son seis:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; `comments.spec.ts`, los comentarios; y `permissions.spec.ts`, qué puede hacer con una tarea quien no es su responsable. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:

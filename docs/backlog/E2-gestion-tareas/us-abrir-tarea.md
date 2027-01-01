@@ -63,7 +63,8 @@ ENTONCES esa tarea no ha cambiado de estado, de responsable ni de fecha.
 **CA-8 — Se puede abrir cualquier tarea, sea de quien sea**
 DADO que la tarea la lleva otra persona
 CUANDO la abro
-ENTONCES la veo igual que si fuera mía, sin advertencia ni permiso especial.
+ENTONCES veo los mismos datos que si fuera mía
+Y no se me ofrece editar su título, cambiar o quitar su fecha ni borrarla, y se me dice por qué.
 
 **CA-9 — Abrir exige haber entrado**
 DADO que no he iniciado sesión
@@ -76,7 +77,7 @@ CUANDO se resuelve la petición
 ENTONCES se me dice que ya no existe
 Y no se me muestra una vista vacía como si estuviera ahí.
 
-*Motivo de la propuesta: con roles planos y borrado sin papelera, que alguien borre una tarea mientras otro la tiene a la vista no es un caso raro, es lo normal. Ningún requisito dice qué pasa entonces.*
+*Motivo de la propuesta: con borrado sin papelera, puede pasar que quien lleva una tarea la borre mientras otra persona la tiene a la vista. Ningún requisito dice qué pasa entonces.*
 
 ---
 

@@ -682,7 +682,7 @@
       },
       "delete": {
         "summary": "Borrar una tarea",
-        "description": "Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Cualquier cuenta con sesión borra cualquier tarea, sea o no la responsable y esté en el estado que esté.",
+        "description": "Elimina la tarea definitivamente, y con ella sus comentarios: no hay papelera ni forma de recuperarlos, y su identificador no se vuelve a usar. Solo la borra su responsable, esté en el estado que esté.",
         "tags": [
           "Tasks"
         ],
@@ -695,6 +695,16 @@
           },
           "401": {
             "description": "Falta el token o no es válido. No se borra nada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Quien lo pide no es el responsable de la tarea. No se borra nada.",
             "content": {
               "application/json": {
                 "schema": {
@@ -809,7 +819,7 @@
     "/api/v1/tasks/{id}/title": {
       "patch": {
         "summary": "Cambiar el título de una tarea",
-        "description": "Cualquier cuenta con sesión cambia el título de cualquier tarea. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.",
+        "description": "Solo el responsable de la tarea cambia su título. El estado, el responsable y la fecha no se tocan. Responde con la forma de lista, con su número de comentarios y sin fecha ni condición de vencida.",
         "tags": [
           "TaskTitles"
         ],
@@ -826,6 +836,16 @@
           },
           "401": {
             "description": "Falta el token o no es válido. Nada cambia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Quien lo pide no es el responsable de la tarea. Se comprueba antes que el cuerpo. Nada cambia.",
             "content": {
               "application/json": {
                 "schema": {
@@ -884,7 +904,7 @@
     "/api/v1/tasks/{id}/due-date": {
       "put": {
         "summary": "Fijar, cambiar o retirar la fecha de vencimiento",
-        "description": "Las tres cosas son la misma operación: enviar una fecha la pone o la sustituye, y enviar `null` la retira, que es una operación admitida y no un error. Se acepta una fecha ya pasada sin advertir nada. El título, el responsable y el estado siguen igual. Cualquier cuenta con sesión puede hacerlo sobre cualquier tarea.",
+        "description": "Las tres cosas son la misma operación: enviar una fecha la pone o la sustituye, y enviar `null` la retira, que es una operación admitida y no un error. Se acepta una fecha ya pasada sin advertir nada. El título, el responsable y el estado siguen igual. Solo puede hacerlo el responsable de la tarea.",
         "tags": [
           "TaskDueDates"
         ],
@@ -901,6 +921,16 @@
           },
           "401": {
             "description": "Falta el token o no es válido. Nada cambia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Quien lo pide no es el responsable de la tarea. Se comprueba antes que el cuerpo. Nada cambia.",
             "content": {
               "application/json": {
                 "schema": {

@@ -264,8 +264,8 @@ export class ValidationErrorResponse {
 }
 
 /**
- * El error sin campo asociado, que es como salen el 401 y el 404: mismo sobre
- * `errors`, pero cada entrada trae solo el mensaje.
+ * El error sin campo asociado, que es como salen el 401, el 403 y el 404: mismo
+ * sobre `errors`, pero cada entrada trae solo el mensaje.
  */
 export class ErrorItem {
   @ApiProperty({ type: 'string', example: 'Unauthorized access' })

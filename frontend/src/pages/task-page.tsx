@@ -39,7 +39,7 @@ const isNotFound = (error: unknown) =>
 
 export function TaskPage() {
   const { id } = useParams()
-  const { token } = useAuth()
+  const { token, user } = useAuth()
   const navigate = useNavigate()
 
   const [task, setTask] = useState<TaskDetail | null>(null)
@@ -177,6 +177,10 @@ export function TaskPage() {
     return saveDueDate(value)
   }
 
+  // Título, fecha y borrado son solo del responsable: en una tarea ajena no se
+  // ofrece lo que la API va a rechazar. Quien protege es la API.
+  const isMine = task !== null && task.assignee.id === user?.id
+
   return (
     <div className="bg-muted/40 min-h-svh">
       <header className="bg-background border-b">
@@ -224,7 +228,11 @@ export function TaskPage() {
         ) : (
           <Card>
             <CardHeader>
-              <TaskTitleEditor title={task.title} onSave={saveTitle} />
+              <TaskTitleEditor
+                title={task.title}
+                canEdit={isMine}
+                onSave={saveTitle}
+              />
               <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
                 <span
                   className="bg-muted flex size-6 items-center justify-center rounded-full text-xs font-medium"
@@ -236,6 +244,12 @@ export function TaskPage() {
                 <span aria-hidden="true">·</span>
                 <span>{TASK_STATUS_LABELS[task.status]}</span>
               </div>
+              {/* Sin estilo de error: no ha fallado nada. */}
+              {!isMine && (
+                <p className="text-muted-foreground text-sm">
+                  {api.NOT_ASSIGNEE_MESSAGE}
+                </p>
+              )}
             </CardHeader>
 
             <CardContent className="grid gap-4">
@@ -252,63 +266,77 @@ export function TaskPage() {
                 </Alert>
               )}
 
-              <div className="grid gap-2">
-                <Label htmlFor="dueDate">Fecha de vencimiento</Label>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Input
-                    id="dueDate"
-                    name="dueDate"
-                    type="date"
-                    className="w-auto"
-                    value={dueDateDraft}
-                    disabled={isSaving}
-                    aria-invalid={Boolean(dueDateError)}
-                    aria-describedby={
-                      dueDateError ? 'dueDate-error' : 'dueDate-hint'
-                    }
-                    onChange={(event) =>
-                      handleDueDateChange(event.target.value)
-                    }
-                  />
-                  {/* Solo cuando hay algo que quitar, y sin diálogo: quitar una
-                      fecha se deshace en un gesto y confirmarlo sería fricción
-                      gratuita. */}
-                  {task.dueDate !== null && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
+              {isMine ? (
+                <div className="grid gap-2">
+                  <Label htmlFor="dueDate">Fecha de vencimiento</Label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Input
+                      id="dueDate"
+                      name="dueDate"
+                      type="date"
+                      className="w-auto"
+                      value={dueDateDraft}
                       disabled={isSaving}
-                      onClick={() => saveDueDate(null)}
+                      aria-invalid={Boolean(dueDateError)}
+                      aria-describedby={
+                        dueDateError ? 'dueDate-error' : 'dueDate-hint'
+                      }
+                      onChange={(event) =>
+                        handleDueDateChange(event.target.value)
+                      }
+                    />
+                    {/* Solo cuando hay algo que quitar, y sin diálogo: quitar
+                        una fecha se deshace en un gesto y confirmarlo sería
+                        fricción gratuita. */}
+                    {task.dueDate !== null && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={isSaving}
+                        onClick={() => saveDueDate(null)}
+                      >
+                        Quitar fecha
+                      </Button>
+                    )}
+                  </div>
+
+                  <FieldError
+                    id="dueDate-error"
+                    message={dueDateError ?? undefined}
+                  />
+
+                  {!dueDateError && (
+                    <p
+                      id="dueDate-hint"
+                      className="text-muted-foreground text-sm"
                     >
-                      Quitar fecha
-                    </Button>
+                      {task.dueDate === null
+                        ? // Sin aviso ni reproche: no tener fecha es lo normal.
+                          'Esta tarea no tiene fecha de vencimiento.'
+                        : `Vence el ${formatDay(task.dueDate)}. Se guarda sola, sin confirmar nada.`}
+                    </p>
                   )}
                 </div>
-
-                <FieldError
-                  id="dueDate-error"
-                  message={dueDateError ?? undefined}
-                />
-
-                {!dueDateError && (
-                  <p
-                    id="dueDate-hint"
-                    className="text-muted-foreground text-sm"
-                  >
+              ) : (
+                // Texto y no un campo desactivado: aquí no hay nada que rellenar.
+                <div className="grid gap-2">
+                  <p className="text-sm font-medium">Fecha de vencimiento</p>
+                  <p className="text-muted-foreground text-sm">
                     {task.dueDate === null
-                      ? // Sin aviso ni reproche: no tener fecha es lo normal.
-                        'Esta tarea no tiene fecha de vencimiento.'
-                      : `Vence el ${formatDay(task.dueDate)}. Se guarda sola, sin confirmar nada.`}
+                      ? 'Esta tarea no tiene fecha de vencimiento.'
+                      : `Vence el ${formatDay(task.dueDate)}.`}
                   </p>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* `key`: al cambiar de tarea se empieza de cero, sin arrastrar
                   ni los comentarios ni el texto sin enviar. */}
               <TaskComments key={task.id} taskId={task.id} onGone={markGone} />
 
-              <TaskDeleteAction title={task.title} onDelete={deleteTask} />
+              {isMine && (
+                <TaskDeleteAction title={task.title} onDelete={deleteTask} />
+              )}
             </CardContent>
           </Card>
         )}

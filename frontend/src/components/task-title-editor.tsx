@@ -9,17 +9,23 @@ import { Label } from '@/components/ui/label'
 
 type TaskTitleEditorProps = {
   title: string
+  /** Sin él, el título solo se lee: es el caso de una tarea ajena. */
+  canEdit: boolean
   /** Guarda el título. Si falla, lanza y el editor sigue abierto. */
   onSave: (title: string) => Promise<void>
 }
 
 /**
- * El título de la tarea abierta y su edición. Se guarda solo al confirmar
- * (botón o Intro) y se abandona con «Cancelar» o Escape: cualquiera edita
- * tareas ajenas, así que un guardado automático convertiría un descuido en un
- * cambio para todo el equipo.
+ * El título de la tarea abierta y, para su responsable, la edición. Se guarda
+ * solo al confirmar (botón o Intro) y se abandona con «Cancelar» o Escape: la
+ * lista la ve todo el equipo, así que un guardado automático convertiría un
+ * descuido en un cambio para todos.
  */
-export function TaskTitleEditor({ title, onSave }: TaskTitleEditorProps) {
+export function TaskTitleEditor({
+  title,
+  canEdit,
+  onSave,
+}: TaskTitleEditorProps) {
   // `null` es que no se está editando.
   const [draft, setDraft] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -34,15 +40,17 @@ export function TaskTitleEditor({ title, onSave }: TaskTitleEditorProps) {
     return (
       <div className="flex items-start justify-between gap-3">
         <CardTitle className="text-2xl">{title}</CardTitle>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => setDraft(title)}
-        >
-          <PencilIcon />
-          Editar título
-        </Button>
+        {canEdit && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setDraft(title)}
+          >
+            <PencilIcon />
+            Editar título
+          </Button>
+        )}
       </div>
     )
   }
