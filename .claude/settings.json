@@ -12,18 +12,35 @@
       "Bash(openspec *)",
       "Bash(git status *)",
       "Bash(git diff *)",
-      "Bash(git log *)"
+      "Bash(git log *)",
+      "mcp__atlassian__getAccessibleAtlassianResources",
+      "mcp__atlassian__discover",
+      "mcp__atlassian__executeRead",
+      "mcp__atlassian__search",
+      "mcp__atlassian__searchJiraIssuesUsingJql",
+      "mcp__atlassian__getJiraIssue",
+      "mcp__atlassian__listJiraIssueComments",
+      "mcp__atlassian__searchConfluence",
+      "mcp__atlassian__getConfluenceContent",
+      "mcp__atlassian__createJiraIssue",
+      "mcp__atlassian__editJiraIssue",
+      "mcp__atlassian__transitionJiraIssue",
+      "mcp__atlassian__addOrEditJiraIssueComment",
+      "mcp__atlassian__createConfluenceContent",
+      "mcp__atlassian__updateConfluenceContent"
     ],
     "ask": [
       "Bash(git push *)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "mcp__atlassian__executeWrite"
     ],
     "deny": [
       "Read(./**/.env)",
       "Bash(node ace migration:fresh *)",
       "Bash(node ace migration:reset *)",
       "Bash(node ace migration:rollback *)",
-      "Bash(git push --force *)"
+      "Bash(git push --force *)",
+      "mcp__atlassian__executeDestructive"
     ]
   },
   "hooks": {

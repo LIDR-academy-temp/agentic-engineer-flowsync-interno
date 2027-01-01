@@ -8,13 +8,14 @@ El servidor `atlassian` está en `.mcp.json`. Cada persona inicia sesión una ve
 
 ## Fase del repo y columna
 
-| Fase | Cuándo | Categoría del estado en Jira |
-|---|---|---|
-| `pendiente` | la fila no tiene estado | Por hacer |
-| `requisito`, `contrato`, `aprobado`, `implementacion`, `revisado`, `verificado` | hay change en curso | En curso |
-| `hecho` | el change está archivado | Listo |
+| Fase | Cuándo | Columna | Si el tablero no la tiene |
+|---|---|---|---|
+| `pendiente` | la fila no tiene estado | Tareas por hacer | la de categoría «Por hacer» |
+| `requisito`, `contrato`, `aprobado`, `implementacion` | hay change en curso | En curso | la de categoría «En curso» |
+| `revisado`, `verificado` | pasó las revisiones y falta archivar | En revisión | En curso |
+| `hecho` | el change está archivado | Finalizada | la de categoría «Listo» |
 
-Si el tablero tiene una columna con el nombre de la fase, se usa esa; si no, la de su categoría. La fase exacta queda siempre en la etiqueta `sdd-<fase>`.
+La fase exacta queda siempre en la etiqueta `sdd-<fase>`.
 
 ## Qué gobierna cada lado
 

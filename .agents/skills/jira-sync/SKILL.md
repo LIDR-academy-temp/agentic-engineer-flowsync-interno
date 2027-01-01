@@ -15,7 +15,8 @@ Si el servidor `atlassian` no está disponible o falta `docs/harness/atlassian.l
 2. `node scripts/sdd/fase.mjs` te da cada fila, su fase, su clave y lo que falta por sincronizar. No calcules la fase por tu cuenta.
 3. Para cada fila pendiente de `jira`:
    - **Sin clave:** busca primero una incidencia con la etiqueta `change-<fila>`. Si no existe, créala. Anota la clave en la columna «JIRA» del backlog.
-   - **Estado:** aplica la transición que corresponde a su fase según `docs/jira.md`. Consulta antes las transiciones posibles.
+   - **Con una clave que no existe en tu proyecto** (viene de otra copia del repo): trátala como sin clave.
+   - **Estado:** muévela a la columna que corresponde a su fase según `docs/jira.md` (`transitionJiraIssue` con `targetStatus`). Si la columna no existe, consulta las transiciones posibles.
    - **Etiquetas:** `flowsync`, `change-<fila>` y `sdd-<fase>` (quita la `sdd-*` anterior).
    - **Comentario:** uno por cambio de fase, con la fase, el change y el commit (`git log -1 --format=%h`).
 4. Tras cada fila: `node scripts/sdd/fase.mjs --hecho jira <fila>`. Solo si Jira aceptó los cambios.

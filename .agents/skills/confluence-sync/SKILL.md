@@ -14,11 +14,11 @@ Si el servidor `atlassian` no está disponible o falta `docs/harness/atlassian.l
 1. Lee `docs/confluence.md` y `docs/harness/atlassian.local.json` (sitio, espacio y página o carpeta padre).
 2. Localiza la carpeta del change en `openspec/changes/archive/`.
 3. Si no tiene `resumen.md`, escríbelo con la plantilla de `docs/confluence.md`, solo con lo que esté en el repo.
-4. Bajo la carpeta padre, identifica cada página **por su título exacto**: si existe, actualízala; si no, créala.
+4. Bajo la carpeta padre, identifica cada página **por su título exacto**: si existe, actualízala; si no, créala (`createConfluenceContent`, con `parent: {"parentContentId": "<paginaPadre>"}`).
    - Página del change: `Change · <carpeta del archivo>`, con el contenido de `resumen.md`.
-   - Una por capability que tocó: `Capability · <nombre>`, con la spec de `openspec/specs/` tal como está hoy.
-5. Anota en `resumen.md` el enlace de la página del change.
-6. `node scripts/sdd/fase.mjs --hecho confluence <fila>`.
-7. Si el PR ya está fusionado, pon la fecha de integración en la página y en `resumen.md`.
+   - Una por capability que tocó: `Capability · <nombre>`, con la spec de `openspec/specs/` tal como está hoy, sin resumirla ni reescribirla.
+5. `node scripts/sdd/fase.mjs --hecho confluence <fila>`.
+6. Si el change ya está en la rama principal (`git log main --oneline -1 -- <carpeta del archivo>`), pon la fecha de integración en la página y en `resumen.md`.
+7. Da los enlaces de las páginas en tu respuesta. **No los escribas en el repo**: llevan tu sitio y tu espacio.
 
 No borres páginas ni toques las que no sean de este proyecto.
