@@ -1,6 +1,6 @@
 # Requisito: permisos sobre tareas
 
-- **Origen:** fila E2-12 de [`docs/backlog.md`](../../../docs/backlog.md) y su ficha · RF-25 del [PRD](../../../docs/prd/flowsync-mvp.md)
+- **Origen:** fila E2-12 de [`docs/backlog.md`](../../../../docs/backlog.md) y su ficha · RF-25 del [PRD](../../../../docs/prd/flowsync-mvp.md)
 - **Cerrado con:** Antonio · 2027-01-01
 
 ## Problema

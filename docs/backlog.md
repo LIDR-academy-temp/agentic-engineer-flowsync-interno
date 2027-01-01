@@ -21,7 +21,7 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | Change candidato | Qué es | Documento de partida | Capabilities | Depende de | Abierto | Estado |
 |---|---|---|---|---|---|---|
 | `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md) | hecho · `2027-01-01-270101-comentarios-en-tareas`. Criterio 22 (enviar con el backend parado) sin comprobar |
-| `permisos-sobre-tareas` | Controlar quién puede tocar cada tarea | [Ficha](#permisos-sobre-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/270101-permisos-sobre-tareas/requirement.md) | en curso · `270101-permisos-sobre-tareas` |
+| `permisos-sobre-tareas` | Controlar quién puede tocar cada tarea | [Ficha](#permisos-sobre-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-permisos-sobre-tareas/requirement.md) | hecho · `2027-01-01-270101-permisos-sobre-tareas` |
 | `reasignar-responsable` | Cambiar quién lleva una tarea | [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | — | CA-6 y CA-11 (propuestos), PA-8 | |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | |
 
@@ -68,6 +68,7 @@ Arreglos que devuelven el comportamiento a lo que una spec, un test o una regla 
 |---|---|---|
 | Una tarea hecha con fecha pasada sale como vencida | `backend/app/models/task.ts`, `isOverdueOn` | spec `tasks`, «Cuándo una tarea está vencida» |
 | El aviso de título demasiado largo empieza en minúscula | `frontend/src/lib/api.ts`, `translate` | — |
+| Fallo conocido: con un cuerpo JSON roto o de más de 1 MB, la API responde 400 o 413 antes de comprobar la sesión, que la tarea existe y quién es su responsable. No cambia datos | `backend/start/kernel.ts`, `bodyparser` | spec `tasks`, «Orden de las comprobaciones de un cambio restringido» |
 
 ## Fuera del alcance
 

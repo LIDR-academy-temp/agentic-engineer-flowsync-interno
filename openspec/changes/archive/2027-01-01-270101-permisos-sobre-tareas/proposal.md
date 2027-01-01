@@ -4,7 +4,7 @@
 
 Alguien borró la tarea de otra persona y el borrado no se puede deshacer. Hoy cualquier cuenta borra o cambia cualquier tarea; se busca que nadie estropee por error el trabajo de otra persona.
 
-Fila `permisos-sobre-tareas` (E2-12) de [`docs/backlog.md`](../../../docs/backlog.md). Las decisiones están en [`requirement.md`](./requirement.md).
+Fila `permisos-sobre-tareas` (E2-12) de [`docs/backlog.md`](../../../../docs/backlog.md). Las decisiones están en [`requirement.md`](./requirement.md).
 
 ## What Changes
 
