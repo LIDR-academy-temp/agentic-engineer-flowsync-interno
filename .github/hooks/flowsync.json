@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/contrato.mjs",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

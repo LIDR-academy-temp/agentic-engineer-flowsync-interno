@@ -14,13 +14,30 @@
       "Bash(git diff *)",
       "Bash(git log *)"
     ],
-    "ask": ["Bash(git push *)", "Bash(npm install *)"],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(npm install *)"
+    ],
     "deny": [
       "Read(./**/.env)",
       "Bash(node ace migration:fresh *)",
       "Bash(node ace migration:reset *)",
       "Bash(node ace migration:rollback *)",
       "Bash(git push --force *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/contrato.mjs",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }
