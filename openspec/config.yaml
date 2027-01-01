@@ -30,9 +30,10 @@ rules:
 operations:
   apply:
     guidance:
-      - "No empieces si el contrato (proposal.md, design.md, specs/) no está en un commit aprobado por la persona."
+      - "No empieces si review.md no está en «LISTO PARA APROBAR» y en un commit de la persona."
+      - "Al terminar las tareas, lanza adversarial-review en el subagente revisor."
       - "Si hay que cambiar el contrato, para y avisa."
   archive:
     guidance:
-      - "Antes de archivar debe existir verification.md, rellenado por la persona."
+      - "Antes de archivar deben existir adversarial-review.md sin hallazgos abiertos y verification.md."
       - "Tras archivar, marca la fila de docs/backlog.md como hecha, con el nombre del change archivado."

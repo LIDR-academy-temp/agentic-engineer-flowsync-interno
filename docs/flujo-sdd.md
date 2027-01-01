@@ -13,10 +13,12 @@ La mayor parte del código la escriben agentes. Lo que mantiene ese trabajo orde
 | 1 | Cerrar el requisito | skill `close-requirement` | rama `feature/<change>`, `requirement.md` y la fila en «en curso» |
 | 2 | Anclar en el código | skill `openspec-explore` | nada |
 | 3 | Proponer | skill `openspec-propose` | `proposal.md`, `specs/`, `design.md`, `tasks.md` |
-| 4 | **Aprobar** ★ | **a mano** | el commit del contrato |
-| 5 | Implementar | skill `openspec-apply-change` | código y casillas de `tasks.md` |
-| 6 | **Verificar** ★ | **a mano** | `verification.md` |
-| 7 | Archivar | skill `openspec-archive-change` | specs actualizadas, change en `archive/` y la fila en «hecho» |
+| 4 | Revisar el contrato | skill `spec-review`, en el subagente `revisor` | `review.md` |
+| 5 | **Aprobar** ★ | la persona | el commit del contrato y de `review.md` |
+| 6 | Implementar | skill `openspec-apply-change` | código y casillas de `tasks.md` |
+| 7 | Intentar romperlo | skill `adversarial-review`, en el subagente | `adversarial-review.md` |
+| 8 | Verificar | skill `verify-evidence` | `verification.md` |
+| 9 | Archivar | skill `openspec-archive-change` | specs actualizadas, change en `archive/` y la fila en «hecho» |
 
 En Claude Code, cada skill se pide con `/nombre`.
 
@@ -27,23 +29,21 @@ Al archivar, la carpeta del change baja un nivel: revisa sus enlaces relativos.
 - **No se implementa sin contrato aprobado.**
 - **El contrato no se cambia por el camino.** Si la implementación obliga a tocar `proposal.md`, `design.md` o `specs/`, se para, se corrige, se vuelve a revisar y se vuelve a aprobar. `tasks.md` sí se actualiza al avanzar.
 
-## Aprobar (paso 4)
+## Las revisiones
 
-Lee en este orden `requirement.md`, `proposal.md`, los deltas, `design.md` y `tasks.md`, y comprueba:
+Las hace el subagente `revisor`, que no ha visto la conversación: quien escribe algo lee lo que quiso decir, no lo que pone.
 
-- [ ] Cada decisión del requisito aparece, y ninguna se ha reabierto.
-- [ ] Lo que el requisito dejó fuera sigue fuera.
-- [ ] Cada requisito de los deltas tiene escenarios que se pueden comprobar.
-- [ ] Cada `MODIFIED` trae el requisito **entero**, con los escenarios que ya tenía: al archivar sustituye al anterior.
-- [ ] El diseño nombra archivos, tablas y rutas que existen, o dice que son nuevos.
-- [ ] Cada tarea dice cómo se comprueba.
-- [ ] `openspec validate --all --strict` termina bien.
+- **`spec-review`**: hasta 5 rondas. La sesión del change corrige bloqueantes y mayores y lanza la siguiente sin preguntar.
+- **`adversarial-review`**: una ronda; otra solo si se corrigió algo crítico o alto, y nunca más de 3.
+- **`verify-evidence`**: una vez, sobre el código ya corregido.
 
-La aprobación es un commit con el contrato y nada de código: `docs(<nombre>): contrato`.
+## Aprobar (paso 5)
 
-## Verificar (paso 6)
+La decisión sigue siendo de la persona. Con `review.md` en **LISTO PARA APROBAR**, lee el contrato y haz un commit con él y con `review.md`, sin código: `docs(<nombre>): contrato`.
 
-Rellena `openspec/changes/<change>/verification.md`: una fila por criterio del requisito, con su evidencia (test que lo cubre, o pasos y lo que has visto). Lo que no hayas comprobado se escribe como tal. «Los tests pasan» sin haberlos ejecutado ahora no es evidencia.
+## Verificar (paso 8)
+
+Lee `verification.md`. Lo que diga «sin evidencia» es trabajo pendiente, no un trámite.
 
 ## El carril corto
 
