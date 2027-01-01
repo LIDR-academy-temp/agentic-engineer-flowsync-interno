@@ -30,7 +30,7 @@ Ninguna.
 - **Pantalla:** la lista, sus filas y los enlaces de vuelta de la tarea abierta.
 - **Datos:** sin migración. **Dependencias:** ninguna nueva.
 - **Documentación:** PRD, alcance, historias de filtrado y lista compartida, README de la capability y arquitectura.
-- **Otros changes:** `270101-reasignar-responsable` sigue abierto y toca la misma spec. Está acordado avanzar a la vez: quien se archive segundo refresca su delta y vuelve a aprobar. La fila del backlog lo recoge.
+- **Otros changes:** `270101-reasignar-responsable` y `270102-en-curso-primero` se archivaron con este abierto. El delta parte de la spec que dejaron: «Una sola lista compartida» conserva el orden con las tareas en curso primero, y «Mías» lo hereda.
 
 ## Fuera del alcance
 

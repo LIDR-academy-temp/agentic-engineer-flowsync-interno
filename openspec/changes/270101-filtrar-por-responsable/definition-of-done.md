@@ -2,12 +2,12 @@
 
 ## Funcional
 - DoD-1 · Todos los escenarios de `tasks` en este delta tienen evidencia · Evidencia: test de API o, los de pantalla, paso a mano anotado en `verification.md`.
-- DoD-2 · Lo que en pantalla necesita reasignar (el criterio del requisito de asignar a otra persona y volver con «Mías», y el escenario «Reasignada por otra sesión») · Evidencia: paso a mano si `reasignar-responsable` está en la rama; si no, `verification.md` los anota como pendientes de ese change, excepción a DoD-1, y la regla de la API queda cubierta por test.
+- DoD-2 · Lo que en pantalla necesita reasignar (el criterio del requisito de asignar a otra persona y volver con «Mías», y el escenario «Reasignada por otra sesión») · Evidencia: pasos a mano con el selector «Responsable» de la tarea abierta, el segundo con dos sesiones, anotados en `verification.md`.
 
 ## Calidad
 - DoD-3 · `cd backend && npm test && npm run lint && npm run typecheck && npm run openapi:check` termina bien · Evidencia: salida de los cuatro.
 - DoD-4 · `cd frontend && npm run lint && npm run build` termina bien · Evidencia: salida de los dos.
-- DoD-5 · `mine.spec.ts` existe y `filter.spec.ts` pasa sin cambios · Evidencia: salida de `npm test` y `git diff`.
+- DoD-5 · `mine.spec.ts` existe, y `filter.spec.ts` y `order.spec.ts` pasan sin cambios · Evidencia: salida de `npm test` y `git diff`.
 - DoD-6 · `docs/api/openapi.json` trae el parámetro `assignee` de `GET /tasks`, ninguna descripción dice que el estado es la única dimensión y `.adonisjs/` está regenerado · Evidencia: diff.
 
 ## Datos
@@ -21,7 +21,7 @@
 - DoD-10 · Cada fila de la tabla «Documentación» de `design.md` está aplicada · Evidencia: diff de cada documento.
 
 ## Dependencias con otros changes
-- DoD-11 · Al archivar, si `reasignar-responsable` ya se archivó, la spec `tasks` conserva sus requisitos y los de este change; si no, queda avisado quien lo lleva de que le toca refrescar · Evidencia: diff de la spec o comentario en su tarjeta.
+- DoD-11 · Al archivar, la spec `tasks` conserva los requisitos de `reasignar-responsable`, y el orden y el escenario «Lo que está en marcha, arriba» de `en-curso-primero` · Evidencia: diff de la spec.
 
 ## Cierre
 - DoD-12 · `adversarial-review.md` sin hallazgos abiertos y `verification.md` completo · Evidencia: los dos ficheros.

@@ -4,7 +4,7 @@ Antes de empezar, el contrato tiene que estar aprobado (`approval.md`) y `node s
 
 ## 1. API
 
-- [ ] 1.1 Escribir `tests/functional/tasks/mine.spec.ts` con los escenarios de API del delta (filtrar, combinar, rechazar, lista compartida) y los casos de DoD-8 y DoD-9. Hecha cuando `node ace test --files=mine` falla porque la lista no se acota.
+- [ ] 1.1 Escribir `tests/functional/tasks/mine.spec.ts` con los escenarios de API del delta (filtrar, con su orden, combinar, rechazar, lista compartida) y los casos de DoD-8 y DoD-9. Hecha cuando `node ace test --files=mine` falla porque la lista no se acota.
 - [ ] 1.2 Añadir `TASK_ASSIGNEE_FILTERS`, ampliar `listTasksValidator` y acotar en `TasksController.index` (ver `design.md`). Hecha cuando `npm test` pasa entero.
 - [ ] 1.3 Actualizar los decoradores de `index`, ejecutar `npm run openapi:generate` y regenerar `.adonisjs/` arrancando `npm run dev` y parándolo. Actualizar también el comentario de `index`. Hecha cuando `npm run openapi:check` pasa y `rg "única dimensión|sin filtrar" backend/app/controllers/tasks_controller.ts docs/api` no devuelve nada.
 - [ ] 1.4 Aplicar a `docs/capabilities/tasks/README.md` y `docs/architecture.md` sus filas de la tabla «Documentación», salvo el componente de la pantalla. Hecha cuando `rg "assignee=me" docs/capabilities` lo encuentra y `rg "mine.spec" docs/capabilities` también.
@@ -13,7 +13,7 @@ Antes de empezar, el contrato tiene que estar aprobado (`approval.md`) y `node s
 
 - [ ] 2.1 Cambiar `listTasks` y `translate` en `lib/api.ts`. Hecha junto con 2.2, cuando `npm run build` pasa.
 - [ ] 2.2 Crear `components/task-assignee-filter.tsx` y usarlo en `pages/tasks-page.tsx`, con el filtro no válido, los estados vacíos y la cuenta de hechas. Hecha cuando `npm run lint && npm run build` pasan. A mano: escenarios de «Elegir el filtro por responsable en la lista», «Lista vacía con «Mías»», «Combinar…» y «Aviso en la pantalla».
-- [ ] 2.3 Conservar la query en `components/task-item.tsx` y `pages/task-page.tsx`. Hecha cuando `npm run lint && npm run build` pasan. A mano: escenarios de «Volver de una tarea conserva los filtros».
+- [ ] 2.3 Conservar la query en `components/task-item.tsx` y `pages/task-page.tsx`. Hecha cuando `npm run lint && npm run build` pasan. A mano: escenarios de «Volver de una tarea conserva los filtros» y los dos recorridos de DoD-2.
 - [ ] 2.4 Anotar la pantalla en la tabla de reglas y en la lista de ficheros de `docs/capabilities/tasks/README.md`. Hecha cuando nombra `components/task-assignee-filter.tsx`.
 
 ## 3. Reglas de producto
@@ -30,4 +30,4 @@ Antes de empezar, el contrato tiene que estar aprobado (`approval.md`) y `node s
 ## Workflow follow-up
 
 - Revisión adversarial, verificación y archivado, según `docs/flujo-sdd.md`.
-- Al archivar, marcar la fila `filtrar-por-responsable` como hecha, corregir su enlace al requisito y el «Hoy» de su ficha, y mirar si `reasignar-responsable` tiene que refrescar su delta.
+- Al archivar, marcar la fila `filtrar-por-responsable` como hecha, y corregir su enlace al requisito y el «Hoy» de su ficha.

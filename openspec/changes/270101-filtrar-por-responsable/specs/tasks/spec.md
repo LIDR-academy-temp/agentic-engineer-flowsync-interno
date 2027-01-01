@@ -6,8 +6,8 @@
 El sistema SHALL permitir a cualquier cuenta con sesión acotar la lista a «Mías»: las tareas cuyo responsable es la cuenta que la pide, las haya creado quien las haya creado. Sin ese filtro MUST mostrar las de todo el equipo. MUST NOT permitir filtrar por otra persona. Consultar MUST NOT cambiar ninguna tarea.
 
 #### Scenario: Solo las mías
-- **WHEN** hay tareas mías y de otras personas y pido «Mías»
-- **THEN** recibo solo aquellas de las que soy responsable, de la más reciente a la más antigua
+- **WHEN** hay tareas de otras personas y mías, una de las mías en curso y creada antes que otra pendiente, y pido «Mías»
+- **THEN** recibo solo aquellas de las que soy responsable, con las que están en curso primero y, dentro de cada grupo, de la más reciente a la más antigua
 
 #### Scenario: Creada por mí y llevada por otra
 - **WHEN** una tarea que creé la lleva ahora otra persona y pido «Mías»
@@ -135,11 +135,15 @@ Desde la tarea abierta, toda vuelta a la lista que ofrece la pantalla SHALL cons
 ## MODIFIED Requirements
 
 ### Requirement: Una sola lista compartida
-El sistema SHALL mostrar a todas las cuentas la misma lista, de la tarea más reciente a la más antigua. No hay vistas privadas: «Mías» solo acota esa lista para quien lo pide, en el mismo orden, y no oculta nada a nadie.
+El sistema SHALL mostrar a todas las cuentas la misma lista: primero las tareas en curso y después las demás y, dentro de cada grupo, de la más reciente a la más antigua. No hay vistas privadas: «Mías» solo acota esa lista para quien lo pide, en el mismo orden, y no oculta nada a nadie.
 
 #### Scenario: Dos personas miran la lista
 - **WHEN** dos cuentas piden la lista con el mismo filtro de estado y sin «Mías»
 - **THEN** reciben las mismas tareas en el mismo orden
+
+#### Scenario: Lo que está en marcha, arriba
+- **WHEN** hay una tarea en curso creada antes que una pendiente
+- **THEN** la que está en curso aparece primero
 
 #### Scenario: El filtro de una no cambia lo de otra
 - **WHEN** una cuenta pide «Mías» y otra pide la lista sin ese filtro

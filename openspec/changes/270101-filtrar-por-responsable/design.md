@@ -2,7 +2,7 @@
 
 ## Context
 
-Ver [proposal.md](./proposal.md) y [specs/tasks/spec.md](./specs/tasks/spec.md). Hoy `TasksController.index` acota solo por `status` con `listTasksValidator`, y `tasks-page.tsx` guarda ese filtro en la dirección. La tarea abierta vuelve siempre a `/tasks` sin parámetros.
+Ver [proposal.md](./proposal.md) y [specs/tasks/spec.md](./specs/tasks/spec.md). Hoy `TasksController.index` acota solo por `status` con `listTasksValidator` y ordena con las tareas en curso primero, luego `createdAt` y, a igualdad, `id`. `tasks-page.tsx` guarda ese filtro en la dirección. La tarea abierta vuelve siempre a `/tasks` sin parámetros, y desde ella ya se puede reasignar.
 
 ## Goals / Non-Goals
 
@@ -32,10 +32,10 @@ Se eligió `assignee=me`. Se descartó `assignee=<id>`, que permitiría filtrar 
 
 - `models/task.ts`: `TASK_ASSIGNEE_FILTERS = ['me'] as const`, junto a `TASK_STATUSES`.
 - `validators/task.ts`: `assignee: vine.enum(TASK_ASSIGNEE_FILTERS).optional()` en `listTasksValidator`.
-- `?assignee=` vacío equivale a no ponerlo, y lo fija un test. No está comprobado si VineJS ya convierte `''` en ausente (las dependencias no están instaladas): si no, se normaliza en `listTasksValidator`, sin cambiar el trato de `status`.
-- `TasksController.index` recibe `auth` y, con `assignee`, añade `where('assigneeId', auth.getUserOrFail().id)`. La rama de estado y el orden no cambian.
+- `?assignee=` vacío equivale a no ponerlo, y lo fija un test. No está comprobado si VineJS ya convierte `''` en ausente: si no, se normaliza en `listTasksValidator`, sin cambiar el trato de `status`.
+- `TasksController.index` recibe `auth` y, con `assignee`, añade `where('assigneeId', auth.getUserOrFail().id)`. La rama de estado y los tres criterios de orden no cambian, así que «Mías» sale en el mismo orden que la lista entera.
 - El comentario de `index` deja de decir que la lista no se filtra por quién la pide.
-- OpenAPI, en el mismo controlador: `@ApiQuery` de `assignee`; reescribir la descripción de la operación, la de `status` (ya no es «la única dimensión») y la del 422. `schemas.ts` no cambia. Se regenera `docs/api/openapi.json`, y `.adonisjs/` arrancando el servidor.
+- OpenAPI, en el mismo controlador: `@ApiQuery` de `assignee`; reescribir la descripción de la operación (conservando lo que dice del orden), la de `status` (ya no es «la única dimensión») y la del 422. `schemas.ts` no cambia. Se regenera `docs/api/openapi.json`, y `.adonisjs/` arrancando el servidor.
 
 ### Pantalla
 
@@ -73,13 +73,10 @@ Se eligió `assignee=me`. Se descartó `assignee=<id>`, que permitiría filtrar 
 
 ### Cómo se prueba
 
-- `backend/tests/functional/tasks/mine.spec.ts`, nuevo, con dos cuentas y `withGlobalTransaction`; el responsable ajeno se fija en el modelo, sin depender de reasignar. No se llama `…assignee.spec.ts` para no mezclarse con `--files=assignee`.
-- `filter.spec.ts` y el resto pasan sin cambios.
+- `backend/tests/functional/tasks/mine.spec.ts`, nuevo, con dos cuentas y `withGlobalTransaction`; el responsable ajeno se fija en el modelo, salvo en «Una tarea que deja de ser mía», que reasigna con `PATCH /tasks/:id/assignee`. Comprueba también el orden con «Mías». No se llama `…assignee.spec.ts` para no mezclarse con `--files=assignee`.
+- `filter.spec.ts`, `order.spec.ts` y el resto pasan sin cambios.
 - La pantalla, a mano con dos sesiones; `npm run lint && npm run build`.
 
 ## Risks / Trade-offs
 
-- [`reasignar-responsable` toca a la vez la spec `tasks`, `task-page.tsx`, el README, `openapi.json` y `.adonisjs/`] → Los dos deltas no modifican el mismo requisito. Quien llegue segundo trae lo del primero, regenera lo generado, refresca el delta y vuelve a aprobar.
-- [Reasignar desde la pantalla y ver que desaparece de «Mías» necesita `reasignar-responsable` implementado] → La regla se prueba ya por API; el recorrido en pantalla, cuando los dos estén en la rama.
-- [La propuesta de `reasignar-responsable` dice que este change espera] → Quedó anticuada por el acuerdo; no se edita desde aquí.
 - [Un enlace con `assignee=me` enseña a quien lo abre sus tareas, no las de quien lo envía] → Es lo que significa «Mías».
