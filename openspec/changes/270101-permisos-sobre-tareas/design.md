@@ -62,9 +62,39 @@ Ocultar controles es comodidad; quien protege es la API.
 Además de OpenAPI, el README de la capability y `docs/architecture.md`:
 
 - `docs/contexto.md`: la regla de roles planos pasa a decir qué puede hacer solo el responsable.
-- `docs/prd/flowsync-mvp.md`: quitar «en revisión» donde acompaña a RF-25 y decir lo decidido.
-- Historias de E2 `us-editar-titulo`, `us-borrar-tarea` y `us-fechas-vencimiento` (CA-17): fuera «sin permiso especial» en estas tres acciones.
-- `us-abrir-tarea`, CA-8: dice que una tarea ajena se ve igual que la propia, y la decisión 10 lo cambia.
+
+Historias de `docs/backlog/E2-gestion-tareas/`. Los criterios conservan su número:
+
+| Historia | Sitio | Qué pasa |
+|---|---|---|
+| `us-borrar-tarea` | Nota de introducción | Se reescribe: solo el responsable borra, y nadie puede deshacerlo |
+| `us-borrar-tarea` | CA-3 | Se invierte: «No se puede borrar una tarea ajena»; se rechaza y la tarea sigue |
+| `us-borrar-tarea` | CA-11 y su motivo | Se reescribe: la tarea ya se borró desde otra sesión de la misma cuenta, no por otra persona. Sigue `[PROPUESTO]` |
+| `us-borrar-tarea` | «Si borrar debería estar limitado» | Se retira: ya está decidido |
+| `us-editar-titulo` | Historia | «El título de cualquier tarea» pasa a ser el de las tareas que llevo |
+| `us-editar-titulo` | CA-3 | Se invierte: «No se puede editar una tarea ajena»; se rechaza y conserva el título |
+| `us-editar-titulo` | Motivo de CA-10 | Se reescribe sin «cualquiera edita tareas ajenas»; el criterio no cambia |
+| `us-editar-titulo` | «Qué ve alguien que tiene la tarea abierta y editando» | El cambio a la vez ya no lo hace «otro», sino otra sesión del responsable. Sigue pendiente de PA-8 |
+| `us-fechas-vencimiento` | «Dos personas cambiando la fecha» | Pasa a ser dos sesiones del responsable. Sigue pendiente de PA-8 |
+| `us-fechas-vencimiento` | CA-17, título y motivo | Se invierte: «Solo el responsable puede poner o quitar la fecha». Deja de ser `[PROPUESTO]` (decisión 4) |
+| `us-fechas-vencimiento` | FS-118.3, comprobación de sesión | Se reescribe: fijar o retirar exige ser el responsable; consultar no comprueba propiedad |
+| `us-abrir-tarea` | CA-8 | Se reescribe: una tarea ajena se abre y muestra los mismos datos, sin las tres acciones (decisión 10) |
+| `us-abrir-tarea` | Motivo de CA-10 | Se reescribe sin «roles planos»; el criterio no cambia |
+
+Lo que dicen estas historias sobre cambiar el estado y reasignar no se toca.
+
+PRD y requisitos:
+
+| Documento | Sitio | Qué pasa |
+|---|---|---|
+| `docs/prd/flowsync-mvp.md` | Alcance 7 y supuesto 2 | Se reescriben: título, fecha y borrado son del responsable; se quita «en revisión» |
+| `docs/prd/flowsync-mvp.md` | RF-11 y RF-12 | Fuera «propia o ajena»: solo el responsable |
+| `docs/prd/flowsync-mvp.md` | RF-25 | Dice lo decidido, en lugar de remitir a que se defina |
+| `docs/prd/flowsync-mvp.md` | PA-2 y PA-10 | Se corrige que cualquiera pueda borrar cualquier tarea. La papelera y la publicación siguen abiertas |
+| `docs/prd/flowsync-mvp.md` | PA-8 | Las colisiones ya no se atribuyen a que cualquiera edite o borre (RF-11, RF-12). Sigue abierto |
+| `docs/requisitos/borrar-tarea.md` | Cabecera | Nota: RF-25 sustituye las decisiones 1 y 14 y el criterio 2. El texto cerrado no se reescribe |
+
+`docs/prd/alcance-mvp.md` no se toca: es el acuerdo fechado, y su cabecera ya anota la revisión de RF-25.
 
 ### Cómo se prueba
 

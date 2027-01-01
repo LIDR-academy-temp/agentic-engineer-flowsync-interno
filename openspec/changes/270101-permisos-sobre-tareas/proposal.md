@@ -30,7 +30,7 @@ Ninguna.
 - **Datos:** sin migraciones ni cambios en las tareas existentes.
 - **Dependencias:** ninguna nueva.
 - **Tests:** dos casos actuales afirman lo contrario de la regla nueva y se sustituyen.
-- **Documentación:** contexto, PRD, README de la capability, arquitectura, OpenAPI e historias de E2.
+- **Documentación:** contexto, PRD, README de la capability, arquitectura, OpenAPI, historias de E2 y una nota en el requisito de E2-10.
 
 ## Fuera del alcance
 

@@ -17,8 +17,8 @@ Los «criterios» se numeran por su orden en [`requirement.md`](./requirement.md
 
 ## 3. Reglas de producto
 
-- [ ] 3.1 Actualizar `docs/contexto.md` y `docs/prd/flowsync-mvp.md` como dice `design.md`. Hecha cuando `rg -i "en revisión" docs/contexto.md docs/prd/flowsync-mvp.md` no devuelve nada.
-- [ ] 3.2 Actualizar `us-editar-titulo.md`, `us-borrar-tarea.md`, `us-fechas-vencimiento.md` (CA-17) y `us-abrir-tarea.md` (CA-8) en `docs/backlog/E2-gestion-tareas/`. Hecha cuando `rg -i "permiso especial" docs/backlog/E2-gestion-tareas` solo devuelve cambiar el estado y reasignar.
+- [ ] 3.1 Actualizar `docs/contexto.md`, `docs/prd/flowsync-mvp.md` y `docs/requisitos/borrar-tarea.md` como dice `design.md`. Hecha cuando `rg -i "en revisión|propia o ajena|borrar cualquier tarea|cualquiera puede borrar|editan todo|requisito de E2-12|permiten a cualquiera|roles planos \(RF-10" docs/contexto.md docs/prd/flowsync-mvp.md` no devuelve nada y `rg "RF-25" docs/requisitos/borrar-tarea.md` encuentra la nota.
+- [ ] 3.2 Aplicar la tabla de historias de `design.md` en `docs/backlog/E2-gestion-tareas/`. Hecha cuando `rg -i -e "— Se puede (borrar|editar) una tarea ajena" -e "cualquiera puede|cualquiera edita|título de cualquier tarea|no comprueba propiedad|limitado de alguna forma|igual que si fuera mía|roles (son )?planos|otra persona ha borrado ya|otro le cambia el título|dos personas cambiando la fecha" docs/backlog/E2-gestion-tareas` no devuelve nada y `rg -i "permiso especial" docs/backlog/E2-gestion-tareas` solo devuelve `us-cambiar-estado.md` y `us-reasignar-responsable.md`.
 
 ## 4. Comprobación final
 
