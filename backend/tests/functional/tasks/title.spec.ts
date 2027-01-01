@@ -34,11 +34,14 @@ test.group('Tasks | editar título', (group) => {
       .json({ title })
   }
 
-  test('cambia el título, recortado, sin tocar estado ni responsable', async ({
+  test('cambia el título, recortado, sin tocar estado, responsable ni fecha', async ({
     client,
     assert,
   }) => {
     const { token, task, user } = await tarea(client)
+
+    task.dueDate = '2026-12-01'
+    await task.save()
 
     const response = await editar(client, task.id, token, '  Revisar el informe anual  ')
 
@@ -47,6 +50,7 @@ test.group('Tasks | editar título', (group) => {
     assert.equal(task.title, 'Revisar el informe anual')
     assert.equal(task.status, 'in_progress')
     assert.equal(task.assigneeId, user.id)
+    assert.equal(task.dueDate, '2026-12-01')
   })
 
   test('un título vacío o de solo espacios se rechaza y se conserva el anterior', async ({
