@@ -1,57 +1,64 @@
-# Backlog de FlowSync
+# Backlog — qué queda por construir
 
-La cola de trabajo del proyecto, en un solo archivo. Aquí se ve **qué está hecho, qué viene, de qué depende y qué falta por decidir**. Los criterios de aceptación no se repiten: viven en la historia enlazada.
+La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo que, cuando se coge, pasa por el [flujo de specs](./flujo-sdd.md) y se convierte en un change en `openspec/changes/`. Una fila no es un requisito cerrado: dice qué hay que construir a grandes rasgos, y las decisiones se cierran con `close-requirement`.
 
-**Cómo se usa.** Antes de empezar un trabajo, busca su fila. Si no está, añádela. Al terminarlo, cambia su estado en el mismo PR.
+## Cómo leerlo
 
-## Siguiente
+| Columna | Qué dice |
+|---|---|
+| **Change candidato** | El nombre del trabajo, en kebab-case y sin tildes. El change se llama `AAMMDD-<nombre>` |
+| **Qué es** | Una o dos frases |
+| **Documento de partida** | La ficha de este archivo, una historia o un requisito. Es material de análisis: si contradice al código, manda el código |
+| **Capabilities** | Las specs de `openspec/specs/` que tocará. Dos changes sobre la misma no se abren a la vez |
+| **Depende de** | Filas que tienen que estar hechas antes |
+| **Abierto** | Decisiones sin tomar (`PA-n`, del [PRD](./prd/flowsync-mvp.md)) o criterios propuestos |
+| **Estado** | Vacío, ``en curso · `AAMMDD-nombre` `` o ``hecho · `<change archivado>` `` |
 
-| ID | Qué | Historia | Depende de | Abierto antes de empezar |
-|---|---|---|---|---|
-| E2-11 | Comentarios en las tareas | sin historia ([petición](#peticiones-sin-historia)); [requisito](./requisitos/comentarios-en-tareas.md) | — | Nada: requisito cerrado. PA-8 y PA-10 decididas solo para comentarios |
-| E2-7 | Reasignar responsable | [historia](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | — | CA-6 y CA-11 (propuestos), PA-8 |
-| E3-2 | La lista se mantiene fresca sola | [historia](./backlog/E3-actividad-equipo/us-lista-viva.md) | Decidir cómo viaja el cambio | PA-8 |
+**Quién lo escribe.** `close-requirement` anota «en curso» al arrancar; al archivar el change se marca «hecho». Un trabajo nuevo se añade aquí antes de empezarlo.
 
-## Peticiones sin historia
+## Pendiente
 
-Lo que el equipo ha pedido y nadie ha concretado. Se cierra el requisito antes de diseñar nada.
+| Change candidato | Qué es | Documento de partida | Capabilities | Depende de | Abierto | Estado |
+|---|---|---|---|---|---|---|
+| `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](./requisitos/comentarios-en-tareas.md) | |
+| `reasignar-responsable` | Cambiar quién lleva una tarea | [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | — | CA-6 y CA-11 (propuestos), PA-8 | |
+| `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | |
 
-**E2-11**
+## Fichas
+
+### comentarios-en-tareas
+
+**ID:** E2-11. **Objetivo.** Que el contexto de una tarea quede junto a ella y no en el chat.
 
 > «Necesitamos poder comentar las tareas. Se nos pierde el contexto en el chat y cada vez que alguien retoma una tiene que preguntar.»
 
+**Entra:** escribir y leer comentarios en la tarea abierta, y ver en la lista cuántos hay.
+**No entra:** editar o borrar comentarios, hilos, adjuntos, menciones y avisos.
+
 ## Hecho
 
-| ID | Qué | Historia | Notas |
-|---|---|---|---|
-| E3-1 | La lista compartida | [historia](./backlog/E3-actividad-equipo/us-lista-compartida.md) | Sin regla de agrupación (PA-3) |
-| E2-1 | Crear tarea con solo el título | [historia](./backlog/E2-gestion-tareas/us-crear-tarea.md) | |
-| E2-2 | Título obligatorio | [historia](./backlog/E2-gestion-tareas/us-titulo-obligatorio.md) | |
-| E2-3 | Nace mía y pendiente | [historia](./backlog/E2-gestion-tareas/us-responsable-y-estado-por-defecto.md) | |
-| E2-4 | Cambiar el estado desde la lista | [historia](./backlog/E2-gestion-tareas/us-cambiar-estado.md) | |
-| E2-5 | Abrir una tarea | [historia](./backlog/E2-gestion-tareas/us-abrir-tarea.md) | |
-| E2-6 | Editar el título | [historia](./backlog/E2-gestion-tareas/us-editar-titulo.md) | |
-| E2-10 | Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) | [Requisito](./requisitos/borrar-tarea.md). PA-8 solo queda decidida para el borrado. Pantalla pendiente de probar a mano |
-| FS-118 | Fecha de vencimiento | [historia](./backlog/E2-gestion-tareas/us-fechas-vencimiento.md) | Con un fallo conocido (abajo) |
-| FS-142 | Filtrar por estado | [historia](./backlog/E2-gestion-tareas/us-filtrar-por-estado.md) | CA-11 y CA-12 esperan a E3-2; CA-9 y CA-17 se contradicen |
-
-## Fallos conocidos
-
-| Fallo | Dónde | Regla que incumple |
+| Trabajo | Documento | Estado |
 |---|---|---|
-| Una tarea hecha con fecha pasada sale como vencida | `backend/app/models/task.ts`, `isOverdueOn` | RF-14 |
+| E3-1 · Lista compartida | [historia](./backlog/E3-actividad-equipo/us-lista-compartida.md) | hecho · sin change |
+| E2-1 · Crear tarea con solo el título | [historia](./backlog/E2-gestion-tareas/us-crear-tarea.md) | hecho · sin change |
+| E2-2 · Título obligatorio | [historia](./backlog/E2-gestion-tareas/us-titulo-obligatorio.md) | hecho · sin change |
+| E2-3 · Nace mía y pendiente | [historia](./backlog/E2-gestion-tareas/us-responsable-y-estado-por-defecto.md) | hecho · sin change |
+| E2-4 · Cambiar el estado | [historia](./backlog/E2-gestion-tareas/us-cambiar-estado.md) | hecho · sin change |
+| E2-5 · Abrir una tarea | [historia](./backlog/E2-gestion-tareas/us-abrir-tarea.md) | hecho · sin change |
+| E2-6 · Editar el título | [historia](./backlog/E2-gestion-tareas/us-editar-titulo.md) | hecho · sin change |
+| E2-10 · Borrar tarea | [historia](./backlog/E2-gestion-tareas/us-borrar-tarea.md) · [requisito](./requisitos/borrar-tarea.md) | hecho · sin change. Pantalla pendiente de probar a mano |
+| FS-118 · Fecha de vencimiento | [historia](./backlog/E2-gestion-tareas/us-fechas-vencimiento.md) | hecho · sin change |
+| FS-142 · Filtrar por estado | [historia](./backlog/E2-gestion-tareas/us-filtrar-por-estado.md) | hecho · sin change. CA-11 y CA-12 esperan a `lista-viva`; CA-9 y CA-17 se contradicen |
+
+## No son changes: carril corto
+
+Arreglos que devuelven el comportamiento a lo que una spec, un test o una regla ya dicen. Van por una rama `fix/*`.
+
+| Arreglo | Dónde | Regla que restaura |
+|---|---|---|
+| Una tarea hecha con fecha pasada sale como vencida | `backend/app/models/task.ts`, `isOverdueOn` | spec `tasks`, «Cuándo una tarea está vencida» |
 | El aviso de título demasiado largo empieza en minúscula | `frontend/src/lib/api.ts`, `translate` | — |
-
-## Decisiones de producto abiertas
-
-Las que condicionan lo pendiente. La lista completa está en [el PRD](./prd/flowsync-mvp.md), sección 10.
-
-| ID | Pregunta | Afecta a |
-|---|---|---|
-| PA-3 | ¿Cómo se ordena y agrupa la lista? | E3-1 |
-| PA-8 | ¿Qué ve quien tiene abierta una tarea que otro cambia o borra? | E2-7, E2-10, E3-2 |
-| PA-10 | Cualquiera que se registre puede borrar cualquier tarea | E2-10: aceptado mientras no se publique ([requisito](./requisitos/borrar-tarea.md), decisión 14). Volver a decidirlo antes de publicar |
 
 ## Fuera del alcance
 
-Hilos y adjuntos, búsqueda, historial, exportación, permisos, proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.
+Hilos y adjuntos, búsqueda, historial, exportación, permisos y proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.
