@@ -14,6 +14,7 @@ Cada documento responde una pregunta. Si lo que buscas no está en ninguno, no e
 | ¿Qué piezas hay y cómo se hablan? | [`architecture.md`](./architecture.md) | cambia una ruta, un contenedor o el esquema |
 | ¿Qué rutas hay en tareas y cómo se prueban? | [`capabilities/tasks/`](./capabilities/tasks/README.md) | cambia el contrato o una regla |
 | ¿Qué acepta y devuelve la API? | [`api/openapi.json`](./api/openapi.json) | se genera: no se edita |
+| ¿Qué no puede saltarse el agente? | [`harness/hooks.md`](./harness/hooks.md) | se añade o cambia un hook |
 | ¿Con qué herramientas externas cuenta el agente? | [`harness/mcp.md`](./harness/mcp.md) | se añade o actualiza un servidor |
 | ¿Qué puede hacer el agente sin preguntar? | [`harness/permisos.md`](./harness/permisos.md) | cambia la configuración de una herramienta |
 

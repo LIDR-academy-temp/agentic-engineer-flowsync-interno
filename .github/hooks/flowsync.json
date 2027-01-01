@@ -12,6 +12,13 @@
         "bash": "node scripts/hooks/comandos.mjs",
         "timeoutSec": 30
       }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/comprobaciones.mjs",
+        "timeoutSec": 300
+      }
     ]
   }
 }

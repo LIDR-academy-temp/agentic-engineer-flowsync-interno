@@ -21,6 +21,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/hooks/comprobaciones.mjs\"",
+            "timeout": 300
+          }
+        ]
+      }
     ]
   }
 }
