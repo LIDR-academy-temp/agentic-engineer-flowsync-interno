@@ -14,6 +14,12 @@ export const TASK_STATUSES = ['pending', 'in_progress', 'done'] as const
 export type TaskStatus = (typeof TASK_STATUSES)[number]
 
 /**
+ * Por quién se puede acotar la lista: solo por la cuenta que la pide. No hay
+ * forma de nombrar a otra persona.
+ */
+export const TASK_ASSIGNEE_FILTERS = ['me'] as const
+
+/**
  * Lo que devuelve la lista cuando no se pide ningún filtro. No es «todas»: lo
  * hecho queda fuera, que es justo el motivo por el que existe el filtro.
  *

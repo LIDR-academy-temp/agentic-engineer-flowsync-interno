@@ -16,7 +16,7 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 
 | Método y ruta | Entrada | Controlador | Devuelve |
 |---|---|---|---|
-| `GET /tasks` | `status` en query, opcional | [`TasksController.index`](../../../backend/app/controllers/tasks_controller.ts) | `200` · lista de tareas |
+| `GET /tasks` | `status` y `assignee=me` en query, opcionales | [`TasksController.index`](../../../backend/app/controllers/tasks_controller.ts) | `200` · lista de tareas |
 | `POST /tasks` | `{ "title": "..." }` | [`TasksController.store`](../../../backend/app/controllers/tasks_controller.ts) | `201` · la tarea creada |
 | `GET /tasks/:id` | `today=AAAA-MM-DD` en query, **obligatorio** | [`TasksController.show`](../../../backend/app/controllers/tasks_controller.ts) | `200` · la tarea con vencimiento |
 | `PATCH /tasks/:id/status` | `{ "status": "pending \| in_progress \| done" }` | [`TaskStatusesController.update`](../../../backend/app/controllers/task_statuses_controller.ts) | `200` · la tarea ya cambiada |
@@ -30,6 +30,10 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 
 Toda respuesta con cuerpo va envuelta en `{ "data": ... }` por el serializer de
 [`providers/api_provider.ts`](../../../backend/providers/api_provider.ts).
+
+`GET /tasks` se acota por estado y por responsable, juntos o por separado. Por ejemplo,
+`GET /tasks?assignee=me&status=pending` devuelve las tareas pendientes de la cuenta dueña del token.
+`me` es el único valor de `assignee`: no se pueden pedir las de otra persona.
 
 ### Dos formas de tarea, no una
 
@@ -76,7 +80,7 @@ Sale de [`TaskCommentTransformer`](../../../backend/app/transformers/task_commen
 
 Las once operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
-parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
+parámetro `status` con sus tres valores, el `assignee` con el suyo, el `today` obligatorio, los cuerpos de las escrituras y los
 códigos `200`/`201`/`204`/`401`/`403`/`404`/`422` de cada operación, cada uno con la forma de lo que
 devuelve. El `403` solo lo tienen borrar una tarea y cambiar su título o su fecha, que son cosa de su
 responsable; las comprobaciones van por este orden: `401`, `404`, `403` y `422`. Reasignar no tiene
@@ -127,6 +131,11 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | La lista no lleva vencimiento | Dos transformers separados, no uno con campos opcionales |
 | Acotar por estado | `listTasksValidator` y la rama de `TasksController.index` |
 | Filtro válido sin resultados ≠ filtro inválido | `listTasksValidator` usa `vine.enum`: un estado inventado da 422 y uno válido sin tareas, una lista vacía |
+| Acotar a «Mías», con la cuenta del token y sin cambiar el orden | `TASK_ASSIGNEE_FILTERS` · `models/task.ts`, `listTasksValidator` y `TasksController.index` |
+| Un responsable que no sea `me` da 422; `assignee=` vacío es no filtrar | `listTasksValidator` |
+| «Todo el equipo» y «Mías», en la URL y combinables con el estado | [`components/task-assignee-filter.tsx`](../../../frontend/src/components/task-assignee-filter.tsx) y `pages/tasks-page.tsx` |
+| Con «Mías» sin resultados, el mensaje habla de quien mira; si la lista no carga, no hay mensaje de vacío | `pages/tasks-page.tsx` |
+| Volver de una tarea, también al borrarla, conserva los filtros | La query de la lista viaja en la dirección de la tarea: `components/task-item.tsx` y `pages/task-page.tsx` |
 | Comentar y leer, sin permisos por responsable ni estado | `TaskCommentsController`, dentro del grupo con sesión |
 | Texto del comentario: recortado, no vacío, máximo 2.000 | `createTaskCommentValidator` · `validators/task.ts` |
 | El autor es el de la sesión | `TaskCommentsController.store`: el validador no acepta ese campo |
@@ -145,8 +154,9 @@ En el frontend, la capability vive en [`pages/tasks-page.tsx`](../../../frontend
 [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx),
 [`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx),
 [`components/task-comments.tsx`](../../../frontend/src/components/task-comments.tsx),
-[`components/task-assignee-select.tsx`](../../../frontend/src/components/task-assignee-select.tsx) y
-[`components/task-filter.tsx`](../../../frontend/src/components/task-filter.tsx); las llamadas, todas
+[`components/task-assignee-select.tsx`](../../../frontend/src/components/task-assignee-select.tsx),
+[`components/task-filter.tsx`](../../../frontend/src/components/task-filter.tsx) y
+[`components/task-assignee-filter.tsx`](../../../frontend/src/components/task-assignee-filter.tsx); las llamadas, todas
 en [`lib/api.ts`](../../../frontend/src/lib/api.ts).
 
 ## Cómo se prueba en local
@@ -170,8 +180,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son ocho:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; `comments.spec.ts`, los comentarios; `permissions.spec.ts`, qué puede hacer con una tarea quien no es su responsable; `reassign.spec.ts`, el cambio de responsable; y `people.spec.ts`, la lista de personas. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son diez:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `mine.spec.ts`, el filtro por responsable; `order.spec.ts`, el orden de la lista; `delete.spec.ts`, el borrado; `comments.spec.ts`, los comentarios; `permissions.spec.ts`, qué puede hacer con una tarea quien no es su responsable; `reassign.spec.ts`, el cambio de responsable; y `people.spec.ts`, la lista de personas. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:
@@ -205,6 +215,7 @@ curl -s -X POST http://localhost:3333/api/v1/tasks \
 # 3. La lista, sin filtro y acotada
 curl -s http://localhost:3333/api/v1/tasks -H "Authorization: Bearer $TOKEN"
 curl -s "http://localhost:3333/api/v1/tasks?status=pending" -H "Authorization: Bearer $TOKEN"
+curl -s "http://localhost:3333/api/v1/tasks?assignee=me" -H "Authorization: Bearer $TOKEN"
 
 # 4. Una tarea suelta — el día de referencia es obligatorio
 curl -s "http://localhost:3333/api/v1/tasks/1?today=2026-08-20" -H "Authorization: Bearer $TOKEN"
@@ -237,7 +248,8 @@ migration:fresh`.
 cd frontend && npm install && npm run dev       # http://localhost:5173
 ```
 
-La lista está en `/tasks`, una tarea en `/tasks/:id`, y el filtro viaja en la URL como `?status=`.
+La lista está en `/tasks`, una tarea en `/tasks/:id`, y los filtros viajan en la URL como `?status=` y
+`?assignee=me`.
 **El frontend no tiene runner de tests instalado**, así que lo que ocurre en la interfaz solo se
 puede comprobar a mano.
 

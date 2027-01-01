@@ -52,6 +52,7 @@ const FIELD_LABELS: Record<string, string> = {
   today: 'el día de hoy',
   body: 'el comentario',
   assigneeId: 'el responsable',
+  assignee: 'el filtro por responsable',
 }
 
 const label = (field?: string) => FIELD_LABELS[field ?? ''] ?? 'el campo'
@@ -100,6 +101,12 @@ function translate(error: BackendError): string {
         ? 'No hemos podido determinar qué día es hoy. Recarga la página.'
         : 'Esa fecha no existe. Revisa el día, el mes y el año.'
     case 'enum': {
+      // El filtro por responsable se elige con un botón, no tecleando su valor:
+      // enseñar los válidos («me») no le diría nada a nadie.
+      if (field === 'assignee') {
+        return `El filtro por responsable que has pedido no es válido.`
+      }
+
       // Este mensaje tiene que sonar a «lo que has pedido no existe» y nunca a
       // «no hay nada de eso»: confundir las dos cosas es exactamente el fallo
       // silencioso que el filtro por estado tiene que evitar. El `default` de
@@ -245,18 +252,25 @@ export function logout(token: string): Promise<void> {
 }
 
 /**
- * La lista del equipo: una sola, la misma para todos, ya ordenada por la API.
+ * La lista del equipo, ya ordenada por la API. Es la misma para todos; con
+ * `assignee=me` llega acotada a las tareas de quien la pide.
  *
- * `status` se declara `string` a secas y no `TaskStatus` a propósito: el valor
- * puede venir de la URL, que la escribe cualquiera. Quien dictamina si es un
- * estado válido es el backend, no el tipo — colar aquí un `as TaskStatus`
- * sería fingir una certeza que no tenemos y cerrar el camino del 422.
+ * Los filtros se declaran `string` a secas y no `TaskStatus` o `'me'` a
+ * propósito: el valor puede venir de la URL, que la escribe cualquiera. Quien
+ * dictamina si es válido es el backend, no el tipo — colar aquí un `as` sería
+ * fingir una certeza que no tenemos y cerrar el camino del 422.
  *
- * Sin `status` la ruta va pelada, que es la ausencia de filtro. Un `?status=`
- * vacío no es lo mismo y por eso no se genera nunca.
+ * Solo viajan los filtros que tienen valor; sin ninguno la ruta va pelada. Un
+ * `?status=` vacío no es lo mismo y por eso no se genera nunca.
  */
-export function listTasks(token: string, status?: string): Promise<Task[]> {
-  const query = status ? `?${new URLSearchParams({ status })}` : ''
+export function listTasks(
+  token: string,
+  { status, assignee }: { status?: string; assignee?: string } = {},
+): Promise<Task[]> {
+  const params = new URLSearchParams()
+  if (status) params.set('status', status)
+  if (assignee) params.set('assignee', assignee)
+  const query = params.size > 0 ? `?${params}` : ''
 
   return request<{ data: Task[] }>(`/api/v1/tasks${query}`, { token }).then(
     (response) => response.data,

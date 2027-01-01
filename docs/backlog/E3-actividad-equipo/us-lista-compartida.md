@@ -22,6 +22,7 @@
 DADO que dos personas distintas del espacio abren la aplicación
 CUANDO las dos miran la lista sin tocar nada
 ENTONCES ven exactamente el mismo conjunto de tareas.
+Y solo deja de ser así si una elige «Mías», que acota la lista para ella y no cambia la de la otra.
 
 **CA-2 — No hay tareas privadas**
 DADO que otra persona crea una tarea y se la asigna a sí misma

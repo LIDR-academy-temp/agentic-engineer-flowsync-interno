@@ -110,11 +110,11 @@ ENTONCES se me muestra el mensaje de que no hay tareas en ese estado, no un erro
 
 ### Límites y criterios negativos
 
-**CA-15 — El estado es la única dimensión de filtrado**
+**CA-15 — Se acota por estado y por «Mías»**
 DADO que estoy en la lista
 CUANDO busco opciones para acotar lo que veo
-ENTONCES la única disponible es el estado
-Y no existe ninguna forma de filtrar por responsable.
+ENTONCES puedo acotar por estado y elegir entre «Todo el equipo» y «Mías», combinados
+Y no existe ninguna forma de filtrar por otra persona.
 
 **CA-16 — Un solo estado a la vez** · **[PROPUESTO]**
 DADO que estoy filtrando por «Pendiente»

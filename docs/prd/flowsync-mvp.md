@@ -89,7 +89,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 3. Tres estados fijos y no configurables: **Pendiente · En curso · Hecho**.
 4. Cambiar el estado desde la propia lista, en un gesto.
 5. La lista se mantiene fresca sola mientras está abierta.
-6. Filtro por estado, única dimensión de filtrado (en revisión, RF-26).
+6. Filtro por estado (RF-20), combinable con «Mías», las tareas de quien mira (RF-26).
 7. Editar, reasignar y borrar tareas. Cambiar el título o la fecha, y borrar, son cosa solo de su responsable (RF-25).
 8. Las tareas hechas salen de la vista por defecto.
 9. Fecha de vencimiento **opcional**, fuera de la vista principal.
@@ -134,7 +134,7 @@ El episodio que motiva el producto es un solapamiento a nivel de **módulo**, pe
 | Épica | Qué agrupa |
 |---|---|
 | **E1 · Cuentas y acceso** | Registro, inicio y cierre de sesión, y protección del espacio compartido frente a visitantes sin sesión. |
-| **E2 · Gestión de tareas** | Crear, editar, reasignar, borrar y cambiar de estado una tarea, incluidas la fecha de vencimiento opcional con su regla de vencimiento, y el filtrado de la lista por estado. |
+| **E2 · Gestión de tareas** | Crear, editar, reasignar, borrar y cambiar de estado una tarea, incluidas la fecha de vencimiento opcional con su regla de vencimiento, y el filtrado de la lista por estado y por responsable («Mías»). |
 | **E3 · Actividad del equipo** | La lista compartida que responde «quién está en qué», con actualización automática sin refrescar y sin señales de presencia. |
 
 ---
@@ -195,7 +195,7 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 *Aceptación:* la lista no muestra fechas ni marcas de vencimiento; al abrir una tarea vencida, su condición de vencida es evidente sin cálculo mental.
 
 **RF-20 — Filtrar por estado.** Debe poder filtrarse la lista por estado, para centrarse en lo pendiente.
-*Aceptación:* el filtro es la única dimensión de filtrado disponible; no existe filtro por responsable. *En revisión desde el 1 ene 2027 (RF-26).*
+*Aceptación:* el filtro acota la lista a un solo estado a la vez y se combina con el filtro por responsable (RF-26).
 
 **RF-21 — Las tareas hechas no ocupan la vista.** Por defecto, las tareas en estado «Hecho» no aparecen en la lista, pero deben seguir siendo consultables.
 *Aceptación:* al marcar una tarea como hecha, desaparece de la vista por defecto; sigue siendo accesible mediante el filtro por estado.
@@ -210,15 +210,15 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 
 *Por qué cambia el alcance:* alguien borró la tarea de otra persona, y el borrado no se puede deshacer. Siguen fuera los roles y la jerarquía.
 
-**RF-26 — Filtrar por responsable** *(añadido en la revisión del 1 ene 2027).* Debe poder acotarse la lista según quién lleva cada tarea. Puede cambiar lo que dice RF-20 sobre el estado como única dimensión.
-*Aceptación:* se define al cerrar su requisito.
+**RF-26 — Filtrar por responsable** *(añadido en la revisión del 1 ene 2027).* Debe poder acotarse la lista según quién lleva cada tarea. Cambia RF-20: ya no se filtra solo por estado.
+*Aceptación:* la lista ofrece «Todo el equipo», por defecto, y «Mías», las tareas cuyo responsable es quien mira; se combina con el filtro por estado y se conserva al volver de una tarea. No se puede filtrar por otra persona.
 
 *Por qué cambia el alcance:* con la lista crecida, encontrar las tareas propias mirando ya no funciona. Sigue sin haber vistas separadas ni actividad por persona.
 
 ### E3 · Actividad del equipo
 
-**RF-16 — Lista compartida única.** Debe existir una sola lista con todas las tareas del espacio, idéntica para todos.
-*Aceptación:* dos personas distintas ven el mismo conjunto de tareas; no hay vistas privadas ni contenido oculto por usuario.
+**RF-16 — Lista compartida única.** Debe existir una sola lista con todas las tareas del espacio, la misma para todos.
+*Aceptación:* sin el filtro «Mías», dos personas distintas ven el mismo conjunto de tareas; no hay vistas privadas ni contenido oculto por usuario. «Mías» (RF-26) solo acota la lista para quien lo pide.
 
 **RF-17 — Responder «quién está en qué» de un vistazo.** Cada tarea de la lista debe mostrar, sin abrirla, su título, su responsable y su estado.
 *Aceptación:* alguien que abre la aplicación puede enumerar en qué está trabajando cada miembro sin hacer clic en ninguna tarea.
@@ -333,13 +333,13 @@ Del PA-3 en adelante, los puntos proceden de una revisión adversarial del propi
 
 **PA-2 — Papelera o deshacer.** RF-12 borra de forma irreversible y lo compensa con una confirmación. Desde RF-25 solo borra una tarea su responsable, lo que evita borrar por error el trabajo de otra persona, pero no recupera lo borrado. Es aceptable para un caso de estudio; para uso real habría que revisarlo.
 
-**PA-3 — Cómo se ordena y se agrupa la lista.** RF-17 promete que alguien pueda enumerar en qué trabaja cada miembro sin abrir nada. Sin embargo, ningún requisito fija el orden de la lista, no existe agrupación por persona y RF-20 descarta el filtro por responsable. Con las 200 tareas de RNF-5, la promesa no se sostiene: responder «quién está en qué» obliga a recorrer la lista entera filtrando nombres a ojo. Es la decisión que más condiciona si el producto responde su propia pregunta.
-*Para decidirlo hace falta:* fijar una regla de orden por defecto, decidir si la lista se agrupa por persona y revisar si el filtro por responsable debe volver — o si el tamaño real de uso lo hace innecesario. Conviene decidirlo con una lista poblada delante, no en abstracto.
+**PA-3 — Cómo se ordena y se agrupa la lista.** RF-17 promete que alguien pueda enumerar en qué trabaja cada miembro sin abrir nada. Sin embargo, ningún requisito fija el orden de la lista, no existe agrupación por persona y el filtro por responsable solo ofrece «Mías» (RF-26): sirve para las tareas propias, no para las de otra persona. Con las 200 tareas de RNF-5, la promesa no se sostiene: responder «quién está en qué» obliga a recorrer la lista entera filtrando nombres a ojo. Es la decisión que más condiciona si el producto responde su propia pregunta.
+*Para decidirlo hace falta:* fijar una regla de orden por defecto, decidir si la lista se agrupa por persona y revisar si hace falta filtrar también por otra persona — o si el tamaño real de uso lo hace innecesario. Conviene decidirlo con una lista poblada delante, no en abstracto.
 
 **PA-4 — Cuántas tareas «En curso» tiene sentido que tenga una persona.** RF-8 convierte «En curso» en la única señal que el producto existe para transmitir, pero nada limita cuántas puede acumular alguien a la vez. Si cada persona tiene cuatro, la respuesta a «¿en qué estás?» deja de ser una respuesta. La pregunta original es singular; el producto admite N.
 *Para decidirlo hace falta:* elegir entre no hacer nada, un límite blando con aviso, o destacar una sola tarea como foco actual. Depende de cómo trabaje realmente el equipo, dato del que hoy no disponemos.
 
-**PA-5 — El supuesto de la cola propia no lo verifica nadie.** La sección 3 afirma que la lista es la cola de trabajo de cada persona, y de ahí sale todo el intercambio de valor. El alcance retira la vista «lo mío» y el filtro por responsable, que son precisamente las lentes que harían cierta esa afirmación. Además, ningún requisito ni ninguna métrica comprueba si la gente usa FlowSync para decidir qué hacer a continuación. Es la viga maestra del producto y es lo único que nadie observa.
+**PA-5 — El supuesto de la cola propia no lo verifica nadie.** La sección 3 afirma que la lista es la cola de trabajo de cada persona, y de ahí sale todo el intercambio de valor. El alcance retira la vista «lo mío»; el filtro «Mías» (RF-26) ya ofrece esa lente dentro de la lista única, pero hay que elegirlo y no dice si se usa. Además, ningún requisito ni ninguna métrica comprueba si la gente usa FlowSync para decidir qué hacer a continuación. Es la viga maestra del producto y es lo único que nadie observa.
 *Para decidirlo hace falta:* definir qué observación bastaría para dar el supuesto por bueno o por falso, y resolver si la lente personal vuelve. Ligado a PA-3.
 
 **PA-6 — Tres superficies que la planificación cuenta como cero.** Los nueve puntos del alcance describen una lista, pero los requisitos exigen además abrir una tarea (RF-11, RF-13, RF-15), elegir a una persona entre todas las registradas (RF-10) y advertir de que los datos pueden no estar frescos (RNF-4). Son tres superficies con estados propios. La primera nace de la condición (b) de la fecha de vencimiento; **la fecha se queda dentro y no se discute** — lo que hay que corregir es la estimación, que hoy da por supuesto que la vertical es solo la lista.

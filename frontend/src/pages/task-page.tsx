@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import {
   AlertCircleIcon,
   ArrowLeftIcon,
@@ -45,6 +45,10 @@ export function TaskPage() {
   const { id } = useParams()
   const { token, user } = useAuth()
   const navigate = useNavigate()
+  // La dirección de la tarea trae los filtros de la lista desde la que se abrió,
+  // y toda vuelta a ella los conserva.
+  const { search } = useLocation()
+  const listPath = { pathname: '/tasks', search }
 
   const [task, setTask] = useState<TaskDetail | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -194,7 +198,7 @@ export function TaskPage() {
     }
 
     // `replace` para que «Atrás» no regrese a la tarea borrada.
-    navigate('/tasks', { replace: true, state: { deletedTitle: task.title } })
+    navigate(listPath, { replace: true, state: { deletedTitle: task.title } })
   }
 
   const saveAssignee = async (assigneeId: number) => {
@@ -243,7 +247,7 @@ export function TaskPage() {
       <header className="bg-background border-b">
         <div className="mx-auto flex max-w-3xl items-center gap-4 p-4">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/tasks">
+            <Link to={listPath}>
               <ArrowLeftIcon />
               Volver a las tareas
             </Link>
@@ -259,7 +263,7 @@ export function TaskPage() {
             <AlertDescription className="flex flex-col items-start gap-3">
               <span>Esta tarea ya no existe</span>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/tasks">Volver a la lista</Link>
+                <Link to={listPath}>Volver a la lista</Link>
               </Button>
             </AlertDescription>
           </Alert>
@@ -269,7 +273,7 @@ export function TaskPage() {
             <AlertDescription className="flex flex-col items-start gap-3">
               <span>{loadError}</span>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/tasks">Volver a la lista</Link>
+                <Link to={listPath}>Volver a la lista</Link>
               </Button>
             </AlertDescription>
           </Alert>

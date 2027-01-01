@@ -89,7 +89,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | 3 | Tres estados fijos | Pendiente · En curso · Hecho. No configurables. «En curso» es la única señal que el producto existe para transmitir |
 | 4 | Cambiar el estado desde la lista | En un gesto, sin abrir nada, sin confirmar, sin campos obligatorios |
 | 5 | La lista se mantiene fresca sola | Mientras está abierta, refleja los cambios del equipo sin refrescar ni preguntar. Es lo único que separa a FlowSync de un tablero compartido cualquiera |
-| 6 | Filtro por estado | Para centrarse en lo pendiente. Única dimensión de filtrado |
+| 6 | Filtro por estado | Para centrarse en lo pendiente. Se combina con el filtro «Mías», las tareas de quien mira (RF-26) |
 | 7 | Editar y borrar cualquier tarea | Roles planos. Coger la tarea de otro es cambiarle el responsable: es una consecuencia del modelo, no una funcionalidad aparte |
 | 8 | Las tareas hechas salen de la vista por defecto | Si se acumulan, el tablero deja de leerse de un vistazo y la señal se ahoga en histórico |
 | 9 | Fecha de vencimiento, opcional | Permite ver de un vistazo qué se ha pasado de plazo. Incluida bajo dos condiciones que forman parte del acuerdo: **(a) opcional de verdad** — crear una tarea sin fecha es el camino por defecto, no un atajo; **(b) fuera de la vista principal** — se consulta y se fija al abrir la tarea, no compite con el estado en la lista. Regla de negocio asociada, la única no trivial del MVP: **una tarea solo está vencida si no está hecha** |
@@ -119,7 +119,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Etiquetas, áreas o proyectos | Serían la respuesta al riesgo de solapamiento por módulo, y aun así fuera: son el primer paso hacia la configuración |
 | Búsqueda | La lista de un equipo de 6 cabe en una pantalla. Buscar resuelve un problema de escala que no tenemos |
 | Histórico, auditoría, «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto. Las dos decisiones que el producto debe soportar las resuelve la foto actual, no el registro de lo ocurrido |
-| Vista «lo mío» / filtro por responsable | Con 6 personas, encuentras tus tareas mirando. Una sola dimensión de filtro |
+| Vista «lo mío» aparte de la lista | Sigue habiendo una sola lista; el filtro «Mías» solo la acota (RF-26) |
 | Estados configurables | Configurar es el rollo |
 
 ### 5.2 Supuestos declarados, no construidos

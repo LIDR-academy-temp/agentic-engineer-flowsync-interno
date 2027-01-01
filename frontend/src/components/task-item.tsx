@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { ChevronRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -23,6 +23,9 @@ type TaskItemProps = {
  * están siempre a la vista, que es justo lo que pide el criterio.
  */
 export function TaskItem({ task, onChangeStatus, isBusy }: TaskItemProps) {
+  // Los filtros de la lista viajan con la tarea, para poder volver a ellos.
+  const { search } = useLocation()
+
   return (
     <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-3">
@@ -41,7 +44,7 @@ export function TaskItem({ task, onChangeStatus, isBusy }: TaskItemProps) {
               aparece al acercar el ratón, quien no lo acerque nunca sabrá que
               hay algo dentro — y la fecha de vencimiento vive justo ahí. */}
           <Link
-            to={`/tasks/${task.id}`}
+            to={{ pathname: `/tasks/${task.id}`, search }}
             className="flex items-center gap-1 font-medium hover:underline"
           >
             <span className="truncate">{task.title}</span>

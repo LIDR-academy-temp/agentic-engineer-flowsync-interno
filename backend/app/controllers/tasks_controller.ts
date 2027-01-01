@@ -1,4 +1,4 @@
-import Task, { DEFAULT_LIST_STATUSES, TASK_STATUSES } from '#models/task'
+import Task, { DEFAULT_LIST_STATUSES, TASK_ASSIGNEE_FILTERS, TASK_STATUSES } from '#models/task'
 import {
   createTaskValidator,
   listTasksValidator,
@@ -27,10 +27,10 @@ import {
 @ApiBearerAuth()
 export default class TasksController {
   /**
-   * La lista del espacio: una sola, la misma para todo el mundo, sin filtrar
-   * por quién la pide. El responsable va precargado en la misma consulta —
-   * es el 100 % de los accesos y resolverlo tarea a tarea sería el error caro
-   * y evidente aquí.
+   * La lista del espacio: una sola, la misma para todo el mundo. No hay vistas
+   * privadas; quien la pide solo puede acotarla a lo suyo. El responsable va
+   * precargado en la misma consulta — es el 100 % de los accesos y resolverlo
+   * tarea a tarea sería el error caro y evidente aquí.
    *
    * Admite acotarse por estado, y aquí hay tres caminos que no se cruzan:
    * un estado válido devuelve solo el suyo (aunque no haya ninguna, y eso es
@@ -39,19 +39,30 @@ export default class TasksController {
    * validador lo corta antes con un 422. Devolverlo vacío sería el fallo
    * silencioso que esta lista no se puede permitir.
    *
+   * Y por responsable, que se suma al estado: `assignee=me` deja las tareas de
+   * la cuenta dueña del token, que es la única de la que se puede pedir. El
+   * orden es el mismo con y sin él.
+   *
    * Acotar es solo lectura: ninguna tarea cambia por consultarla.
    */
   @ApiOperation({
     summary: 'La lista compartida del espacio',
     description:
-      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, primero las que están en curso y, dentro de cada grupo, de la más reciente a la más antigua, sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.',
+      'Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance sin `assignee`; con `assignee=me`, solo las tareas de la cuenta dueña del token. Siempre primero las que están en curso y, dentro de cada grupo, de la más reciente a la más antigua, sin paginar. Sin `status`, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.',
   })
   @ApiQuery({
     name: 'status',
     required: false,
     enum: [...TASK_STATUSES],
     description:
-      'Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.',
+      'Acota la lista a un estado. Se combina con `assignee`. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.',
+  })
+  @ApiQuery({
+    name: 'assignee',
+    required: false,
+    enum: [...TASK_ASSIGNEE_FILTERS],
+    description:
+      'Con `me`, acota la lista a las tareas cuyo responsable es la cuenta dueña del token. No se puede filtrar por otra persona. Sin él, o vacío, llegan las de todo el equipo. Cualquier otro valor se rechaza con un 422.',
   })
   @ApiResponse({
     status: 200,
@@ -66,13 +77,19 @@ export default class TasksController {
   })
   @ApiResponse({
     status: 422,
-    description: 'El estado pedido no existe. No se devuelve ninguna tarea.',
+    description:
+      'El estado o el filtro por responsable pedidos no existen. No se devuelve ninguna tarea.',
     type: () => ValidationErrorResponse,
   })
-  async index({ request, serialize }: HttpContext) {
-    const { status } = await request.validateUsing(listTasksValidator)
+  async index({ request, auth, serialize }: HttpContext) {
+    const { status, assignee } = await request.validateUsing(listTasksValidator)
 
     const query = Task.query().preload('assignee').withCount('comments')
+
+    if (assignee) {
+      // La cuenta sale del token, nunca de la petición.
+      query.where('assigneeId', auth.getUserOrFail().id)
+    }
 
     if (status) {
       query.where('status', status)

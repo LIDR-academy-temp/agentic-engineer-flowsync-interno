@@ -1,5 +1,5 @@
 import vine from '@vinejs/vine'
-import { TASK_STATUSES } from '#models/task'
+import { TASK_ASSIGNEE_FILTERS, TASK_STATUSES } from '#models/task'
 import type { DateTime } from 'luxon'
 
 const taskTitle = () => vine.string().trim().minLength(1).maxLength(200)
@@ -50,16 +50,22 @@ export const createTaskCommentValidator = vine.create({
 })
 
 /**
- * El estado por el que se acota la lista. `optional()` es lo que mantiene
- * separados los dos caminos que nunca deben juntarse: no pedir filtro es una
- * cosa, y pedir uno que no existe es otra que termina en 422 señalando el
- * campo. Un estado inventado jamás sale por aquí como lista vacía.
+ * Por qué se acota la lista: estado y responsable. `optional()` es lo que
+ * mantiene separados los dos caminos que nunca deben juntarse: no pedir filtro
+ * es una cosa, y pedir uno que no existe es otra que termina en 422 señalando
+ * el campo. Un valor inventado jamás sale por aquí como lista vacía.
  *
  * Llega por query string y no por cuerpo, pero se valida igual: el validador
  * corre sobre `request.all()`, que mezcla ambos.
  */
 export const listTasksValidator = vine.create({
   status: vine.enum(TASK_STATUSES).optional(),
+  // `?assignee=` vacío es no haber puesto el filtro; Vine, por sí solo, lo
+  // daría por un valor que no existe.
+  assignee: vine
+    .enum(TASK_ASSIGNEE_FILTERS)
+    .parse((value) => (value === '' ? undefined : value))
+    .optional(),
 })
 
 /**

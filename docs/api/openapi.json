@@ -518,7 +518,7 @@
     "/api/v1/tasks": {
       "get": {
         "summary": "La lista compartida del espacio",
-        "description": "Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance, primero las que están en curso y, dentro de cada grupo, de la más reciente a la más antigua, sin paginar. Sin acotar, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.",
+        "description": "Devuelve el mismo conjunto para cualquier cuenta que pida el mismo alcance sin `assignee`; con `assignee=me`, solo las tareas de la cuenta dueña del token. Siempre primero las que están en curso y, dentro de cada grupo, de la más reciente a la más antigua, sin paginar. Sin `status`, el alcance son las pendientes y las que están en curso; las hechas se quedan fuera y solo se alcanzan pidiéndolas por su estado. Cada tarea trae cuántos comentarios tiene. No informa del vencimiento, y por eso no pide día de referencia.",
         "tags": [
           "Tasks"
         ],
@@ -544,7 +544,7 @@
             }
           },
           "422": {
-            "description": "El estado pedido no existe. No se devuelve ninguna tarea.",
+            "description": "El estado o el filtro por responsable pedidos no existen. No se devuelve ninguna tarea.",
             "content": {
               "application/json": {
                 "schema": {
@@ -557,9 +557,21 @@
         "parameters": [
           {
             "in": "query",
+            "name": "assignee",
+            "required": false,
+            "description": "Con `me`, acota la lista a las tareas cuyo responsable es la cuenta dueña del token. No se puede filtrar por otra persona. Sin él, o vacío, llegan las de todo el equipo. Cualquier otro valor se rechaza con un 422.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "me"
+              ]
+            }
+          },
+          {
+            "in": "query",
             "name": "status",
             "required": false,
-            "description": "Acota la lista a un estado. El estado es la única dimensión por la que se puede acotar. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.",
+            "description": "Acota la lista a un estado. Se combina con `assignee`. Sin él llegan `pending` e `in_progress`. Un valor fuera de estos tres se rechaza con un 422.",
             "schema": {
               "type": "string",
               "enum": [

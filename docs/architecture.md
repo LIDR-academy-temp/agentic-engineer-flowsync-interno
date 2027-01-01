@@ -61,7 +61,7 @@ C4Container
 
 - **Validadores** ([`backend/app/validators/`](../backend/app/validators/)) — VineJS 4 con
   `vine.create()`, consumidos con `request.validateUsing(...)`. `user.ts` cubre registro y
-  login; `task.ts` cubre la creación, la edición del título, el cambio de responsable, el filtro por estado, el cambio de estado, el día de
+  login; `task.ts` cubre la creación, la edición del título, el cambio de responsable, el filtro por estado, el filtro por responsable, el cambio de estado, el día de
   referencia, la fecha de vencimiento y el texto de un comentario.
 
 - **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User`, `Task` y `TaskComment`.

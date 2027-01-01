@@ -7,6 +7,7 @@ import { useAuth } from '@/auth/use-auth'
 import { useAuthForm } from '@/auth/use-auth-form'
 import { TaskItem } from '@/components/task-item'
 import { TaskFilter } from '@/components/task-filter'
+import { TaskAssigneeFilter } from '@/components/task-assignee-filter'
 import { FieldError } from '@/components/field-error'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -30,18 +31,22 @@ export function TasksPage() {
   const { isSubmitting, formError, fieldErrors, submit, failWith } =
     useAuthForm(FIELDS)
 
-  // El filtro vive en la URL y no en un estado interno: así se comparte por
-  // enlace, el botón «atrás» del navegador lo deshace, y llegar con un estado
+  // Los filtros viven en la URL y no en un estado interno: así se comparten por
+  // enlace, el botón «atrás» del navegador los deshace, y llegar con un valor
   // que no existe es un caso alcanzable de verdad y no una hipótesis. No se
-  // guarda en ninguna otra parte — al entrar limpio a /tasks no hay filtro.
+  // guardan en ninguna otra parte — al entrar limpio a /tasks no hay filtro.
   const [searchParams, setSearchParams] = useSearchParams()
   const statusParam = searchParams.get('status')
+  const assigneeParam = searchParams.get('assignee')
 
   const [tasks, setTasks] = useState<Task[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
-  // El filtro pedido no existe. Va aparte de `loadError` a propósito: son dos
+  // Un filtro pedido no existe. Va aparte de `loadError` a propósito: son dos
   // finales distintos y compartirlos es justo lo que hay que evitar.
-  const [invalidFilter, setInvalidFilter] = useState<string | null>(null)
+  const [invalidFilter, setInvalidFilter] = useState<{
+    message: string
+    onAssignee: boolean
+  } | null>(null)
   // Cuántas tareas hechas hay, para distinguir «el espacio está vacío» de
   // «no queda nada abierto». Solo se resuelve cuando hace falta.
   const [doneCount, setDoneCount] = useState<number | null>(null)
@@ -55,9 +60,9 @@ export function TasksPage() {
   const [pendingIds, setPendingIds] = useState<ReadonlySet<number>>(new Set())
 
   /**
-   * El mismo predicado que aplica el servidor. Tenerlo también aquí es lo que
-   * permite que un cambio de estado saque la fila de la vista en el acto, sin
-   * volver a pedir la lista.
+   * El mismo predicado de estado que aplica el servidor. Tenerlo también aquí es
+   * lo que permite que un cambio de estado saque la fila de la vista en el acto,
+   * sin volver a pedir la lista. Por responsable solo filtra la API.
    */
   const matchesFilter = useCallback(
     (status: TaskStatus) =>
@@ -80,7 +85,10 @@ export function TasksPage() {
     setStatusError(null)
 
     api
-      .listTasks(token, statusParam ?? undefined)
+      .listTasks(token, {
+        status: statusParam ?? undefined,
+        assignee: assigneeParam ?? undefined,
+      })
       .then(async (loaded) => {
         if (cancelled) return
         setTasks(loaded)
@@ -89,20 +97,28 @@ export function TasksPage() {
         // distintas: que no hay nada, o que ya está todo hecho. Decir la
         // primera cuando la verdad es la segunda le cuenta al equipo que no ha
         // hecho nada. Una segunda consulta, y solo en este caso, lo resuelve.
-        if (statusParam || loaded.length > 0) return
+        if (statusParam || assigneeParam || loaded.length > 0) return
 
-        const done = await api.listTasks(token, 'done').catch(() => [])
+        const done = await api
+          .listTasks(token, { status: 'done' })
+          .catch(() => [])
         if (!cancelled) setDoneCount(done.length)
       })
       .catch((error: unknown) => {
         if (cancelled) return
         setTasks([])
 
-        // El 422 sobre `status` es el filtro inventado, y tiene su propio
+        // El 422 sobre un filtro es un valor inventado, y tiene su propio
         // final: nunca se convierte en una lista vacía.
-        if (error instanceof ApiError && error.fieldErrors.status) {
-          setInvalidFilter(error.fieldErrors.status)
-          return
+        if (error instanceof ApiError) {
+          const { status, assignee } = error.fieldErrors
+          if (status || assignee) {
+            setInvalidFilter({
+              message: [status, assignee].filter(Boolean).join(' '),
+              onAssignee: Boolean(assignee),
+            })
+            return
+          }
         }
 
         setLoadError(
@@ -115,7 +131,7 @@ export function TasksPage() {
     return () => {
       cancelled = true
     }
-  }, [token, statusParam])
+  }, [token, statusParam, assigneeParam])
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -135,10 +151,14 @@ export function TasksPage() {
     )
   }, [deletedTitle, location.pathname, location.search, navigate])
 
-  const handleFilter = (status: TaskStatus | null) => {
-    // Quitar el filtro es borrar el parámetro, no poner uno que diga «todas»:
-    // la vista por defecto es la ausencia de filtro, no un filtro más.
-    setSearchParams(status ? { status } : {})
+  // Cada filtro cambia solo su parámetro y conserva el otro. Quitarlo es borrar
+  // el parámetro, no poner uno que diga «todas»: la vista por defecto es la
+  // ausencia de filtro, no un filtro más.
+  const setFilter = (name: 'status' | 'assignee', value: string | null) => {
+    const next = new URLSearchParams(searchParams)
+    if (value) next.set(name, value)
+    else next.delete(name)
+    setSearchParams(next)
   }
 
   const handleCreate = (event: React.FormEvent) => {
@@ -163,7 +183,10 @@ export function TasksPage() {
 
       // Toda tarea nace pendiente, así que con el filtro puesto en otro estado
       // el formulario parecería no hacer nada. Se dice dónde ha ido a parar.
-      if (!matchesFilter(created.status)) {
+      // Con un responsable que no existe no hay vista de la que quedarse fuera:
+      // ya está el aviso de filtro no válido.
+      const unknownAssignee = Boolean(assigneeParam) && assigneeParam !== 'me'
+      if (!unknownAssignee && !matchesFilter(created.status)) {
         setNotice(
           `«${created.title}» se ha creado como pendiente, así que no aparece en esta vista.`,
         )
@@ -215,9 +238,11 @@ export function TasksPage() {
 
           // Si era la única fila, el estado vacío necesita saber cuántas hechas
           // hay, y la carga inicial solo lo pregunta cuando llega vacía.
-          if (!statusParam) {
+          if (!statusParam && !assigneeParam) {
             setDoneCount(null)
-            const done = await api.listTasks(token, 'done').catch(() => [])
+            const done = await api
+              .listTasks(token, { status: 'done' })
+              .catch(() => [])
             setDoneCount(done.length)
           }
           return
@@ -243,7 +268,7 @@ export function TasksPage() {
         })
       }
     },
-    [matchesFilter, pendingIds, statusParam, token],
+    [assigneeParam, matchesFilter, pendingIds, statusParam, token],
   )
 
   // Lo que se pinta no es lo que trajo la API sino lo que sigue cumpliendo el
@@ -321,8 +346,15 @@ export function TasksPage() {
           <FieldError id="title-error" message={fieldErrors.title} />
         </form>
 
-        <div className="mb-6">
-          <TaskFilter value={statusParam} onChange={handleFilter} />
+        <div className="mb-6 flex flex-wrap justify-between gap-3">
+          <TaskFilter
+            value={statusParam}
+            onChange={(status) => setFilter('status', status)}
+          />
+          <TaskAssigneeFilter
+            value={assigneeParam}
+            onChange={(assignee) => setFilter('assignee', assignee)}
+          />
         </div>
 
         {(formError || statusError || loadError) && (
@@ -357,13 +389,15 @@ export function TasksPage() {
             <AlertCircleIcon />
             <AlertDescription className="flex flex-col items-start gap-3">
               <span>
-                {invalidFilter} Por eso no ves ninguna tarea: no es que el
-                equipo no tenga trabajo en ese estado.
+                {invalidFilter.message}{' '}
+                {invalidFilter.onAssignee
+                  ? 'Por eso no ves ninguna tarea: no significa que no haya ninguna.'
+                  : 'Por eso no ves ninguna tarea: no es que el equipo no tenga trabajo en ese estado.'}
               </span>
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => handleFilter(null)}
+                onClick={() => setSearchParams({})}
               >
                 Volver a la vista por defecto
               </Button>
@@ -380,6 +414,23 @@ export function TasksPage() {
               />
             ))}
           </ul>
+        ) : assigneeParam === 'me' ? (
+          // Vacía por «Mías»: se habla de quien mira, nunca del equipo. Si la
+          // lista no ha cargado, no se sabe si tiene tareas y no se dice nada.
+          loadError ? null : (
+            <div className="bg-background rounded-lg border p-10 text-center">
+              <p className="font-medium">
+                {statusParam
+                  ? `No tienes ninguna tarea en «${activeStatus ? TASK_STATUS_LABELS[activeStatus] : statusParam}»`
+                  : 'No tienes ninguna tarea pendiente ni en curso'}
+              </p>
+              <p className="text-muted-foreground mx-auto mt-1 max-w-sm text-sm">
+                {statusParam
+                  ? 'Lo ves así por los filtros puestos. Prueba con otro estado o elige «Todo el equipo».'
+                  : 'Lo ves así por el filtro «Mías». Elige «Todo el equipo» para quitarlo.'}
+              </p>
+            </div>
+          )
         ) : statusParam ? (
           // Segundo final: el filtro es válido y ahora mismo no hay nada en
           // ese estado. Es una respuesta legítima, no un fallo.
@@ -416,7 +467,7 @@ export function TasksPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => handleFilter('done')}
+              onClick={() => setFilter('status', 'done')}
             >
               Ver las hechas
             </Button>

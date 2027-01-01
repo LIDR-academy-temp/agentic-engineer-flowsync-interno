@@ -1,6 +1,6 @@
 # Filtrar la lista por responsable
 
-Fila `filtrar-por-responsable` de [`docs/backlog.md`](../../../docs/backlog.md). La fuente es [`requirement.md`](./requirement.md): aquí no se repiten sus decisiones ni sus criterios.
+Fila `filtrar-por-responsable` de [`docs/backlog.md`](../../../../docs/backlog.md). La fuente es [`requirement.md`](./requirement.md): aquí no se repiten sus decisiones ni sus criterios.
 
 ## Why
 
