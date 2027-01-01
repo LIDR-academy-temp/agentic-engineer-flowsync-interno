@@ -19,7 +19,7 @@ Si el servidor `atlassian` no está disponible o falta `docs/harness/atlassian.l
    - **Estado:** muévela a la columna que corresponde a su fase según `docs/jira.md` (`transitionJiraIssue` con `targetStatus`). Si la columna no existe, consulta las transiciones posibles.
    - **Etiquetas:** `flowsync`, `change-<fila>` y `sdd-<fase>` (quita la `sdd-*` anterior).
    - **Comentario:** uno por cambio de fase, con la fase, el change y el commit (`git log -1 --format=%h`).
-4. Tras cada fila: `node scripts/sdd/fase.mjs --hecho jira <fila>`. Solo si Jira aceptó los cambios.
+4. Al final, un solo comando con todas las que hayan quedado bien: `node scripts/sdd/fase.mjs --hecho jira <fila> <fila>…`.
 5. Resume en una línea por fila qué has movido.
 
 Busca las herramientas entre las del servidor `atlassian`. No borres incidencias ni toques las que no lleven la etiqueta `flowsync`.

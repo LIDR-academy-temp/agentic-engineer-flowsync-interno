@@ -2,8 +2,8 @@
  * En qué fase está cada fila del backlog, calculado desde el repo.
  *
  *   node scripts/sdd/fase.mjs                      lista fase, clave y lo que falta sincronizar
- *   node scripts/sdd/fase.mjs --hecho jira <fila>  anota que esa fila ya está sincronizada
- *   node scripts/sdd/fase.mjs --hecho confluence <fila>
+ *   node scripts/sdd/fase.mjs --hecho jira <fila>...  anota que esas filas ya están sincronizadas
+ *   node scripts/sdd/fase.mjs --hecho confluence <fila>...
  *
  * Que lo calcule un script y no el modelo hace que dos personas obtengan lo mismo.
  */
@@ -47,15 +47,15 @@ export function pendientes() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [opcion, destino, nombre] = process.argv.slice(2)
+  const [opcion, destino, ...nombres] = process.argv.slice(2)
   if (opcion === '--hecho') {
-    const fila = filasDelBacklog().find((f) => f.nombre === nombre)
-    if (!fila || !['jira', 'confluence'].includes(destino)) {
-      console.error('Uso: fase.mjs --hecho jira|confluence <fila del backlog>')
+    const filas = nombres.map((nombre) => filasDelBacklog().find((f) => f.nombre === nombre))
+    if (!filas.length || filas.includes(undefined) || !['jira', 'confluence'].includes(destino)) {
+      console.error('Uso: fase.mjs --hecho jira|confluence <fila del backlog>...')
       process.exit(1)
     }
     const ya = sincronizado()
-    ya[destino][nombre] = fase(fila)
+    for (const fila of filas) ya[destino][fila.nombre] = fase(fila)
     mkdirSync(join(raiz, 'docs/harness'), { recursive: true })
     writeFileSync(join(raiz, ESTADO), `${JSON.stringify(ya, null, 2)}\n`)
   } else {

@@ -27,7 +27,10 @@
       "mcp__atlassian__transitionJiraIssue",
       "mcp__atlassian__addOrEditJiraIssueComment",
       "mcp__atlassian__createConfluenceContent",
-      "mcp__atlassian__updateConfluenceContent"
+      "mcp__atlassian__updateConfluenceContent",
+      "Bash(node scripts/sdd/fase.mjs *)",
+      "Bash(node scripts/sdd/check.mjs *)",
+      "Bash(node scripts/sdd/mapa.mjs *)"
     ],
     "ask": [
       "Bash(git push *)",
