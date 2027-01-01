@@ -9,14 +9,14 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | **Change candidato** | El nombre del trabajo, en kebab-case y sin tildes. El change se llama `AAMMDD-<nombre>` |
 | **Qué es** | Una o dos frases |
 | **Documento de partida** | La ficha de este archivo, una historia o un requisito. Es material de análisis: si contradice al código, manda el código |
-| **Capabilities** | Las specs de `openspec/specs/` que tocará. Dos changes sobre la misma no se abren a la vez |
+| **Capabilities** | Las specs de `openspec/specs/` que tocará. Dos changes sobre la misma se abren a la vez solo si quien llegue segundo acepta refrescar su delta y volver a aprobar |
 | **Depende de** | Filas que tienen que estar hechas antes |
 | **Abierto** | Decisiones sin tomar (`PA-n`, del [PRD](./prd/flowsync-mvp.md)) o criterios propuestos |
 | **Lo lleva** | La persona que arrancó el change, con su nombre de `git config user.name` |
 | **JIRA** | La clave de la incidencia que refleja la fila. La escribe `jira-sync` |
 | **Estado** | Vacío, ``en curso · `AAMMDD-nombre` `` o ``hecho · `<change archivado>` `` |
 
-**Quién lo escribe.** `close-requirement` anota «en curso» al arrancar; al archivar el change se marca «hecho». Un trabajo nuevo se añade aquí antes de empezarlo.
+**Quién lo escribe.** Quien va a hacer un trabajo pone su nombre en «Lo lleva» antes de empezar; `close-requirement` anota «en curso» al arrancar; al archivar el change se marca «hecho». Un trabajo nuevo se añade aquí antes de empezarlo.
 
 ## Pendiente
 
@@ -25,7 +25,7 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | `comentarios-en-tareas` | Dejar comentarios en una tarea y ver en la lista cuántos tiene | [Ficha](#comentarios-en-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md) | | | hecho · `2027-01-01-270101-comentarios-en-tareas`. Criterio 22 (enviar con el backend parado) sin comprobar |
 | `permisos-sobre-tareas` | Controlar quién puede tocar cada tarea | [Ficha](#permisos-sobre-tareas) | `tasks` | — | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-01-270101-permisos-sobre-tareas/requirement.md) | | | hecho · `2027-01-01-270101-permisos-sobre-tareas` |
 | `reasignar-responsable` | Cambiar quién lleva una tarea, para que las de quien está ausente no se queden bloqueadas | [Ficha](#reasignar-responsable) · [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | `permisos-sobre-tareas` (hecho) | Nada: [requisito cerrado](../openspec/changes/270101-reasignar-responsable/requirement.md) | Antonio Pérez | | en curso · `270101-reasignar-responsable` |
-| `filtrar-por-responsable` | Acotar la lista por quién lleva cada tarea, para encontrar las propias | [Ficha](#filtrar-por-responsable) · RF-26 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `reasignar-responsable` | Nada: [requisito cerrado](./requisitos/filtrar-por-responsable.md) | | | |
+| `filtrar-por-responsable` | Acotar la lista por quién lleva cada tarea, para encontrar las propias | [Ficha](#filtrar-por-responsable) · RF-26 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `reasignar-responsable` | Nada: [requisito cerrado](./requisitos/filtrar-por-responsable.md) | Marta Ruiz | | |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | | | |
 | `buscar-tareas` | Encontrar una tarea por su título | [Ficha](#buscar-tareas) | `tasks` | — | Fuera del PRD (4.2) |  |  |  |
 | `historial-de-tarea` | Ver qué ha cambiado en una tarea y quién | [Ficha](#historial-de-tarea) | `tasks` | `reasignar-responsable` | Fuera del PRD (4.2) |  |  |  |
