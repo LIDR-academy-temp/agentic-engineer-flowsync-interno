@@ -59,8 +59,10 @@ Solo cuando no quede nada abierto:
 ## Dónde toca el código
 ```
 
-5. En la fila de `docs/backlog.md`, escribe en «Estado» ``en curso · `<change>` `` y enlaza el requisito en su nueva ruta.
+5. En la fila de `docs/backlog.md`, escribe en «Estado» ``en curso · `<change>` ``, en «Lo lleva» el nombre de `git config user.name` y enlaza el requisito en su nueva ruta. Si «Lo lleva» ya tiene otro nombre, dilo y para.
 6. No hagas commit: el primero lleva el contrato entero, después de proponer y revisar.
+
+Usa `jira-sync` para que la tarjeta se mueva.
 
 Termina diciendo el paso siguiente: `openspec-explore` si hace falta anclar en el código y después `openspec-propose <change>`, continuando el change que ya existe.
 

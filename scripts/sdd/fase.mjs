@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { existe, filasDelBacklog, leer, raiz } from './comun.mjs'
 
-const ESTADO = 'docs/harness/sync-estado.local.json'
+export const ESTADO = 'docs/harness/sync-estado.local.json'
 
 export function fase(fila) {
   const estado = fila.Estado ?? ''

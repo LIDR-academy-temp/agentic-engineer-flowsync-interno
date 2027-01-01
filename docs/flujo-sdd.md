@@ -24,6 +24,17 @@ En Claude Code, cada skill se pide con `/nombre`.
 
 Al archivar, la carpeta del change baja un nivel: revisa sus enlaces relativos.
 
+## El tablero y la documentación
+
+No son pasos que haya que pedir. Tras cada paso, `jira-sync` mueve la tarjeta de la fila; al archivar, `confluence-sync` publica el change y la spec.
+
+| Pieza | Qué hace | Por qué ahí |
+|---|---|---|
+| `AGENTS.md` y `openspec/config.yaml` | dicen cuándo | la instrucción llega a cualquier herramienta |
+| las dos skills | calculan desde el repo y aplican la diferencia | repetirlo no duplica nada |
+| `scripts/hooks/sincronizacion.mjs` | al terminar el turno, lo exige si se olvidó | una instrucción se puede olvidar |
+| `docs/harness/atlassian.local.json` | tu sitio, proyecto y carpeta | cada persona el suyo, fuera de Git |
+
 ## Las dos reglas
 
 - **No se implementa sin contrato aprobado.**

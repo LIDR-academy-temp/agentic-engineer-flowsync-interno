@@ -18,6 +18,11 @@
         "type": "command",
         "bash": "node scripts/hooks/comprobaciones.mjs",
         "timeoutSec": 300
+      },
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/sincronizacion.mjs",
+        "timeoutSec": 30
       }
     ]
   }
