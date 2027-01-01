@@ -11,6 +11,7 @@ import * as api from '@/lib/api'
 import { ApiError } from '@/lib/api'
 import { useAuth } from '@/auth/use-auth'
 import { FieldError } from '@/components/field-error'
+import { TaskAssigneeSelect } from '@/components/task-assignee-select'
 import { TaskComments } from '@/components/task-comments'
 import { TaskDeleteAction } from '@/components/task-delete-action'
 import { TaskTitleEditor } from '@/components/task-title-editor'
@@ -36,6 +37,9 @@ function formatDay(day: string) {
 
 const isNotFound = (error: unknown) =>
   error instanceof ApiError && error.status === 404
+
+const isForbidden = (error: unknown) =>
+  error instanceof ApiError && error.status === 403
 
 export function TaskPage() {
   const { id } = useParams()
@@ -93,6 +97,28 @@ export function TaskPage() {
     setDueDateDraft(task?.dueDate ?? '')
   }, [task?.dueDate])
 
+  // Un 403 es que otra sesión la ha reasignado: se vuelve a pedir para pintar
+  // quién la lleva y retirar los controles. `false` es que el error se tiene que
+  // pintar donde se ha actuado: no se ha podido recargar, o para entonces ha
+  // vuelto a ser suya y no hay controles que retirar ni aviso que lo explique.
+  const reloadTask = async () => {
+    if (!token || !task) return false
+
+    let fresh
+    try {
+      fresh = await api.getTask(task.id, token)
+    } catch (error: unknown) {
+      if (!isNotFound(error)) return false
+      setGone(true)
+      return true
+    }
+
+    setTask(fresh)
+    // Que no reaparezca si la tarea vuelve a ser suya.
+    setDueDateError(null)
+    return fresh.assignee.id !== user?.id
+  }
+
   const saveDueDate = async (dueDate: string | null) => {
     if (!token || !task) return
 
@@ -114,7 +140,11 @@ export function TaskPage() {
       }
 
       // Solo vuelve atrás la fecha: entretanto ha podido cambiar el título.
+      // Antes de recargar, para no pisar después lo que traiga la recarga.
       setTask((current) => current && { ...current, dueDate: previous.dueDate })
+
+      if (isForbidden(error) && (await reloadTask())) return
+
       setDueDateError(
         error instanceof ApiError
           ? (error.fieldErrors.dueDate ?? error.message)
@@ -132,6 +162,7 @@ export function TaskPage() {
     try {
       saved = await api.updateTaskTitle(task.id, title, token)
     } catch (error: unknown) {
+      if (isForbidden(error) && (await reloadTask())) return
       // El resto de fallos los pinta el editor junto al campo.
       if (!isNotFound(error)) throw error
       setGone(true)
@@ -155,6 +186,7 @@ export function TaskPage() {
     try {
       await api.deleteTask(task.id, token)
     } catch (error: unknown) {
+      if (isForbidden(error) && (await reloadTask())) return
       // El resto de fallos los pinta el panel, que permite reintentar.
       if (!isNotFound(error)) throw error
       setGone(true)
@@ -163,6 +195,31 @@ export function TaskPage() {
 
     // `replace` para que «Atrás» no regrese a la tarea borrada.
     navigate('/tasks', { replace: true, state: { deletedTitle: task.title } })
+  }
+
+  const saveAssignee = async (assigneeId: number) => {
+    if (!token || !task) return
+
+    let saved
+    try {
+      saved = await api.updateTaskAssignee(task.id, assigneeId, token)
+    } catch (error: unknown) {
+      // El resto de fallos los pinta el selector, que permite reintentar.
+      if (!isNotFound(error)) throw error
+      setGone(true)
+      return
+    }
+
+    // De la respuesta, solo lo que cambia. Con `assignee` se recalcula `isMine`.
+    setTask(
+      (current) =>
+        current && {
+          ...current,
+          assignee: saved.assignee,
+          updatedAt: saved.updatedAt,
+        },
+    )
+    setDueDateError(null)
   }
 
   const handleDueDateChange = (value: string) => {
@@ -228,7 +285,10 @@ export function TaskPage() {
         ) : (
           <Card>
             <CardHeader>
+              {/* `key`: al perder o ganar el permiso se empieza de cero. Sin
+                  ella seguiría en modo edición, que no mira `canEdit`. */}
               <TaskTitleEditor
+                key={isMine ? 'mine' : 'theirs'}
                 title={task.title}
                 canEdit={isMine}
                 onSave={saveTitle}
@@ -253,6 +313,13 @@ export function TaskPage() {
             </CardHeader>
 
             <CardContent className="grid gap-4">
+              {/* Sea suya o no: reasignar lo puede hacer cualquiera. */}
+              <TaskAssigneeSelect
+                key={`assignee-${task.id}`}
+                assignee={task.assignee}
+                onSave={saveAssignee}
+              />
+
               {/* La señal de vencida lleva texto además de color: quien no
                   distinga colores tiene que poder saberlo igual. Y lo dice en
                   palabras para que nadie tenga que comparar con el día de hoy. */}

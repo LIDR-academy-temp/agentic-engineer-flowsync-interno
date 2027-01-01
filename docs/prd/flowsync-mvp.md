@@ -205,7 +205,7 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 
 *Por qué cambia el alcance:* el contexto de una tarea se estaba perdiendo en el chat. Sustituye, solo en esto, a lo que excluye [el alcance del MVP](./alcance-mvp.md). Sigue sin ser un chat: no hay hilos, menciones ni avisos.
 
-**RF-25 — Permisos sobre tareas** *(añadido en la revisión del 1 ene 2027).* Solo el responsable de una tarea puede borrarla, cambiar su título o poner, cambiar o quitar su fecha de vencimiento. Ver, crear, comentar y cambiar el estado siguen abiertos a cualquiera. La regla para reasignar (RF-10) se decide en `reasignar-responsable`.
+**RF-25 — Permisos sobre tareas** *(añadido en la revisión del 1 ene 2027).* Solo el responsable de una tarea puede borrarla, cambiar su título o poner, cambiar o quitar su fecha de vencimiento. Ver, crear, comentar y cambiar el estado siguen abiertos a cualquiera. Reasignar (RF-10) lo puede hacer cualquier cuenta, así que quien se asigna una tarea pasa a poder cambiarla y borrarla.
 *Aceptación:* a cualquier otra cuenta se le responde con un rechazo y nada cambia, y al abrir una tarea ajena no se le ofrecen esas tres acciones.
 
 *Por qué cambia el alcance:* alguien borró la tarea de otra persona, y el borrado no se puede deshacer. Siguen fuera los roles y la jerarquía.
@@ -350,11 +350,12 @@ Del PA-3 en adelante, los puntos proceden de una revisión adversarial del propi
 
 **PA-8 — Qué se ve cuando dos personas chocan.** La lista viva (RF-18) no evita las colisiones: alguien reasigna (RF-10) o cambia de estado la tarea que otra persona tiene abierta, o su responsable la edita o la borra desde otra sesión. RF-19 solo protege el foco y el texto a medio escribir; qué ve esa persona cuando su tarea se desvanece bajo sus dedos no está escrito en ninguna parte.
 *Para decidirlo hace falta:* elegir el comportamiento visible (avisar, cerrar, quién gana). Es poco trabajo, pero hoy está indefinido.
+*Decidido el 1 ene 2027, solo para el borrado y la reasignación:* no hay aviso en el momento. Quien actúa sobre una tarea borrada ve que ya no existe; quien intenta cambiar el título o la fecha, o borrar, una tarea que ya no es suya ve el mensaje de permiso y la tarea recargada; entre dos reasignaciones gana la última. Lo demás sigue abierto.
 
 **PA-9 — Requisitos sin criterio que pueda suspender.** Varios requisitos no se pueden verificar tal y como están redactados: RF-6 («con holgura», «desmedido»), RF-15 («evidente sin cálculo mental»), RNF-3 («sin espera perceptible», sin umbral), RNF-9 («uso razonable en tablet»), y RF-9 junto con RNF-1, que fijan «2 interacciones» sin definir qué cuenta como interacción. P-1 fija 10 segundos sin decir si el sujeto conoce el producto o lo ve por primera vez, lo que da resultados opuestos. P-3 es el caso extremo: depende de que los títulos sean reconocibles (4.4), de modo que si falla siempre puede atribuirse a las convenciones del equipo — es infalsificable.
 *Para decidirlo hace falta:* sustituir cada adjetivo por un umbral o un protocolo de comprobación, y dar a P-3 un criterio que pueda fallar de verdad.
 
-**PA-10 — Registro abierto multiplicado por borrado irreversible.** El supuesto 1 mete dentro del espacio a cualquiera que se registre, y RF-12 borra sin vuelta atrás. Desde RF-25 un desconocido ya no puede borrar las tareas del equipo, pero cualquiera que llegue a la dirección puede entrar, verlas todas, comentarlas y cambiar su estado. Para una demo local es irrelevante; en cuanto esto se despliegue en algún sitio accesible, deja de serlo.
+**PA-10 — Registro abierto multiplicado por borrado irreversible.** El supuesto 1 mete dentro del espacio a cualquiera que se registre, y RF-12 borra sin vuelta atrás. RF-25 no lo impide: cualquiera que llegue a la dirección puede entrar, verlas todas, comentarlas, cambiar su estado y reasignarlas, así que un desconocido sí puede borrar una tarea del equipo asignándosela antes. Para una demo local es irrelevante; en cuanto esto se despliegue en algún sitio accesible, deja de serlo.
 *Para decidirlo hace falta:* decidir si el MVP se publica en algún entorno alcanzable. Si no, se queda tal cual y basta con dejarlo escrito.
 
 **PA-11 — E1 no está tan terminada como afirma R-2.** R-2 da la épica por hecha y concentra el esfuerzo en E2 y E3, pero el criterio de RF-1 exige que quien se registra quede dentro de un espacio compartido, y ese espacio no existe todavía ni siquiera como concepto. Es poco trabajo, pero hoy se planifica como cero.

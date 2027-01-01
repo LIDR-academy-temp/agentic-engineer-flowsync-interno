@@ -168,6 +168,22 @@ export class UpdateTaskTitleBody {
   title!: string
 }
 
+export class UpdateTaskAssigneeBody {
+  @ApiProperty({
+    type: 'integer',
+    example: 2,
+    description:
+      'El identificador de una cuenta registrada, como número. Es obligatorio y no admite `null`: toda tarea tiene responsable.',
+  })
+  assigneeId!: number
+}
+
+/** La lista de `GET /users`: las cuentas tal y como viajan junto a una tarea. */
+export class TaskAssigneeListResponse {
+  @ApiProperty({ type: () => [TaskAssignee] })
+  data!: TaskAssignee[]
+}
+
 export class UpdateTaskStatusBody {
   @ApiProperty({
     enum: [...TASK_STATUSES],

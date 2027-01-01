@@ -28,6 +28,19 @@ export const updateTaskTitleValidator = vine.create({
 })
 
 /**
+ * El nuevo responsable: el identificador de una cuenta registrada. `strict`
+ * porque un `"2"` o un `true` no son un identificador, y sin él Vine los
+ * convertiría en número. Obligatorio y no nulable: ninguna tarea se queda sin
+ * responsable.
+ */
+export const updateTaskAssigneeValidator = vine.create({
+  assigneeId: vine
+    .number({ strict: true })
+    .withoutDecimals()
+    .exists({ table: 'users', column: 'id' }),
+})
+
+/**
  * El texto de un comentario. Mismo orden que el título: `trim()` antes que las
  * longitudes, y pasarse del máximo es un error, nunca un recorte. Los saltos de
  * línea de en medio se conservan.

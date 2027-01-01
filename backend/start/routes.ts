@@ -53,6 +53,7 @@ router
         router.get(':id', [controllers.Tasks, 'show'])
         router.patch(':id/status', [controllers.TaskStatuses, 'update'])
         router.patch(':id/title', [controllers.TaskTitles, 'update'])
+        router.patch(':id/assignee', [controllers.TaskAssignees, 'update'])
         router.put(':id/due-date', [controllers.TaskDueDates, 'update'])
         router.delete(':id', [controllers.Tasks, 'destroy'])
         router.get(':id/comments', [controllers.TaskComments, 'index'])
@@ -60,6 +61,14 @@ router
       })
       .prefix('tasks')
       .as('tasks')
+      .use(middleware.auth())
+
+    router
+      .group(() => {
+        router.get('/', [controllers.Users, 'index'])
+      })
+      .prefix('users')
+      .as('users')
       .use(middleware.auth())
   })
   .prefix('/api/v1')

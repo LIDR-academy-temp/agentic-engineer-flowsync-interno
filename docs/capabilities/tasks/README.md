@@ -21,10 +21,12 @@ de `POST /api/v1/auth/login` o de `POST /api/v1/auth/signup`.
 | `GET /tasks/:id` | `today=AAAA-MM-DD` en query, **obligatorio** | [`TasksController.show`](../../../backend/app/controllers/tasks_controller.ts) | `200` · la tarea con vencimiento |
 | `PATCH /tasks/:id/status` | `{ "status": "pending \| in_progress \| done" }` | [`TaskStatusesController.update`](../../../backend/app/controllers/task_statuses_controller.ts) | `200` · la tarea ya cambiada |
 | `PATCH /tasks/:id/title` | `{ "title": "..." }` | [`TaskTitlesController.update`](../../../backend/app/controllers/task_titles_controller.ts) | `200` · la tarea ya renombrada |
+| `PATCH /tasks/:id/assignee` | `{ "assigneeId": 2 }` | [`TaskAssigneesController.update`](../../../backend/app/controllers/task_assignees_controller.ts) | `200` · la tarea con su responsable nuevo |
 | `PUT /tasks/:id/due-date` | `{ "dueDate": "AAAA-MM-DD" \| null, "today": "AAAA-MM-DD" }` | [`TaskDueDatesController.update`](../../../backend/app/controllers/task_due_dates_controller.ts) | `200` · la tarea con vencimiento |
 | `DELETE /tasks/:id` | nada | [`TasksController.destroy`](../../../backend/app/controllers/tasks_controller.ts) | `204` · sin cuerpo |
 | `GET /tasks/:id/comments` | nada | [`TaskCommentsController.index`](../../../backend/app/controllers/task_comments_controller.ts) | `200` · todos los comentarios, del más antiguo al más reciente |
 | `POST /tasks/:id/comments` | `{ "body": "..." }` | [`TaskCommentsController.store`](../../../backend/app/controllers/task_comments_controller.ts) | `201` · el comentario creado |
+| `GET /users` | nada | [`UsersController.index`](../../../backend/app/controllers/users_controller.ts) | `200` · las personas a las que se puede asignar |
 
 Toda respuesta con cuerpo va envuelta en `{ "data": ... }` por el serializer de
 [`providers/api_provider.ts`](../../../backend/providers/api_provider.ts).
@@ -34,7 +36,8 @@ Toda respuesta con cuerpo va envuelta en `{ "data": ... }` por el serializer de
 Son objetos distintos a propósito, no el mismo con campos opcionales:
 
 - **Tarea de lista** — [`TaskTransformer`](../../../backend/app/transformers/task_transformer.ts).
-  La devuelven `GET /tasks`, `POST /tasks`, `PATCH /tasks/:id/status` y `PATCH /tasks/:id/title`. **No lleva vencimiento.**
+  La devuelven `GET /tasks`, `POST /tasks`, `PATCH /tasks/:id/status`, `PATCH /tasks/:id/title` y
+  `PATCH /tasks/:id/assignee`. **No lleva vencimiento.**
   Es la única que lleva `commentsCount`.
 
   ```json
@@ -56,7 +59,8 @@ Son objetos distintos a propósito, no el mismo con campos opcionales:
 
 El `assignee` sale siempre por
 [`TaskAssigneeTransformer`](../../../backend/app/transformers/task_assignee_transformer.ts), que lo
-recorta a `id`, `fullName` e `initials` — nunca el email.
+recorta a `id`, `fullName` e `initials` — nunca el email. `GET /users` devuelve una lista de esa misma
+forma: `{ "data": [{ "id": 2, "fullName": "Grace Hopper", "initials": "GH" }] }`.
 
 ### La forma de un comentario
 
@@ -70,12 +74,13 @@ Sale de [`TaskCommentTransformer`](../../../backend/app/transformers/task_commen
 
 ### El contrato, servido
 
-Las nueve operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
+Las once operaciones están anotadas con los decoradores de `@foadonis/openapi` sobre los propios
 controladores, así que el documento servido en **`/api.json`** (y la interfaz en `/api`) lleva el
 parámetro `status` con sus tres valores, el `today` obligatorio, los cuerpos de las escrituras y los
 códigos `200`/`201`/`204`/`401`/`403`/`404`/`422` de cada operación, cada uno con la forma de lo que
 devuelve. El `403` solo lo tienen borrar una tarea y cambiar su título o su fecha, que son cosa de su
-responsable; las comprobaciones van por este orden: `401`, `404`, `403` y `422`.
+responsable; las comprobaciones van por este orden: `401`, `404`, `403` y `422`. Reasignar no tiene
+`403`: `401`, `404` y `422`.
 
 Las formas que se repiten viven en
 [`backend/app/openapi/schemas.ts`](../../../backend/app/openapi/schemas.ts) y se publican en
@@ -108,7 +113,11 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Solo el responsable borra, cambia el título o cambia la fecha (`403`, antes de validar los datos) | `Task.assertAssignedTo()` · `models/task.ts` — **única definición en el servidor** —, que lanza [`NotTaskAssigneeException`](../../../backend/app/exceptions/not_task_assignee_exception.ts); la llaman `TasksController.destroy`, `TaskTitlesController` y `TaskDueDatesController` |
 | En una tarea ajena abierta no se ofrece editar el título, cambiar la fecha ni borrar, y se dice por qué | [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx) y [`components/task-title-editor.tsx`](../../../frontend/src/components/task-title-editor.tsx); el texto, `NOT_ASSIGNEE_MESSAGE` en `lib/api.ts` |
 | Borrar una tarea borra sus comentarios | `ON DELETE CASCADE` de `task_comments.task_id` · [`database/migrations/`](../../../backend/database/migrations/) |
-| Número de comentarios en la forma de lista | `TaskTransformer`; lo cargan `TasksController.index` y `store`, `TaskStatusesController` y `TaskTitlesController` |
+| Número de comentarios en la forma de lista | `TaskTransformer`; lo cargan `TasksController.index` y `store`, `TaskStatusesController`, `TaskTitlesController` y `TaskAssigneesController` |
+| Reasignar, cualquier cuenta con sesión y en cualquier estado | `TaskAssigneesController.update`, que **no** llama a `assertAssignedTo` |
+| El responsable es obligatorio y es una cuenta registrada (`422`) | `updateTaskAssigneeValidator` · `validators/task.ts` |
+| Asignar a quien ya la lleva no cambia nada | `save()` de Lucid solo escribe lo que cambia |
+| Las personas a las que se puede asignar: todas, sin email, en orden de diccionario español y sin nombre al final | `UsersController.index` y `TaskAssigneeTransformer` |
 | Borrar siempre se confirma, y solo desde la tarea abierta | [`components/task-delete-action.tsx`](../../../frontend/src/components/task-delete-action.tsx) |
 | Actuar sobre una tarea que otra persona ha borrado | La API responde `404`; `pages/task-page.tsx` sustituye la tarea por el aviso y `pages/tasks-page.tsx` quita la fila |
 | Fecha de vencimiento opcional | Columna `due_date` nulable · [`database/migrations/`](../../../backend/database/migrations/) |
@@ -128,11 +137,15 @@ Esta tabla no detalla las reglas; dice **dónde se cumplen**.
 | Envío con botón o ⌘/Ctrl+Intro, sin doble envío, y sin perder el texto si falla | `components/task-comments.tsx` |
 | El texto sin enviar se descarta al salir | `components/task-comments.tsx`: solo vive en su estado, con `key={task.id}` |
 | Número de comentarios en cada fila, nada con cero | [`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx) |
+| Reasignar solo desde la tarea abierta, propia o ajena, con selector y «Guardar»; sin haber elegido a otra persona no se envía nada | [`components/task-assignee-select.tsx`](../../../frontend/src/components/task-assignee-select.tsx), montado por `pages/task-page.tsx` |
+| Un fallo al cargar las personas o al guardar no oculta la tarea | `components/task-assignee-select.tsx`: mensaje y reintento en su sitio |
+| Tras un `403` por haber dejado de ser el responsable, la tarea abierta se recarga y retira los controles | `reloadTask` en `pages/task-page.tsx`, y la `key` de `TaskTitleEditor` |
 
 En el frontend, la capability vive en [`pages/tasks-page.tsx`](../../../frontend/src/pages/tasks-page.tsx),
 [`pages/task-page.tsx`](../../../frontend/src/pages/task-page.tsx),
 [`components/task-item.tsx`](../../../frontend/src/components/task-item.tsx),
-[`components/task-comments.tsx`](../../../frontend/src/components/task-comments.tsx) y
+[`components/task-comments.tsx`](../../../frontend/src/components/task-comments.tsx),
+[`components/task-assignee-select.tsx`](../../../frontend/src/components/task-assignee-select.tsx) y
 [`components/task-filter.tsx`](../../../frontend/src/components/task-filter.tsx); las llamadas, todas
 en [`lib/api.ts`](../../../frontend/src/lib/api.ts).
 
@@ -157,8 +170,8 @@ node ace test --tests="el responsable llega con su nombre y sus iniciales"
 ```
 
 Los tests de esta capability están en
-[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son seis:
-`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; `comments.spec.ts`, los comentarios; y `permissions.spec.ts`, qué puede hacer con una tarea quien no es su responsable. Todo lo demás está sin
+[`backend/tests/functional/tasks/`](../../../backend/tests/functional/tasks/). Son ocho:
+`assignee.spec.ts`, lo que cada tarea muestra de su responsable; `title.spec.ts`, la edición del título; `filter.spec.ts`, el filtro por estado; `delete.spec.ts`, el borrado; `comments.spec.ts`, los comentarios; `permissions.spec.ts`, qué puede hacer con una tarea quien no es su responsable; `reassign.spec.ts`, el cambio de responsable; y `people.spec.ts`, la lista de personas. Todo lo demás está sin
 cubrir, así que el verde de la suite **no** es señal de que la capability funcione.
 
 Dos cosas que hay que saber antes de escribir un test aquí:

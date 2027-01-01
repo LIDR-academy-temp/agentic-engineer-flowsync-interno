@@ -19,7 +19,7 @@ Un gestor de tareas para un equipo remoto y plano de 3 a 10 personas. Responde a
 
 ## Reglas que no se discuten en una historia
 
-- Sin roles ni administrador. Borrar una tarea y cambiar su título o su fecha es cosa solo de su responsable (RF-25); ver, crear, comentar y cambiar el estado siguen abiertos a cualquiera. La regla para reasignar se decide en `reasignar-responsable`.
+- Sin roles ni administrador. Borrar una tarea y cambiar su título o su fecha es cosa solo de su responsable (RF-25); ver, crear, comentar, cambiar el estado y reasignar siguen abiertos a cualquiera: quien se asigna una tarea pasa a poder cambiarla y borrarla.
 - No hay histórico ni papelera: lo que se borra no vuelve.
 - No hay señales de presencia ni actividad por persona.
 - Las hechas salen de la vista por defecto, pero se pueden consultar.

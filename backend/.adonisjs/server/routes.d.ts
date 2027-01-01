@@ -16,10 +16,12 @@ export type ScannedRoutes = {
     'tasks.tasks.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_statuses.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_titles.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tasks.task_assignees.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_due_dates.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.tasks.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_comments.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.users.index': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'openapi.html': { paramsTuple?: []; params?: {} }
@@ -29,6 +31,7 @@ export type ScannedRoutes = {
     'tasks.tasks.index': { paramsTuple?: []; params?: {} }
     'tasks.tasks.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_comments.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.users.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'openapi.html': { paramsTuple?: []; params?: {} }
@@ -38,6 +41,7 @@ export type ScannedRoutes = {
     'tasks.tasks.index': { paramsTuple?: []; params?: {} }
     'tasks.tasks.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_comments.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.users.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
@@ -49,6 +53,7 @@ export type ScannedRoutes = {
   PATCH: {
     'tasks.task_statuses.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tasks.task_titles.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tasks.task_assignees.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PUT: {
     'tasks.task_due_dates.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

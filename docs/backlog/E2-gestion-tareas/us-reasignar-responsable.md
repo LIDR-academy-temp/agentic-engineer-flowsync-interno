@@ -8,7 +8,7 @@
 
 > Como miembro del equipo, quiero cambiar quién lleva una tarea, incluida una que lleva otra persona, para poder cogerla yo sin pedir permiso ni interrumpir a nadie.
 
-> **Nota de estado.** Los criterios marcados **[PROPUESTO]** siguen pendientes de validación: no derivan del PRD, sino que cubren huecos detectados al redactarlos. El resto sale directamente de los requisitos.
+> **Nota de estado.** CA-6 y CA-11 no derivan del PRD, sino que cubren huecos detectados al redactarlos; se confirmaron al cerrar el requisito, el 1 ene 2027. El resto sale directamente de los requisitos.
 
 > **Por qué esta historia sirve directamente a la promesa del producto.** La mitad del valor que el PRD promete es *elegir lo siguiente sabiendo qué está libre*. Sin poder coger una tarea, el equipo sabe quién está en qué pero no puede actuar en consecuencia.
 
@@ -45,13 +45,13 @@ ENTONCES están todas las personas registradas en el espacio, sin excepción.
 
 ### Límites y criterios negativos
 
-**CA-6 — Toda tarea tiene siempre responsable** · **[PROPUESTO]**
+**CA-6 — Toda tarea tiene siempre responsable**
 DADO que estoy cambiando el responsable de una tarea
 CUANDO busco la manera de dejarla sin nadie
 ENTONCES no existe
 Y ninguna tarea puede quedar sin responsable.
 
-*Motivo de la propuesta: el PRD garantiza que toda tarea nace con responsable, pero no dice si puede quedarse sin él después. Se propone que no: una lista que responde «quién está en qué» pierde sentido en cuanto admite filas sin nadie, y aparecería la papelera de tareas huérfanas que el producto no quiere.*
+*Motivo: el PRD garantiza que toda tarea nace con responsable, pero no dice si puede quedarse sin él después. No puede: una lista que responde «quién está en qué» pierde sentido en cuanto admite filas sin nadie, y aparecería la papelera de tareas huérfanas que el producto no quiere.*
 
 **CA-7 — Reasignar no toca nada más**
 DADO que cambio el responsable de una tarea
@@ -74,7 +74,7 @@ DADO que no he iniciado sesión
 CUANDO intento cambiar el responsable de una tarea
 ENTONCES no se aplica ningún cambio.
 
-**CA-11 — Asignarla a quien ya la lleva no rompe nada** · **[PROPUESTO]**
+**CA-11 — Asignarla a quien ya la lleva no rompe nada**
 DADO que una tarea ya está a nombre de una persona
 CUANDO la asigno a esa misma persona
 ENTONCES la tarea sigue igual y no se produce ningún error.
@@ -85,7 +85,7 @@ ENTONCES la tarea sigue igual y no se produce ningún error.
 
 Dependen de decisiones abiertas en el PRD; se dejan anotados para que nadie dé por completa la lista.
 
-- **Qué ve alguien a quien le quitan de las manos la tarea que tiene abierta.** Este es el caso que **PA-8** nombra de forma literal, y esta historia es la que lo provoca. Pendiente de esa decisión.
+- **Qué ve alguien a quien le quitan de las manos la tarea que tiene abierta.** Este es el caso que **PA-8** nombra de forma literal, y esta historia es la que lo provoca. Decidido el 1 ene 2027 para la reasignación: no hay aviso en el momento; se entera al recargar o al intentar cambiar el título o la fecha, o borrarla, y entonces ve el mensaje de permiso y la tarea recargada, sin esos controles. Entre dos reasignaciones gana la última. El resto de PA-8 sigue abierto.
 - **Si el trasiego de responsables deja rastro.** El PRD excluye el histórico, así que no lo deja. Consecuencia aceptada, no hueco.
 - **Si tiene sentido limitar cuántas tareas «En curso» acumula la persona a la que se le asignan.** Reasignar es la vía más rápida de acumularlas. Pendiente de **PA-4**.
 

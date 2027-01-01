@@ -78,6 +78,12 @@ const routes = {
     tokens: [{"old":"/api/v1/tasks/:id/title","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id/title","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id/title","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id/title","type":1,"val":"id","end":""},{"old":"/api/v1/tasks/:id/title","type":0,"val":"title","end":""}],
     types: placeholder as Registry['tasks.task_titles.update']['types'],
   },
+  'tasks.task_assignees.update': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/tasks/:id/assignee',
+    tokens: [{"old":"/api/v1/tasks/:id/assignee","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id/assignee","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id/assignee","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id/assignee","type":1,"val":"id","end":""},{"old":"/api/v1/tasks/:id/assignee","type":0,"val":"assignee","end":""}],
+    types: placeholder as Registry['tasks.task_assignees.update']['types'],
+  },
   'tasks.task_due_dates.update': {
     methods: ["PUT"],
     pattern: '/api/v1/tasks/:id/due-date',
@@ -101,6 +107,12 @@ const routes = {
     pattern: '/api/v1/tasks/:id/comments',
     tokens: [{"old":"/api/v1/tasks/:id/comments","type":0,"val":"api","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"v1","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"tasks","end":""},{"old":"/api/v1/tasks/:id/comments","type":1,"val":"id","end":""},{"old":"/api/v1/tasks/:id/comments","type":0,"val":"comments","end":""}],
     types: placeholder as Registry['tasks.task_comments.store']['types'],
+  },
+  'users.users.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/users',
+    tokens: [{"old":"/api/v1/users","type":0,"val":"api","end":""},{"old":"/api/v1/users","type":0,"val":"v1","end":""},{"old":"/api/v1/users","type":0,"val":"users","end":""}],
+    types: placeholder as Registry['users.users.index']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

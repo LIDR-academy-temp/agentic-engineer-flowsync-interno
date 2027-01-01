@@ -37,9 +37,9 @@ C4Container
 - **Rutas** ([`backend/start/routes.ts`](../backend/start/routes.ts)), todas bajo `/api/v1`.
   Referencian a los controladores por el mapa generado en `.adonisjs/server/controllers.ts`,
   no con imports perezosos. `silent_auth_middleware` corre en todas; la protección de acceso es
-  `middleware.auth()` sobre los grupos `account` y `tasks`. Además, borrar una tarea y cambiar su
-  título o su fecha exigen ser su responsable: lo comprueba el controlador, con
-  `Task.assertAssignedTo`, y responde `403`.
+  `middleware.auth()` sobre los grupos `account`, `tasks` y `users`. Además, borrar una tarea y cambiar
+  su título o su fecha exigen ser su responsable: lo comprueba el controlador, con
+  `Task.assertAssignedTo`, y responde `403`. Cambiar el responsable no lo exige.
 
   | Método | Ruta | Controlador | Auth |
   |---|---|---|---|
@@ -52,14 +52,16 @@ C4Container
   | GET | `/api/v1/tasks/:id` | `TasksController.show` | sí |
   | PATCH | `/api/v1/tasks/:id/status` | `TaskStatusesController.update` | sí |
   | PATCH | `/api/v1/tasks/:id/title` | `TaskTitlesController.update` | sí |
+  | PATCH | `/api/v1/tasks/:id/assignee` | `TaskAssigneesController.update` | sí |
   | PUT | `/api/v1/tasks/:id/due-date` | `TaskDueDatesController.update` | sí |
   | DELETE | `/api/v1/tasks/:id` | `TasksController.destroy` | sí |
   | GET | `/api/v1/tasks/:id/comments` | `TaskCommentsController.index` | sí |
   | POST | `/api/v1/tasks/:id/comments` | `TaskCommentsController.store` | sí |
+  | GET | `/api/v1/users` | `UsersController.index` | sí |
 
 - **Validadores** ([`backend/app/validators/`](../backend/app/validators/)) — VineJS 4 con
   `vine.create()`, consumidos con `request.validateUsing(...)`. `user.ts` cubre registro y
-  login; `task.ts` cubre la creación, la edición del título, el filtro por estado, el cambio de estado, el día de
+  login; `task.ts` cubre la creación, la edición del título, el cambio de responsable, el filtro por estado, el cambio de estado, el día de
   referencia, la fecha de vencimiento y el texto de un comentario.
 
 - **Modelos** ([`backend/app/models/`](../backend/app/models/)) — `User`, `Task` y `TaskComment`.
@@ -74,8 +76,8 @@ C4Container
   sale por el cable. `UserTransformer` para la cuenta propia; `TaskTransformer` para la lista;
   `TaskDetailTransformer` para la tarea suelta, que es la única que lleva fecha de vencimiento
   y condición de vencida; `TaskCommentTransformer` para los comentarios; y
-  `TaskAssigneeTransformer`, que recorta el responsable, o el autor de un comentario, a lo justo
-  para identificarlo. El envoltorio `{ data: ... }` lo pone
+  `TaskAssigneeTransformer`, que recorta el responsable, el autor de un comentario o cada persona de
+  `GET /users`, a lo justo para identificarlo. El envoltorio `{ data: ... }` lo pone
   [`providers/api_provider.ts`](../backend/providers/api_provider.ts), que inyecta
   `ctx.serialize()` en cada `HttpContext`.
 

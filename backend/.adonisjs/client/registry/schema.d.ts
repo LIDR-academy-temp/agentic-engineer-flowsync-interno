@@ -151,6 +151,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/task_titles_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'tasks.task_assignees.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/tasks/:id/assignee'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/task').updateTaskAssigneeValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/task').updateTaskAssigneeValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/task_assignees_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/task_assignees_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'tasks.task_due_dates.update': {
     methods: ["PUT"]
     pattern: '/api/v1/tasks/:id/due-date'
@@ -197,6 +209,18 @@ export interface Registry {
       query: ExtractQuery<InferInput<(typeof import('#validators/task').createTaskCommentValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['store']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/task_comments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'users.users.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/users'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/users_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/users_controller').default['index']>>>
     }
   }
 }

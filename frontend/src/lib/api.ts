@@ -4,6 +4,7 @@ import type {
   LoginPayload,
   SignupPayload,
   Task,
+  TaskAssignee,
   TaskComment,
   TaskDetail,
   TaskStatus,
@@ -50,6 +51,7 @@ const FIELD_LABELS: Record<string, string> = {
   dueDate: 'la fecha de vencimiento',
   today: 'el día de hoy',
   body: 'el comentario',
+  assigneeId: 'el responsable',
 }
 
 const label = (field?: string) => FIELD_LABELS[field ?? ''] ?? 'el campo'
@@ -74,6 +76,9 @@ function translate(error: BackendError): string {
       return field === 'email'
         ? 'Ese email ya está registrado. Inicia sesión en su lugar.'
         : `Ya existe un registro con ${label(field)}.`
+    // Lo único que se busca por identificador en un cuerpo es el responsable.
+    case 'database.exists':
+      return 'Esa persona no existe.'
     case 'sameAs':
       return 'Las contraseñas no coinciden.'
     case 'email':
@@ -306,6 +311,26 @@ export function updateTaskStatus(
   return request<{ data: Task }>(`/api/v1/tasks/${id}/status`, {
     method: 'PATCH',
     body: { status },
+    token,
+  }).then((response) => response.data)
+}
+
+/** Las personas a las que se puede asignar una tarea, ya ordenadas por la API. */
+export function listUsers(token: string): Promise<TaskAssignee[]> {
+  return request<{ data: TaskAssignee[] }>('/api/v1/users', { token }).then(
+    (response) => response.data,
+  )
+}
+
+/** Cambia solo el responsable. Responde con la forma de lista, sin vencimiento. */
+export function updateTaskAssignee(
+  id: number,
+  assigneeId: number,
+  token: string,
+): Promise<Task> {
+  return request<{ data: Task }>(`/api/v1/tasks/${id}/assignee`, {
+    method: 'PATCH',
+    body: { assigneeId },
     token,
   }).then((response) => response.data)
 }

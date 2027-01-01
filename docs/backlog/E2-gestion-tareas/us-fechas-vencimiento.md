@@ -122,7 +122,7 @@ Y la tarea conserva la fecha que tuviera.
 
 *Motivo: cambiar la fecha es modificar la tarea, y desde RF-25 eso queda para su responsable, igual que el título y el borrado.*
 
-**CA-18 — Reasignar no toca la fecha** · **[PROPUESTO]**
+**CA-18 — Reasignar no toca la fecha**
 DADO una tarea con fecha de vencimiento
 CUANDO cambio su responsable
 ENTONCES la fecha se mantiene igual
