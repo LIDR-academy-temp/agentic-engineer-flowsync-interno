@@ -9,6 +9,10 @@
         "--allowed-origins",
         "http://localhost:5173;http://localhost:3333"
       ]
+    },
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     }
   }
 }

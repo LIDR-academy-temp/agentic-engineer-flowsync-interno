@@ -27,3 +27,7 @@ coverage/
 
 # Capturas y trazas del navegador (MCP)
 .playwright-mcp/
+
+# Datos de tu sitio de Atlassian y estado de la sincronización: locales
+docs/harness/atlassian.local.json
+docs/harness/sync-estado.local.json

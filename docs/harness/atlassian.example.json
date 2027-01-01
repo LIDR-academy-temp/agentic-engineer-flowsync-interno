@@ -1,0 +1,5 @@
+{
+  "sitio": "https://tu-sitio.atlassian.net",
+  "jira": { "proyecto": "ABC", "tipoIncidencia": "Historia" },
+  "confluence": { "espacio": "CLAVE", "paginaPadre": "id de la carpeta o página" }
+}

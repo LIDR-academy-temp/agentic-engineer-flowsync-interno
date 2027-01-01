@@ -1,6 +1,6 @@
 # Servidores MCP
 
-Uno: un navegador (`@playwright/mcp`, versión fija), para que el agente pueda probar la interfaz.
+Dos: un navegador (`@playwright/mcp`, versión fija), para que el agente pueda probar la interfaz, y el de Atlassian (remoto, oficial), para reflejar el backlog en Jira y publicar en Confluence. El de Atlassian escribe en un sistema compartido: cada persona inicia sesión con su cuenta y actúa con sus permisos.
 
 | Herramienta | Archivo |
 |---|---|

@@ -9,3 +9,7 @@ args = [
   "--allowed-origins",
   "http://localhost:5173;http://localhost:3333",
 ]
+
+# Codex inicia sesión aparte: codex mcp login atlassian
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
