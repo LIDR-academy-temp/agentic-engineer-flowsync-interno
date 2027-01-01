@@ -89,7 +89,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 3. Tres estados fijos y no configurables: **Pendiente · En curso · Hecho**.
 4. Cambiar el estado desde la propia lista, en un gesto.
 5. La lista se mantiene fresca sola mientras está abierta.
-6. Filtro por estado, única dimensión de filtrado.
+6. Filtro por estado, única dimensión de filtrado (en revisión, RF-26).
 7. Editar, reasignar y borrar tareas. Cambiar el título o la fecha, y borrar, son cosa solo de su responsable (RF-25).
 8. Las tareas hechas salen de la vista por defecto.
 9. Fecha de vencimiento **opcional**, fuera de la vista principal.
@@ -111,7 +111,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Etiquetas, áreas o proyectos | Primer paso hacia la configuración |
 | Búsqueda | La lista de 6 personas cabe en una pantalla |
 | Histórico, auditoría, «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto |
-| Vista «lo mío» / filtro por responsable | Con 6 personas encuentras tus tareas mirando |
+| Vista «lo mío» aparte de la lista | Sigue habiendo una sola lista. El filtro por responsable entró el 1 ene 2027 (RF-26) |
 | Estados configurables | Configurar es el rollo |
 
 ### 4.3 Supuestos declarados, no construidos
@@ -195,7 +195,7 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 *Aceptación:* la lista no muestra fechas ni marcas de vencimiento; al abrir una tarea vencida, su condición de vencida es evidente sin cálculo mental.
 
 **RF-20 — Filtrar por estado.** Debe poder filtrarse la lista por estado, para centrarse en lo pendiente.
-*Aceptación:* el filtro es la única dimensión de filtrado disponible; no existe filtro por responsable.
+*Aceptación:* el filtro es la única dimensión de filtrado disponible; no existe filtro por responsable. *En revisión desde el 1 ene 2027 (RF-26).*
 
 **RF-21 — Las tareas hechas no ocupan la vista.** Por defecto, las tareas en estado «Hecho» no aparecen en la lista, pero deben seguir siendo consultables.
 *Aceptación:* al marcar una tarea como hecha, desaparece de la vista por defecto; sigue siendo accesible mediante el filtro por estado.
@@ -209,6 +209,11 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 *Aceptación:* a cualquier otra cuenta se le responde con un rechazo y nada cambia, y al abrir una tarea ajena no se le ofrecen esas tres acciones.
 
 *Por qué cambia el alcance:* alguien borró la tarea de otra persona, y el borrado no se puede deshacer. Siguen fuera los roles y la jerarquía.
+
+**RF-26 — Filtrar por responsable** *(añadido en la revisión del 1 ene 2027).* Debe poder acotarse la lista según quién lleva cada tarea. Puede cambiar lo que dice RF-20 sobre el estado como única dimensión.
+*Aceptación:* se define al cerrar su requisito.
+
+*Por qué cambia el alcance:* con la lista crecida, encontrar las tareas propias mirando ya no funciona. Sigue sin haber vistas separadas ni actividad por persona.
 
 ### E3 · Actividad del equipo
 
