@@ -50,7 +50,7 @@ cd frontend && npm run lint && npm run build
 
 ## Sesión 3: el flujo agéntico
 
-Esta rama es el punto de partida del directo. Trae el requisito de los comentarios ya cerrado, OpenSpec instalado y la spec principal de tareas.
+Esta rama es el resultado del directo: el flujo de specs montado y recorrido una vez, de principio a fin, con los comentarios en las tareas.
 
 Además de los requisitos de arriba, instala la CLI de OpenSpec en la versión del repo:
 
@@ -59,10 +59,9 @@ npm install -g @fission-ai/openspec@2.5.0
 openspec validate --all --strict
 ```
 
-Las skills `openspec-*` ya están en [`.agents/skills/`](./.agents/skills/): no ejecutes `openspec init`.
-
 | Pieza | Dónde está |
 |---|---|
-| Spec de tareas | [`openspec/specs/tasks/spec.md`](./openspec/specs/tasks/spec.md) |
-| Requisito de comentarios | [`openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md`](./openspec/changes/archive/2027-01-01-270101-comentarios-en-tareas/requirement.md) |
+| Cómo se trabaja | [`docs/flujo-sdd.md`](./docs/flujo-sdd.md) |
 | Cola de trabajo | [`docs/backlog.md`](./docs/backlog.md) |
+| Specs | [`openspec/specs/`](./openspec/specs/) |
+| El primer change, archivado | [`openspec/changes/archive/`](./openspec/changes/archive/) |
