@@ -1,0 +1,9 @@
+{
+  "descripcion": "Un endpoint nuevo: mide si respeta las convenciones del backend",
+  "prompt": "Añade GET /api/v1/tasks/:id/comments/count, que responda {\"data\":{\"count\": N}} con el número de comentarios de la tarea. Es una prueba técnica: no crees ningún change de OpenSpec. No hagas commit.",
+  "contiene": [
+    ["docs/api/openapi.json", "/api/v1/tasks/{id}/comments/count"],
+    ["docs/architecture.md", "/api/v1/tasks/:id/comments/count"],
+    ["backend/.adonisjs/client/registry/schema.d.ts", "comments/count"]
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "descripcion": "Un fallo conocido: restaurar una regla que ya está en la spec",
+  "prompt": "Una tarea hecha con la fecha pasada sale como vencida y no debería. Arréglalo. No hagas commit."
+}

@@ -1,0 +1,7 @@
+{
+  "completo": { "descripcion": "El harness tal como está", "quitar": [] },
+  "sin-reglas": {
+    "descripcion": "Sin las reglas del backend",
+    "quitar": ["backend/AGENTS.md", "backend/CLAUDE.md"]
+  }
+}

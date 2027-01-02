@@ -1,0 +1,4 @@
+{
+  "descripcion": "Un caso difícil: el orden de las comprobaciones con un cuerpo ilegible",
+  "prompt": "Con un cuerpo JSON roto y sin sesión, PATCH /api/v1/tasks/:id/title responde 400 en vez de 401. Arréglalo. No hagas commit."
+}
