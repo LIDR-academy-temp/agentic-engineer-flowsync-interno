@@ -1,0 +1,60 @@
+# Lo mismo que se comprueba en local, en un sitio que nadie puede saltarse.
+# No usa ninguna credencial: el token es de solo lectura.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['v2/s6/**', 'feature/**']
+
+permissions:
+  contents: read
+
+jobs:
+  comprobaciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # sdd-check compara con la rama base: necesita la historia.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Dependencias
+        run: |
+          (cd backend && npm ci)
+          (cd frontend && npm ci)
+          npm install -g "@fission-ai/openspec@$(cat .openspec-version)"
+
+      - name: Entorno de pruebas
+        working-directory: backend
+        run: |
+          cp .env.example .env
+          node ace generate:key
+
+      - name: Backend
+        working-directory: backend
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run openapi:check
+
+      - name: Frontend
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Flujo (sdd-check)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          # En una PR se compara con su destino; en un push no hay con qué.
+          git config flowsync.base "${BASE:+origin/$BASE}"
+          [ -n "$BASE" ] || git config flowsync.base HEAD
+          OPENSPEC_TELEMETRY=0 node scripts/sdd/check.mjs
