@@ -27,9 +27,9 @@ La cola de trabajo de FlowSync. Cada fila es un **change candidato**: un trabajo
 | `reasignar-responsable` | Cambiar quién lleva una tarea, para que las de quien está ausente no se queden bloqueadas | [Ficha](#reasignar-responsable) · [Historia E2-7](./backlog/E2-gestion-tareas/us-reasignar-responsable.md) | `tasks` | `permisos-sobre-tareas` (hecho) | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-02-270101-reasignar-responsable/requirement.md) | Antonio Pérez | | hecho · `2027-01-02-270101-reasignar-responsable` |
 | `filtrar-por-responsable` | Acotar la lista por quién lleva cada tarea, para encontrar las propias | [Ficha](#filtrar-por-responsable) · RF-26 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `reasignar-responsable` | Nada: [requisito cerrado](../openspec/changes/archive/2027-01-02-270101-filtrar-por-responsable/requirement.md) | Marta Ruiz | | hecho · `2027-01-02-270101-filtrar-por-responsable` |
 | `lista-viva` | Que la lista se actualice sola | [Historia E3-2](./backlog/E3-actividad-equipo/us-lista-viva.md) | `tasks` | Decidir cómo viaja el cambio | PA-8 | | | |
-| `buscar-tareas` | Encontrar una tarea por su título | [Ficha](#buscar-tareas) | `tasks` | — | Fuera del PRD (4.2) |  |  |  |
-| `historial-de-tarea` | Ver qué ha cambiado en una tarea y quién | [Ficha](#historial-de-tarea) | `tasks` | `reasignar-responsable` | Fuera del PRD (4.2) |  |  |  |
-| `exportar-tareas` | Descargar la lista que se está viendo | [Ficha](#exportar-tareas) | `tasks` | `filtrar-por-responsable` | Fuera del PRD |  |  |  |
+| `buscar-tareas` | Encontrar una tarea por su título | [Ficha](#buscar-tareas) · RF-27 del [PRD](./prd/flowsync-mvp.md) | `tasks` | — | Por cerrar |  |  |  |
+| `historial-de-tarea` | Ver qué ha cambiado en una tarea y quién | [Ficha](#historial-de-tarea) · RF-29 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `reasignar-responsable` | Por cerrar |  |  |  |
+| `exportar-tareas` | Descargar la lista que se está viendo | [Ficha](#exportar-tareas) · RF-28 del [PRD](./prd/flowsync-mvp.md) | `tasks` | `filtrar-por-responsable` | Por cerrar |  |  |  |
 
 ## Fichas
 
@@ -115,4 +115,4 @@ Arreglos que devuelven el comportamiento a lo que una spec, un test o una regla 
 
 ## Fuera del alcance
 
-Hilos y adjuntos, búsqueda, historial, exportación, roles, jerarquía y proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.
+Hilos y adjuntos, roles, jerarquía y proyectos. El porqué está en [el PRD](./prd/flowsync-mvp.md), sección 4.2. Si algo de esto entra, primero cambia el PRD.

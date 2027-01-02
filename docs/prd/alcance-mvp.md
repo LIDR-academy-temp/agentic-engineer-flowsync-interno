@@ -117,8 +117,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Permisos, roles, jerarquía, invitaciones | Los permisos solo significan algo cuando hay jerarquía, y aquí no la hay |
 | Subtareas y checklists | A esta escala, una tarea que necesita subtareas es una tarea mal partida |
 | Etiquetas, áreas o proyectos | Serían la respuesta al riesgo de solapamiento por módulo, y aun así fuera: son el primer paso hacia la configuración |
-| Búsqueda | La lista de un equipo de 6 cabe en una pantalla. Buscar resuelve un problema de escala que no tenemos |
-| Histórico, auditoría, «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto. Las dos decisiones que el producto debe soportar las resuelve la foto actual, no el registro de lo ocurrido |
+| Auditoría del espacio y «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto. Las dos decisiones que el producto debe soportar las resuelve la foto actual, no el registro de lo ocurrido |
 | Vista «lo mío» aparte de la lista | Sigue habiendo una sola lista; el filtro «Mías» solo la acota (RF-26) |
 | Estados configurables | Configurar es el rollo |
 

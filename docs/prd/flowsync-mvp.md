@@ -93,6 +93,9 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 7. Editar, reasignar y borrar tareas. Cambiar el título o la fecha, y borrar, son cosa solo de su responsable (RF-25).
 8. Las tareas hechas salen de la vista por defecto.
 9. Fecha de vencimiento **opcional**, fuera de la vista principal.
+10. Buscar una tarea por su título (RF-27).
+11. Descargar la lista que se está viendo (RF-28).
+12. Ver qué ha cambiado en una tarea y quién lo cambió (RF-29).
 
 ### 4.2 Fuera, y por qué
 
@@ -109,8 +112,7 @@ Una capability terminada de punta a punta, no el andamiaje amplio de un producto
 | Roles, jerarquía, invitaciones | No hay jerarquía. Los permisos sobre tareas entraron el 1 ene 2027 (RF-25) |
 | Subtareas y checklists | A esta escala, una tarea que las necesita está mal partida |
 | Etiquetas, áreas o proyectos | Primer paso hacia la configuración |
-| Búsqueda | La lista de 6 personas cabe en una pantalla |
-| Histórico, auditoría, «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto |
+| Auditoría del espacio y «qué ha cambiado desde que miraste» | Introduce el tiempo como segundo concepto en la lista. El historial de **una** tarea entró el 2 ene 2027 (RF-29) |
 | Vista «lo mío» aparte de la lista | Sigue habiendo una sola lista. El filtro por responsable entró el 1 ene 2027 (RF-26) |
 | Estados configurables | Configurar es el rollo |
 
@@ -214,6 +216,17 @@ Esta épica **ya está implementada de punta a punta** en el repositorio. Se enu
 *Aceptación:* la lista ofrece «Todo el equipo», por defecto, y «Mías», las tareas cuyo responsable es quien mira; se combina con el filtro por estado y se conserva al volver de una tarea. No se puede filtrar por otra persona.
 
 *Por qué cambia el alcance:* con la lista crecida, encontrar las tareas propias mirando ya no funciona. Sigue sin haber vistas separadas ni actividad por persona.
+
+**RF-27 — Buscar por título** *(añadido en la revisión del 2 ene 2027).* Debe poder encontrarse una tarea escribiendo parte de su título.
+*Aceptación:* se define al cerrar el requisito de `buscar-tareas`.
+
+**RF-28 — Descargar la lista** *(añadido en la revisión del 2 ene 2027).* Debe poder llevarse fuera la lista que se está viendo.
+*Aceptación:* se define al cerrar el requisito de `exportar-tareas`.
+
+**RF-29 — Historial de una tarea** *(añadido en la revisión del 2 ene 2027).* Debe poder verse, en una tarea, qué ha cambiado y quién lo cambió.
+*Aceptación:* se define al cerrar el requisito de `historial-de-tarea`.
+
+*Por qué cambia el alcance:* con la lista crecida y tareas que cambian de manos, encontrarlas, sacarlas a una reunión y saber qué pasó ya no se resuelve mirando.
 
 ### E3 · Actividad del equipo
 
