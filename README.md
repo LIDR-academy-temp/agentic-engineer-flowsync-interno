@@ -77,3 +77,14 @@ Para Jira y Confluence necesitas tu propio proyecto: copia `docs/harness/atlassi
 | Specs | reasignar, filtrar por responsable y el orden «en curso, primero» |
 
 La primera vez que sincronices, el flujo crea en tu proyecto una tarjeta por fila del backlog y publica los changes archivados.
+
+## Sesión 6: escalar y optimizar
+
+Punto de partida del directo. Trae la oleada lista para construirse a la vez, con sus [choques anotados](./docs/oleada.md) y los contratos aprobados, y dos piezas que llegan hechas:
+
+| Pieza | Dónde está |
+|---|---|
+| Comprobaciones en cada PR | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
+| Evals del harness | [`docs/evals.md`](./docs/evals.md) |
+
+Antes de abrir un worktree, ten hecho el commit de lo que quieras llevarte: Git no copia los `.env` ni `node_modules`.
